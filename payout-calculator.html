@@ -635,7 +635,7 @@
     <div class="calc-toggle-row">
       <div>
         <div class="calc-toggle-label">Deduct Evaluation Cost</div>
-        <div class="calc-toggle-sub" id="eval-cost-label">$49/mo (50K With Activation)</div>
+        <div class="calc-toggle-sub" id="eval-cost-label">$34.30/mo vs $49 (30% OFF · Ready4mon30)</div>
       </div>
       <label class="toggle">
         <input type="checkbox" id="toggle-eval">
@@ -827,7 +827,7 @@ const FIRMS = {
     badge: '90/10 Split · 50% Max XFA Balance Rule · Standard vs Consistency Path',
     accounts: [
       {
-        label: '50K Standard ($49/mo · $149 Act.)', size: 50000, evalCost: 49, activationFee: 149,
+        label: '50K Standard ($34.30/mo · Reg $49 · $149 Act.)', size: 50000, evalCost: 34.3, listPrice: 49, promoCode: 'Ready4mon30', promoPct: 30, mo: true, activationFee: 149,
         stages: [
           { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $2,000/req · 5 Win Days)', ratio: 0.50, cap: 2000, buffer: 0, desc: 'Topstep Express Funded Account (XFA) Standard Path lets you withdraw <strong>up to 50% of your balance/profit</strong> per payout cycle (after 5 winning days of $150+), capped at <strong>$2,000</strong> on a 50K account. Standard 90/10 split applies.' },
           { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $3,000/req · 3 Days, 40%)', ratio: 0.50, cap: 3000, buffer: 0, desc: 'Consistency Path requires 3 trading days with a 40% consistency target and increases the 50K XFA cap to <strong>$3,000</strong> per request (still subject to the 50% balance withdrawal rule).' },
@@ -835,7 +835,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '100K Standard ($99/mo · $149 Act.)', size: 100000, evalCost: 99, activationFee: 149,
+        label: '100K Standard ($69.30/mo · Reg $99 · $149 Act.)', size: 100000, evalCost: 69.3, listPrice: 99, promoCode: 'Ready4mon30', promoPct: 30, mo: true, activationFee: 149,
         stages: [
           { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $3,000/req · 5 Win Days)', ratio: 0.50, cap: 3000, buffer: 0, desc: '100K XFA Standard Path restricts withdrawals to <strong>50% of balance/profit</strong>, capped at <strong>$3,000</strong> per request at a 90/10 split.' },
           { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $4,000/req · 3 Days, 40%)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Consistency Path raises the per-request cap to <strong>$4,000</strong> (up to 50% of balance/profit) with a 40% consistency rule.' },
@@ -843,7 +843,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '150K Standard ($199/mo · $149 Act.)', size: 150000, evalCost: 199, activationFee: 149,
+        label: '150K Standard ($139.30/mo · Reg $199 · $149 Act.)', size: 150000, evalCost: 139.3, listPrice: 199, promoCode: 'Ready4mon30', promoPct: 30, mo: true, activationFee: 149,
         stages: [
           { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $5,000/req · 5 Win Days)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K XFA Standard Path restricts withdrawals to <strong>50% of balance/profit</strong>, capped at <strong>$5,000</strong> per request at a 90/10 split.' },
           { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $6,000/req · 3 Days, 40%)', ratio: 0.50, cap: 6000, buffer: 0, desc: '150K Consistency Path raises the per-request cap to <strong>$6,000</strong> (up to 50% of balance/profit).' },
@@ -851,7 +851,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '50K No Activation ($95/mo · $0 Act.)', size: 50000, evalCost: 95, activationFee: 0,
+        label: '50K No Activation ($66.50/mo · Reg $95 · $0 Act.)', size: 50000, evalCost: 66.5, listPrice: 95, promoCode: 'Ready4mon30', promoPct: 30, mo: true, activationFee: 0,
         stages: [
           { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $2,000/req · 5 Win Days)', ratio: 0.50, cap: 2000, buffer: 0, desc: 'No Activation Fee plan waives the $149 XFA fee. Withdrawals follow the 50% rule capped at <strong>$2,000</strong> per request (90/10 split).' },
           { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $3,000/req · 3 Days, 40%)', ratio: 0.50, cap: 3000, buffer: 0, desc: 'No Activation Fee plan on Consistency Path: 50% rule up to <strong>$3,000</strong> per request.' },
@@ -859,7 +859,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '100K No Activation ($149/mo · $0 Act.)', size: 100000, evalCost: 149, activationFee: 0,
+        label: '100K No Activation ($104.30/mo · Reg $149 · $0 Act.)', size: 100000, evalCost: 104.3, listPrice: 149, promoCode: 'Ready4mon30', promoPct: 30, mo: true, activationFee: 0,
         stages: [
           { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $3,000/req · 5 Win Days)', ratio: 0.50, cap: 3000, buffer: 0, desc: '100K No Activation plan: 50% withdrawal rule capped at <strong>$3,000</strong> per request.' },
           { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $4,000/req · 3 Days, 40%)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Consistency Path: 50% withdrawal rule capped at <strong>$4,000</strong> per request.' },
@@ -867,7 +867,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '150K No Activation ($229/mo · $0 Act.)', size: 150000, evalCost: 229, activationFee: 0,
+        label: '150K No Activation ($160.30/mo · Reg $229 · $0 Act.)', size: 150000, evalCost: 160.3, listPrice: 229, promoCode: 'Ready4mon30', promoPct: 30, mo: true, activationFee: 0,
         stages: [
           { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $5,000/req · 5 Win Days)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K No Activation plan: 50% withdrawal rule capped at <strong>$5,000</strong> per request.' },
           { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $6,000/req · 3 Days, 40%)', ratio: 0.50, cap: 6000, buffer: 0, desc: '150K Consistency Path: 50% withdrawal rule capped at <strong>$6,000</strong> per request.' },
@@ -883,14 +883,14 @@ const FIRMS = {
     first100k: 25000,
     badge: 'Apex 4.0 · 100% 1st $25K then 90% · 6-Payout Ladder · 50% Consistency',
     accounts: [
-      { label: '25K Intraday Trail ($118 · $69 Act.)', size: 25000, evalCost: 118, activationFee: 69, stages: apexStages([1000,1000,1000,1000,1000,1000], 1600) },
-      { label: '25K EOD Trail ($177 · $89 Act.)', size: 25000, evalCost: 177, activationFee: 89, stages: apexStages([1000,1000,1000,1000,1000,1000], 1600) },
-      { label: '50K Intraday Trail ($131 · $79 Act.)', size: 50000, evalCost: 131, activationFee: 79, stages: apexStages([1500,2000,2500,2500,3000,3000], 2100) },
-      { label: '50K EOD Trail ($197 · $99 Act.)', size: 50000, evalCost: 197, activationFee: 99, stages: apexStages([1500,1500,2000,2500,2500,3000], 2100) },
-      { label: '100K Intraday Trail ($198 · $99 Act.)', size: 100000, evalCost: 198, activationFee: 99, stages: apexStages([2000,2500,3000,3000,4000,4000], 3100) },
-      { label: '100K EOD Trail ($297 · $119 Act.)', size: 100000, evalCost: 297, activationFee: 119, stages: apexStages([2000,2500,2500,3000,4000,4000], 3100) },
-      { label: '150K Intraday Trail ($265 · $129 Act.)', size: 150000, evalCost: 265, activationFee: 129, stages: apexStages([2500,3000,3000,4000,4000,5000], 4100) },
-      { label: '150K EOD Trail ($397 · $149 Act.)', size: 150000, evalCost: 397, activationFee: 149, stages: apexStages([2500,3000,3000,3000,4000,5000], 4100) }
+      { label: '25K Intraday Trail ($23.60 · Reg $118 · $69 Act.)', size: 25000, evalCost: 23.6, listPrice: 118, promoCode: 'SAVENOW', promoPct: 80, activationFee: 69, stages: apexStages([1000,1000,1000,1000,1000,1000], 1600) },
+      { label: '25K EOD Trail ($35.40 · Reg $177 · $89 Act.)', size: 25000, evalCost: 35.4, listPrice: 177, promoCode: 'SAVENOW', promoPct: 80, activationFee: 89, stages: apexStages([1000,1000,1000,1000,1000,1000], 1600) },
+      { label: '50K Intraday Trail ($26.20 · Reg $131 · $79 Act.)', size: 50000, evalCost: 26.2, listPrice: 131, promoCode: 'SAVENOW', promoPct: 80, activationFee: 79, stages: apexStages([1500,2000,2500,2500,3000,3000], 2100) },
+      { label: '50K EOD Trail ($39.40 · Reg $197 · $99 Act.)', size: 50000, evalCost: 39.4, listPrice: 197, promoCode: 'SAVENOW', promoPct: 80, activationFee: 99, stages: apexStages([1500,1500,2000,2500,2500,3000], 2100) },
+      { label: '100K Intraday Trail ($39.60 · Reg $198 · $99 Act.)', size: 100000, evalCost: 39.6, listPrice: 198, promoCode: 'SAVENOW', promoPct: 80, activationFee: 99, stages: apexStages([2000,2500,3000,3000,4000,4000], 3100) },
+      { label: '100K EOD Trail ($59.40 · Reg $297 · $119 Act.)', size: 100000, evalCost: 59.4, listPrice: 297, promoCode: 'SAVENOW', promoPct: 80, activationFee: 119, stages: apexStages([2000,2500,2500,3000,4000,4000], 3100) },
+      { label: '150K Intraday Trail ($53 · Reg $265 · $129 Act.)', size: 150000, evalCost: 53, listPrice: 265, promoCode: 'SAVENOW', promoPct: 80, activationFee: 129, stages: apexStages([2500,3000,3000,4000,4000,5000], 4100) },
+      { label: '150K EOD Trail ($79.40 · Reg $397 · $149 Act.)', size: 150000, evalCost: 79.4, listPrice: 397, promoCode: 'SAVENOW', promoPct: 80, activationFee: 149, stages: apexStages([2500,3000,3000,3000,4000,5000], 4100) }
     ]
   },
 
@@ -901,13 +901,13 @@ const FIRMS = {
     badge: '90/10 Split · Select Flex 50% Rule · Tiered Plan Caps · $0 Activation',
     accounts: [
       {
-        label: '25K Growth ($99 · $0 Act.)', size: 25000, evalCost: 99, activationFee: 0,
+        label: '25K Growth ($69.30 · Reg $99 · $0 Act.)', size: 25000, evalCost: 69.3, listPrice: 99, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'g1', label: 'Growth Payouts 1–4+ — Capped at $1,000/req (35% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, desc: '25K Growth accounts require a $26,500 minimum balance, 5 profitable days, and a 35% consistency rule. Max payout is <strong>$1,000 per request</strong> at a 90/10 split.' }
         ]
       },
       {
-        label: '50K Growth ($145 · $0 Act.)', size: 50000, evalCost: 145, activationFee: 0,
+        label: '50K Growth ($101.50 · Reg $145 · $0 Act.)', size: 50000, evalCost: 101.5, listPrice: 145, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'g1', label: 'Growth Payout #1 — Max $1,500/req (35% Consistency)', ratio: 1.00, cap: 1500, buffer: 0, desc: '50K Growth Payout #1 is capped at <strong>$1,500</strong> (90/10 split, 35% consistency rule). Excess profit remains as equity.' },
           { id: 'g2', label: 'Growth Payout #2 — Max $2,000/req', ratio: 1.00, cap: 2000, buffer: 0, desc: '50K Growth Payout #2 scales to a <strong>$2,000</strong> cap per request.' },
@@ -916,7 +916,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '100K Growth ($255 · $0 Act.)', size: 100000, evalCost: 255, activationFee: 0,
+        label: '100K Growth ($178.50 · Reg $255 · $0 Act.)', size: 100000, evalCost: 178.5, listPrice: 255, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'g1', label: 'Growth Payout #1 — Max $2,000/req (35% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, desc: '100K Growth Payout #1 is capped at <strong>$2,000</strong> per request at a 90/10 split.' },
           { id: 'g2', label: 'Growth Payout #2 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '100K Growth Payout #2 is capped at <strong>$2,500</strong> per request.' },
@@ -925,7 +925,7 @@ const FIRMS = {
         ]
       },
       {
-        label: '150K Growth ($369 · $0 Act.)', size: 150000, evalCost: 369, activationFee: 0,
+        label: '150K Growth ($258.30 · Reg $369 · $0 Act.)', size: 150000, evalCost: 258.3, listPrice: 369, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'g1', label: 'Growth Payout #1 — Max $2,500/req (35% Consistency)', ratio: 1.00, cap: 2500, buffer: 0, desc: '150K Growth Payout #1 is capped at <strong>$2,500</strong> per request at a 90/10 split.' },
           { id: 'g2', label: 'Growth Payout #2 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '150K Growth Payout #2 is capped at <strong>$3,000</strong> per request.' },
@@ -934,55 +934,55 @@ const FIRMS = {
         ]
       },
       {
-        label: '25K Select ($109 · $0 Act.)', size: 25000, evalCost: 109, activationFee: 0,
+        label: '25K Select ($76.30 · Reg $109 · $0 Act.)', size: 25000, evalCost: 76.3, listPrice: 109, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $1,250)', ratio: 0.50, cap: 1250, buffer: 0, desc: 'Select Flex has <strong>no funded consistency rule</strong> and lets you withdraw up to <strong>50% of total profit</strong> capped at <strong>$1,250</strong> per request (90/10 split).' },
           { id: 'sdaily', label: 'Select Daily — Max $600/req Daily Cap', ratio: 1.00, cap: 600, buffer: 0, desc: 'Select Daily unlocks daily payouts capped at <strong>$600</strong> per request on a 25K account (90/10 split).' }
         ]
       },
       {
-        label: '50K Select ($165 · $0 Act.)', size: 50000, evalCost: 165, activationFee: 0,
+        label: '50K Select ($115.50 · Reg $165 · $0 Act.)', size: 50000, evalCost: 115.5, listPrice: 165, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $2,000)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Select Flex allows up to <strong>50% of total profit</strong> per payout, capped at <strong>$2,000</strong> per request (no funded consistency rule).' },
           { id: 'sdaily', label: 'Select Daily — Max $1,000/req Daily Cap', ratio: 1.00, cap: 1000, buffer: 0, desc: '50K Select Daily unlocks daily payouts capped at <strong>$1,000</strong> per request.' }
         ]
       },
       {
-        label: '100K Select ($265 · $0 Act.)', size: 100000, evalCost: 265, activationFee: 0,
+        label: '100K Select ($185.50 · Reg $265 · $0 Act.)', size: 100000, evalCost: 185.5, listPrice: 265, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $3,000)', ratio: 0.50, cap: 3000, buffer: 0, desc: '100K Select Flex allows up to <strong>50% of total profit</strong> per payout, capped at <strong>$3,000</strong> per request.' },
           { id: 'sdaily', label: 'Select Daily — Max $1,500/req Daily Cap', ratio: 1.00, cap: 1500, buffer: 0, desc: '100K Select Daily unlocks daily payouts capped at <strong>$1,500</strong> per request.' }
         ]
       },
       {
-        label: '150K Select ($369 · $0 Act.)', size: 150000, evalCost: 369, activationFee: 0,
+        label: '150K Select ($258.30 · Reg $369 · $0 Act.)', size: 150000, evalCost: 258.3, listPrice: 369, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $4,500)', ratio: 0.50, cap: 4500, buffer: 0, desc: '150K Select Flex allows up to <strong>50% of total profit</strong> per payout, capped at <strong>$4,500</strong> per request.' },
           { id: 'sdaily', label: 'Select Daily — Max $2,500/req Daily Cap', ratio: 1.00, cap: 2500, buffer: 0, desc: '150K Select Daily unlocks daily payouts capped at <strong>$2,500</strong> per request.' }
         ]
       },
       {
-        label: '25K Lightning Instant ($345 · $0 Act.)', size: 25000, evalCost: 345, activationFee: 0,
+        label: '25K Lightning Instant ($241.50 · Reg $345 · $0 Act.)', size: 25000, evalCost: 241.5, listPrice: 345, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'l1', label: 'Lightning Instant — Max $1,000/req (20%–30% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, desc: '25K Lightning skips the evaluation and caps payouts at <strong>$1,000</strong> per request (20% consistency 1st payout, 25% 2nd, 30% 3rd+).' }
         ]
       },
       {
-        label: '50K Lightning Instant ($492 · $0 Act.)', size: 50000, evalCost: 492, activationFee: 0,
+        label: '50K Lightning Instant ($344.40 · Reg $492 · $0 Act.)', size: 50000, evalCost: 344.4, listPrice: 492, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'l1', label: 'Lightning Payouts #1–3 — Max $2,000/req (20%–30% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, desc: '50K Lightning Instant caps Payouts #1–3 at <strong>$2,000</strong> per request (90/10 split).' },
           { id: 'l4', label: 'Lightning Payouts #4+ — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K Lightning Instant Payouts #4+ scale to a <strong>$2,500</strong> cap.' }
         ]
       },
       {
-        label: '100K Lightning Instant ($660 · $0 Act.)', size: 100000, evalCost: 660, activationFee: 0,
+        label: '100K Lightning Instant ($462 · Reg $660 · $0 Act.)', size: 100000, evalCost: 462, listPrice: 660, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'l1', label: 'Lightning Payouts #1–3 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '100K Lightning Instant caps Payouts #1–3 at <strong>$2,500</strong> per request (90/10 split).' },
           { id: 'l4', label: 'Lightning Payouts #4+ — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K Lightning Instant Payouts #4+ scale to a <strong>$3,000</strong> cap.' }
         ]
       },
       {
-        label: '150K Lightning Instant ($796 · $0 Act.)', size: 150000, evalCost: 796, activationFee: 0,
+        label: '150K Lightning Instant ($557.20 · Reg $796 · $0 Act.)', size: 150000, evalCost: 557.2, listPrice: 796, promoCode: 'TRUSTED', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'l1', label: 'Lightning Payouts #1–3 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '150K Lightning Instant caps Payouts #1–3 at <strong>$3,000</strong> per request (90/10 split).' },
           { id: 'l4', label: 'Lightning Payouts #4+ — Max $3,500/req', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K Lightning Instant Payouts #4+ scale to a <strong>$3,500</strong> cap.' }
@@ -998,73 +998,73 @@ const FIRMS = {
     badge: 'Rapid (90% Above Buffer) · Pro (80% / 60% Pre-Buffer) · Builder Caps · $0 Act.',
     accounts: [
       {
-        label: '25K Rapid ($105 · $0 Act.)', size: 25000, evalCost: 105, activationFee: 0,
+        label: '25K Rapid ($63 · Reg $105 · $0 Act.)', size: 25000, evalCost: 63, listPrice: 105, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'r1', label: '1st Payout ($1,100 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 1100, split: 90, desc: '25K Rapid requires clearing a <strong>$1,100 buffer</strong> (MLL + $100). Everything above $1,100 is 100% withdrawable every 24h at a 90/10 split ($500 min).' },
           { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'Once your $1,100 safety buffer is established, 100% of new profits above it can be withdrawn daily at a 90/10 split.' }
         ]
       },
       {
-        label: '50K Rapid ($209 · $0 Act.)', size: 50000, evalCost: 209, activationFee: 0,
+        label: '50K Rapid ($125.40 · Reg $209 · $0 Act.)', size: 50000, evalCost: 125.4, listPrice: 209, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'r1', label: '1st Payout ($2,100 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 2100, split: 90, desc: '50K Rapid requires retaining a <strong>$2,100 buffer</strong> above starting balance. Profits above $2,100 are withdrawable daily at 90/10.' },
           { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'With the $2,100 buffer already cleared, 100% of new profits are withdrawable every 24h at 90/10.' }
         ]
       },
       {
-        label: '100K Rapid ($278 · $0 Act.)', size: 100000, evalCost: 278, activationFee: 0,
+        label: '100K Rapid ($166.80 · Reg $278 · $0 Act.)', size: 100000, evalCost: 166.8, listPrice: 278, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'r1', label: '1st Payout ($3,100 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 3100, split: 90, desc: '100K Rapid requires retaining a <strong>$3,100 buffer</strong>. Everything above $3,100 is withdrawable daily at 90/10.' },
           { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'With the $3,100 buffer cleared, 100% of new profits are withdrawable daily at 90/10.' }
         ]
       },
       {
-        label: '150K Rapid ($347 · $0 Act.)', size: 150000, evalCost: 347, activationFee: 0,
+        label: '150K Rapid ($208.20 · Reg $347 · $0 Act.)', size: 150000, evalCost: 208.2, listPrice: 347, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'r1', label: '1st Payout ($4,600 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 4600, split: 90, desc: '150K Rapid requires retaining a <strong>$4,600 buffer</strong>. Everything above $4,600 is withdrawable daily at 90/10.' },
           { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'With the $4,600 buffer cleared, 100% of new profits are withdrawable daily at 90/10.' }
         ]
       },
       {
-        label: '50K Pro ($265 · $0 Act.)', size: 50000, evalCost: 265, activationFee: 0,
+        label: '50K Pro ($159 · Reg $265 · $0 Act.)', size: 50000, evalCost: 159, listPrice: 265, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'p_above', label: 'Above Buffer ($2,100 Retained · 80% Split · 14-Day Cycle)', ratio: 1.00, cap: 0, buffer: 2100, split: 80, desc: '50K Pro pays every 14 calendar days at an <strong>80/20 split</strong> once the $2,100 buffer is retained ($1,000 min withdrawal).' },
           { id: 'p_pre', label: 'Pre-Buffer Withdrawal — 60% Max Rule (80% Split)', ratio: 0.60, cap: 0, buffer: 0, split: 80, desc: 'MFFU Pro allows withdrawing <strong>up to 60% of profits</strong> even before fully clearing the $2,100 buffer zone.' }
         ]
       },
       {
-        label: '100K Pro ($344 · $0 Act.)', size: 100000, evalCost: 344, activationFee: 0,
+        label: '100K Pro ($206.40 · Reg $344 · $0 Act.)', size: 100000, evalCost: 206.4, listPrice: 344, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'p_above', label: 'Above Buffer ($3,100 Retained · 80% Split · 14-Day Cycle)', ratio: 1.00, cap: 0, buffer: 3100, split: 80, desc: '100K Pro pays every 14 days at an <strong>80/20 split</strong> above the $3,100 buffer.' },
           { id: 'p_pre', label: 'Pre-Buffer Withdrawal — 60% Max Rule (80% Split)', ratio: 0.60, cap: 0, buffer: 0, split: 80, desc: 'Pre-buffer rule allows withdrawing up to <strong>60% of profits</strong> while building your buffer.' }
         ]
       },
       {
-        label: '25K Builder ($92 · $0 Act.)', size: 25000, evalCost: 92, activationFee: 0,
+        label: '25K Builder ($55.20 · Reg $92 · $0 Act.)', size: 25000, evalCost: 55.2, listPrice: 92, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'b1', label: 'Builder Plan — Max $1,000/req (80% Split · 50% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, split: 80, desc: '25K Builder pays every 48h at an <strong>80/20 split</strong>, capped at <strong>$1,000</strong> per request with a 50% consistency rule (5 payouts to Live).' }
         ]
       },
       {
-        label: '50K Builder ($153 · $0 Act.)', size: 50000, evalCost: 153, activationFee: 0,
+        label: '50K Builder ($91.80 · Reg $153 · $0 Act.)', size: 50000, evalCost: 91.8, listPrice: 153, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'b1', label: 'Builder Plan — Max $2,000/req (80% Split · 50% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, split: 80, desc: '50K Builder pays every 48h at an <strong>80/20 split</strong>, capped at <strong>$2,000</strong> per request with a 50% consistency rule.' }
         ]
       },
       {
-        label: '25K Flex ($95 · $0 Act.)', size: 25000, evalCost: 95, activationFee: 0,
+        label: '25K Flex ($57 · Reg $95 · $0 Act.)', size: 25000, evalCost: 57, listPrice: 95, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'f1', label: 'Flex Plan — 50% Max Profit Rule (Cap $1,000)', ratio: 0.50, cap: 1000, buffer: 0, split: 80, desc: 'MFFU Flex permits withdrawing up to <strong>50% of total profits</strong> per request (5 winning days of $150+), leaving 50% as account stability.' }
         ]
       },
       {
-        label: '50K Flex ($153 · $0 Act.)', size: 50000, evalCost: 153, activationFee: 0,
+        label: '50K Flex ($91.80 · Reg $153 · $0 Act.)', size: 50000, evalCost: 91.8, listPrice: 153, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'f1', label: 'Flex Plan — 50% Max Profit Rule (Cap $2,000)', ratio: 0.50, cap: 2000, buffer: 0, split: 80, desc: '50K Flex permits withdrawing up to <strong>50% of total profits</strong> per request, capped at <strong>$2,000</strong>.' }
         ]
       },
       {
-        label: '50K Core ($77 · $0 Act.)', size: 50000, evalCost: 77, activationFee: 0,
+        label: '50K Core ($46.20 · Reg $77 · $0 Act.)', size: 50000, evalCost: 46.2, listPrice: 77, promoCode: 'BRIDGE', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'c1', label: 'Core Plan — 80% Split (Every 5 Winning Days)', ratio: 1.00, cap: 0, buffer: 0, split: 80, desc: 'Core accounts feature an <strong>80/20 split</strong> with withdrawals unlocked every 5 winning trading days ($250 min).' }
         ]
@@ -1079,72 +1079,72 @@ const FIRMS = {
     badge: '90/10 Split · LucidFlex 50% Cap · LucidPro Buffer · 15-Min Plaid ACH',
     accounts: [
       {
-        label: '25K LucidFlex ($116 · $0 Act.)', size: 25000, evalCost: 116, activationFee: 0,
+        label: '25K LucidFlex ($53.20 · Reg $76 · $0 Act.)', size: 25000, evalCost: 53.2, listPrice: 76, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $1,000/req (No Buffer · No Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K LucidFlex requires <strong>no buffer balance</strong> and no consistency rule, allowing up to <strong>50% of profits</strong> capped at <strong>$1,000</strong> per request (5 payouts max before Live).' }]
       },
       {
-        label: '50K LucidFlex ($140 · $0 Act.)', size: 50000, evalCost: 140, activationFee: 0,
+        label: '50K LucidFlex ($88.20 · Reg $126 · $0 Act.)', size: 50000, evalCost: 88.2, listPrice: 126, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $2,000/req (No Buffer · No Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K LucidFlex allows withdrawing up to <strong>50% of profits</strong> capped at <strong>$2,000</strong> per request with ~15-min Plaid processing.' }]
       },
       {
-        label: '100K LucidFlex ($225 · $0 Act.)', size: 100000, evalCost: 225, activationFee: 0,
+        label: '100K LucidFlex ($150.50 · Reg $215 · $0 Act.)', size: 100000, evalCost: 150.5, listPrice: 215, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $2,500/req (No Buffer · No Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K LucidFlex allows withdrawing up to <strong>50% of profits</strong> capped at <strong>$2,500</strong> per request.' }]
       },
       {
-        label: '150K LucidFlex ($420 · $0 Act.)', size: 150000, evalCost: 420, activationFee: 0,
+        label: '150K LucidFlex ($226.10 · Reg $323 · $0 Act.)', size: 150000, evalCost: 226.1, listPrice: 323, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $3,000/req (No Buffer · No Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K LucidFlex allows withdrawing up to <strong>50% of profits</strong> capped at <strong>$3,000</strong> per request.' }]
       },
       {
-        label: '25K LucidPro ($135 · $0 Act.)', size: 25000, evalCost: 135, activationFee: 0,
+        label: '25K LucidPro ($81.20 · Reg $116 · $0 Act.)', size: 25000, evalCost: 81.2, listPrice: 116, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'lp1', label: 'Payout #1 ($1,100 Buffer Retained · Max $1,000)', ratio: 1.00, cap: 1000, buffer: 1100, desc: '25K LucidPro requires retaining a <strong>$1,100 buffer</strong> (MLL + $100) and enforces a 40% consistency rule. Payout #1 cap: <strong>$1,000</strong>.' },
           { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $1,500)', ratio: 1.00, cap: 1500, buffer: 0, desc: '25K LucidPro Payouts #2+ scale to <strong>$1,500</strong> max per request above your safety buffer.' }
         ]
       },
       {
-        label: '50K LucidPro ($185 · $0 Act.)', size: 50000, evalCost: 185, activationFee: 0,
+        label: '50K LucidPro ($129.50 · Reg $185 · $0 Act.)', size: 50000, evalCost: 129.5, listPrice: 185, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'lp1', label: 'Payout #1 ($2,100 Buffer Retained · Max $2,000)', ratio: 1.00, cap: 2000, buffer: 2100, desc: '50K LucidPro requires retaining a <strong>$2,100 buffer</strong> (MLL + $100) and a 40% consistency rule. Payout #1 cap: <strong>$2,000</strong>.' },
           { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K LucidPro Payouts #2+ scale to <strong>$2,500</strong> max per request.' }
         ]
       },
       {
-        label: '100K LucidPro ($285 · $0 Act.)', size: 100000, evalCost: 285, activationFee: 0,
+        label: '100K LucidPro ($199.50 · Reg $285 · $0 Act.)', size: 100000, evalCost: 199.5, listPrice: 285, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'lp1', label: 'Payout #1 ($3,100 Buffer Retained · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 3100, desc: '100K LucidPro requires retaining a <strong>$3,100 buffer</strong>. Payout #1 cap: <strong>$2,500</strong>.' },
           { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K LucidPro Payouts #2+ scale to <strong>$3,000</strong> max per request.' }
         ]
       },
       {
-        label: '150K LucidPro ($370 · $0 Act.)', size: 150000, evalCost: 370, activationFee: 0,
+        label: '150K LucidPro ($259 · Reg $370 · $0 Act.)', size: 150000, evalCost: 259, listPrice: 370, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'lp1', label: 'Payout #1 ($4,600 Buffer Retained · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 4600, desc: '150K LucidPro requires retaining a <strong>$4,600 buffer</strong>. Payout #1 cap: <strong>$3,000</strong>.' },
           { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $3,500)', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K LucidPro Payouts #2+ scale to <strong>$3,500</strong> max per request.' }
         ]
       },
       {
-        label: '25K LucidDirect Instant ($340 · $0 Act.)', size: 25000, evalCost: 340, activationFee: 0,
+        label: '25K LucidDirect Instant ($238 · Reg $340 · $0 Act.)', size: 25000, evalCost: 238, listPrice: 340, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'ld1', label: 'Payouts #1–3 — Max $1,000/req (20% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, desc: '25K LucidDirect instant account enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$1,000</strong>.' },
           { id: 'ld2', label: 'Payouts #4–5 — Max $1,500/req', ratio: 1.00, cap: 1500, buffer: 0, desc: '25K LucidDirect Payouts #4–5 scale to <strong>$1,500</strong>.' }
         ]
       },
       {
-        label: '50K LucidDirect Instant ($520 · $0 Act.)', size: 50000, evalCost: 520, activationFee: 0,
+        label: '50K LucidDirect Instant ($364 · Reg $520 · $0 Act.)', size: 50000, evalCost: 364, listPrice: 520, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'ld1', label: 'Payouts #1–3 — Max $2,000/req (20% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, desc: '50K LucidDirect enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$2,000</strong>.' },
           { id: 'ld2', label: 'Payouts #4–5 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K LucidDirect Payouts #4–5 scale to <strong>$2,500</strong>.' }
         ]
       },
       {
-        label: '100K LucidDirect Instant ($700 · $0 Act.)', size: 100000, evalCost: 700, activationFee: 0,
+        label: '100K LucidDirect Instant ($490 · Reg $700 · $0 Act.)', size: 100000, evalCost: 490, listPrice: 700, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'ld1', label: 'Payouts #1–3 — Max $2,500/req (20% Consistency)', ratio: 1.00, cap: 2500, buffer: 0, desc: '100K LucidDirect enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$2,500</strong>.' },
           { id: 'ld2', label: 'Payouts #4–5 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K LucidDirect Payouts #4–5 scale to <strong>$3,000</strong>.' }
         ]
       },
       {
-        label: '150K LucidDirect Instant ($840 · $0 Act.)', size: 150000, evalCost: 840, activationFee: 0,
+        label: '150K LucidDirect Instant ($588 · Reg $840 · $0 Act.)', size: 150000, evalCost: 588, listPrice: 840, promoCode: 'PFT', promoPct: 30, activationFee: 0,
         stages: [
           { id: 'ld1', label: 'Payouts #1–3 — Max $3,000/req (20% Consistency)', ratio: 1.00, cap: 3000, buffer: 0, desc: '150K LucidDirect enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$3,000</strong>.' },
           { id: 'ld2', label: 'Payouts #4–5 — Max $3,500/req', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K LucidDirect Payouts #4–5 scale to <strong>$3,500</strong>.' }
@@ -1159,19 +1159,19 @@ const FIRMS = {
     first100k: 0,
     badge: '90/10 Split · 50% Profit Withdrawal Rule · Up to $15K Cap · $0 Act.',
     accounts: [
-      { label: '25K Zero ($89 · $0 Act.)', size: 25000, evalCost: 89, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $1,000/req · 40% Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$1,000</strong> per request (5 winning days of $200+, 40% consistency, up to 4x/mo).' }] },
-      { label: '50K Zero ($169 · $0 Act.)', size: 50000, evalCost: 169, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $1,500/req · 40% Consistency)', ratio: 0.50, cap: 1500, buffer: 0, desc: '50K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$1,500</strong> per request (90/10 split).' }] },
-      { label: '100K Zero ($279 · $0 Act.)', size: 100000, evalCost: 279, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $2,500/req · 40% Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$2,500</strong> per request (90/10 split).' }] },
-      { label: '50K Standard ($129 · $0 Act.)', size: 50000, evalCost: 129, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $3,000/req · 40% Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '50K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$3,000</strong> per request ($500 min, 40% consistency).' }] },
-      { label: '100K Standard ($239 · $0 Act.)', size: 100000, evalCost: 239, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $4,000/req · 40% Consistency)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$4,000</strong> per request.' }] },
-      { label: '150K Standard ($349 · $0 Act.)', size: 150000, evalCost: 349, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $5,000/req · 40% Consistency)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$5,000</strong> per request.' }] },
-      { label: '50K Advanced ($209 · $0 Act.)', size: 50000, evalCost: 209, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: 'Alpha Advanced allows up to <strong>50% of profit</strong> with an industry-leading <strong>$15,000 max cap</strong> per request and <strong>no funded consistency rule</strong>.' }] },
-      { label: '100K Advanced ($349 · $0 Act.)', size: 100000, evalCost: 349, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: '100K Alpha Advanced: <strong>50% of profit</strong> up to <strong>$15,000</strong> per request, no consistency rule.' }] },
-      { label: '150K Advanced ($489 · $0 Act.)', size: 150000, evalCost: 489, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: '150K Alpha Advanced: <strong>50% of profit</strong> up to <strong>$15,000</strong> per request, no consistency rule.' }] },
-      { label: '25K Direct ($349 · $0 Act.)', size: 25000, evalCost: 349, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $1,000/req · 20% Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Alpha Direct skips evaluation, uses a 20% consistency rule, and caps payouts at <strong>50% of profit up to $1,000</strong>.' }] },
-      { label: '50K Direct ($519 · $0 Act.)', size: 50000, evalCost: 519, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $2,000/req · 20% Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Alpha Direct caps payouts at <strong>50% of profit up to $2,000</strong> (20% consistency).' }] },
-      { label: '100K Direct ($689 · $0 Act.)', size: 100000, evalCost: 689, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $2,500/req · 20% Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Alpha Direct caps payouts at <strong>50% of profit up to $2,500</strong> (20% consistency).' }] },
-      { label: '150K Direct ($859 · $0 Act.)', size: 150000, evalCost: 859, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $3,000/req · 20% Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K Alpha Direct caps payouts at <strong>50% of profit up to $3,000</strong> (20% consistency).' }] }
+      { label: '25K Zero ($53.40 · Reg $89 · $0 Act.)', size: 25000, evalCost: 53.4, listPrice: 89, promoCode: 'ALPHA40', promoPct: 40, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $1,000/req · 40% Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$1,000</strong> per request (5 winning days of $200+, 40% consistency, up to 4x/mo).' }] },
+      { label: '50K Zero ($83.40 · Reg $139 · $0 Act.)', size: 50000, evalCost: 83.4, listPrice: 139, promoCode: 'ALPHA40', promoPct: 40, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $1,500/req · 40% Consistency)', ratio: 0.50, cap: 1500, buffer: 0, desc: '50K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$1,500</strong> per request (90/10 split).' }] },
+      { label: '100K Zero ($167.40 · Reg $279 · $0 Act.)', size: 100000, evalCost: 167.4, listPrice: 279, promoCode: 'ALPHA40', promoPct: 40, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $2,500/req · 40% Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$2,500</strong> per request (90/10 split).' }] },
+      { label: '50K Standard ($64.50 · Reg $129 · $0 Act.)', size: 50000, evalCost: 64.5, listPrice: 129, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $3,000/req · 40% Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '50K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$3,000</strong> per request ($500 min, 40% consistency).' }] },
+      { label: '100K Standard ($119.50 · Reg $239 · $0 Act.)', size: 100000, evalCost: 119.5, listPrice: 239, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $4,000/req · 40% Consistency)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$4,000</strong> per request.' }] },
+      { label: '150K Standard ($174.50 · Reg $349 · $0 Act.)', size: 150000, evalCost: 174.5, listPrice: 349, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $5,000/req · 40% Consistency)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$5,000</strong> per request.' }] },
+      { label: '50K Advanced ($104.50 · Reg $209 · $0 Act.)', size: 50000, evalCost: 104.5, listPrice: 209, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: 'Alpha Advanced allows up to <strong>50% of profit</strong> with an industry-leading <strong>$15,000 max cap</strong> per request and <strong>no funded consistency rule</strong>.' }] },
+      { label: '100K Advanced ($174.50 · Reg $349 · $0 Act.)', size: 100000, evalCost: 174.5, listPrice: 349, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: '100K Alpha Advanced: <strong>50% of profit</strong> up to <strong>$15,000</strong> per request, no consistency rule.' }] },
+      { label: '150K Advanced ($244.50 · Reg $489 · $0 Act.)', size: 150000, evalCost: 244.5, listPrice: 489, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: '150K Alpha Advanced: <strong>50% of profit</strong> up to <strong>$15,000</strong> per request, no consistency rule.' }] },
+      { label: '25K Direct ($174.50 · Reg $349 · $0 Act.)', size: 25000, evalCost: 174.5, listPrice: 349, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $1,000/req · 20% Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Alpha Direct skips evaluation, uses a 20% consistency rule, and caps payouts at <strong>50% of profit up to $1,000</strong>.' }] },
+      { label: '50K Direct ($259.50 · Reg $519 · $0 Act.)', size: 50000, evalCost: 259.5, listPrice: 519, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $2,000/req · 20% Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Alpha Direct caps payouts at <strong>50% of profit up to $2,000</strong> (20% consistency).' }] },
+      { label: '100K Direct ($344.50 · Reg $689 · $0 Act.)', size: 100000, evalCost: 344.5, listPrice: 689, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $2,500/req · 20% Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Alpha Direct caps payouts at <strong>50% of profit up to $2,500</strong> (20% consistency).' }] },
+      { label: '150K Direct ($429.50 · Reg $859 · $0 Act.)', size: 150000, evalCost: 429.5, listPrice: 859, promoCode: 'ALPHA50', promoPct: 50, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $3,000/req · 20% Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K Alpha Direct caps payouts at <strong>50% of profit up to $3,000</strong> (20% consistency).' }] }
     ]
   },
 
@@ -1181,11 +1181,11 @@ const FIRMS = {
     first100k: 0,
     badge: 'Day 1 Daily Payouts · PRO Buffer Zone (80%) · PRO+ No Buffer (90%)',
     accounts: [
-      { label: '25K Plan ($150/mo · $130 Act.)', size: 25000, evalCost: 150, activationFee: 130, stages: tptStages(1500) },
-      { label: '50K Plan ($170/mo · $130 Act.)', size: 50000, evalCost: 170, activationFee: 130, stages: tptStages(2000) },
-      { label: '75K Plan ($245/mo · $130 Act.)', size: 75000, evalCost: 245, activationFee: 130, stages: tptStages(2500) },
-      { label: '100K Plan ($330/mo · $130 Act.)', size: 100000, evalCost: 330, activationFee: 130, stages: tptStages(3000) },
-      { label: '150K Plan ($360/mo · $130 Act.)', size: 150000, evalCost: 360, activationFee: 130, stages: tptStages(4500) }
+      { label: '25K Plan ($90/mo · Reg $150 · $0 Act w/ NOFEE40)', size: 25000, evalCost: 90, listPrice: 150, promoCode: 'NOFEE40', promoPct: 40, mo: true, actNote: 'Waived to $0 w/ NOFEE40', activationFee: 130, stages: tptStages(1500) },
+      { label: '50K Plan ($102/mo · Reg $170 · $0 Act w/ NOFEE40)', size: 50000, evalCost: 102, listPrice: 170, promoCode: 'NOFEE40', promoPct: 40, mo: true, actNote: 'Waived to $0 w/ NOFEE40', activationFee: 130, stages: tptStages(2000) },
+      { label: '75K Plan ($147/mo · Reg $245 · $0 Act w/ NOFEE40)', size: 75000, evalCost: 147, listPrice: 245, promoCode: 'NOFEE40', promoPct: 40, mo: true, actNote: 'Waived to $0 w/ NOFEE40', activationFee: 130, stages: tptStages(2500) },
+      { label: '100K Plan ($198/mo · Reg $330 · $0 Act w/ NOFEE40)', size: 100000, evalCost: 198, listPrice: 330, promoCode: 'NOFEE40', promoPct: 40, mo: true, actNote: 'Waived to $0 w/ NOFEE40', activationFee: 130, stages: tptStages(3000) },
+      { label: '150K Plan ($216/mo · Reg $360 · $0 Act w/ NOFEE40)', size: 150000, evalCost: 216, listPrice: 360, promoCode: 'NOFEE40', promoPct: 40, mo: true, actNote: 'Waived to $0 w/ NOFEE40', activationFee: 130, stages: tptStages(4500) }
     ]
   },
 
@@ -1196,40 +1196,40 @@ const FIRMS = {
     badge: 'Flex 95% (50% Rule + Cap) · Rapid 90% Tiered Caps · 5 Payout Cycles Max',
     accounts: [
       {
-        label: '50K Flex ($142 · $0 Act.)', size: 50000, evalCost: 142, activationFee: 0,
+        label: '50K Flex ($74.99 · Reg $141.99 · $0 Act.)', size: 50000, evalCost: 74.99, listPrice: 141.99, promoCode: 'FNFLEX', promoPct: 47, activationFee: 0,
         stages: [{ id: 'fx', label: 'Flex Model — 95% Split · 50% Cycle Profit (Max $1,500/req)', ratio: 0.50, cap: 1500, buffer: 0, split: 95, desc: '50K FundedNext Flex features a <strong>95% reward share</strong> and no funded consistency rule. You can withdraw up to <strong>50% of cycle profit</strong> capped at <strong>$1,500</strong> per request (5 Benchmark Days, 5 payouts max).' }]
       },
       {
-        label: '100K Flex ($274 · $0 Act.)', size: 100000, evalCost: 274, activationFee: 0,
+        label: '100K Flex ($144.99 · Reg $273.99 · $0 Act.)', size: 100000, evalCost: 144.99, listPrice: 273.99, promoCode: 'FNFLEX', promoPct: 47, activationFee: 0,
         stages: [{ id: 'fx', label: 'Flex Model — 95% Split · 50% Cycle Profit (Max $2,500/req)', ratio: 0.50, cap: 2500, buffer: 0, split: 95, desc: '100K FundedNext Flex features a <strong>95% reward share</strong>, withdrawing up to <strong>50% of cycle profit</strong> capped at <strong>$2,500</strong>.' }]
       },
       {
-        label: '150K Flex ($491 · $0 Act.)', size: 150000, evalCost: 491, activationFee: 0,
+        label: '150K Flex ($259.99 · Reg $490.99 · $0 Act.)', size: 150000, evalCost: 259.99, listPrice: 490.99, promoCode: 'FNFLEX', promoPct: 47, activationFee: 0,
         stages: [{ id: 'fx', label: 'Flex Model — 95% Split · 50% Cycle Profit (Max $4,000/req)', ratio: 0.50, cap: 4000, buffer: 0, split: 95, desc: '150K FundedNext Flex features a <strong>95% reward share</strong>, withdrawing up to <strong>50% of cycle profit</strong> capped at <strong>$4,000</strong>.' }]
       },
       {
-        label: '25K Rapid Pro / Daily ($126 · $0 Act.)', size: 25000, evalCost: 126, activationFee: 0,
+        label: '25K Rapid Pro / Daily ($64.99 · Reg $125.99 · $0 Act.)', size: 25000, evalCost: 64.99, listPrice: 125.99, promoCode: 'RAPID', promoPct: 48, activationFee: 0,
         stages: [
           { id: 'rp1', label: 'Rapid Payouts #1–3 — 90% Split (Max $600/req)', ratio: 1.00, cap: 600, buffer: 0, split: 90, desc: '25K Rapid caps Payouts #1–3 at <strong>$600</strong> per cycle (90% split; Rapid Daily requires EOD buffer MLL + $100).' },
           { id: 'rp4', label: 'Rapid Payouts #4–5 — 90% Split (Max $850/req)', ratio: 1.00, cap: 850, buffer: 0, split: 90, desc: '25K Rapid Payouts #4–5 scale to <strong>$850</strong> max per cycle.' }
         ]
       },
       {
-        label: '50K Rapid Pro / Daily ($300 · $0 Act.)', size: 50000, evalCost: 300, activationFee: 0,
+        label: '50K Rapid Pro / Daily ($149.99 · Reg $299.99 · $0 Act.)', size: 50000, evalCost: 149.99, listPrice: 299.99, promoCode: 'RAPID', promoPct: 50, activationFee: 0,
         stages: [
           { id: 'rp1', label: 'Rapid Payouts #1–3 — 90% Split (Max $1,000/req)', ratio: 1.00, cap: 1000, buffer: 0, split: 90, desc: '50K Rapid caps Payouts #1–3 at <strong>$1,000</strong> per cycle (90% split).' },
           { id: 'rp4', label: 'Rapid Payouts #4–5 — 90% Split (Max $1,250/req)', ratio: 1.00, cap: 1250, buffer: 0, split: 90, desc: '50K Rapid Payouts #4–5 scale to <strong>$1,250</strong> max per cycle.' }
         ]
       },
       {
-        label: '100K Rapid Pro / Daily ($484 · $0 Act.)', size: 100000, evalCost: 484, activationFee: 0,
+        label: '100K Rapid Pro / Daily ($249.99 · Reg $483.99 · $0 Act.)', size: 100000, evalCost: 249.99, listPrice: 483.99, promoCode: 'RAPID', promoPct: 48, activationFee: 0,
         stages: [
           { id: 'rp1', label: 'Rapid Payouts #1–3 — 90% Split (Max $2,000/req)', ratio: 1.00, cap: 2000, buffer: 0, split: 90, desc: '100K Rapid caps Payouts #1–3 at <strong>$2,000</strong> per cycle (90% split).' },
           { id: 'rp4', label: 'Rapid Payouts #4–5 — 90% Split (Max $2,500/req)', ratio: 1.00, cap: 2500, buffer: 0, split: 90, desc: '100K Rapid Payouts #4–5 scale to <strong>$2,500</strong> max per cycle.' }
         ]
       },
       {
-        label: '50K Legacy (Retired · Existing Accounts)', size: 50000, evalCost: 149, activationFee: 0,
+        label: '50K Legacy (Retired · $149 · Existing Accounts)', size: 50000, evalCost: 149, listPrice: 149, promoCode: '—', promoPct: 0, activationFee: 0,
         stages: [
           { id: 'leg1', label: 'Legacy (<30 Benchmark Days) — 80% Split · 50% Profit Cap', ratio: 0.50, cap: 0, buffer: 0, split: 80, desc: 'Retired Legacy accounts cap payouts at <strong>50% of profit</strong> at an 80% split until 30 benchmark days.' },
           { id: 'leg2', label: 'Legacy (30+ Benchmark Days) — 80% Split · 100% Uncapped', ratio: 1.00, cap: 0, buffer: 0, split: 80, desc: 'After 30 benchmark days, the 50% cap is removed on Legacy accounts.' }
@@ -1244,10 +1244,10 @@ const FIRMS = {
     first100k: 0,
     badge: '90/10 Split · Uncapped Daily Requests · $100 Min · $0 Activation',
     accounts: [
-      { label: '25K Starter ($150 · $0 Act.)', size: 25000, evalCost: 150, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures provides a <strong>90/10 profit split</strong> with <strong>no maximum payout cap</strong> and no percentage limit ($100 minimum, daily requests via ACH/Wire).' }] },
-      { label: '50K Core ($170 · $0 Act.)', size: 50000, evalCost: 170, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 50K: 90/10 split, no upper payout cap, $100 minimum, approved within 24h.' }] },
-      { label: '100K Pro ($300 · $0 Act.)', size: 100000, evalCost: 300, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 100K: 90/10 split, no upper payout cap, $100 minimum.' }] },
-      { label: '150K MAX ($350 · $0 Act.)', size: 150000, evalCost: 350, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 150K: 90/10 split, no upper payout cap, $100 minimum.' }] }
+      { label: '25K Starter ($75 · Reg $150 · $0 Act.)', size: 25000, evalCost: 75, listPrice: 150, promoCode: 'FPC50', promoPct: 50, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures provides a <strong>90/10 profit split</strong> with <strong>no maximum payout cap</strong> and no percentage limit ($100 minimum, daily requests via ACH/Wire).' }] },
+      { label: '50K Core ($85 · Reg $170 · $0 Act.)', size: 50000, evalCost: 85, listPrice: 170, promoCode: 'FPC50', promoPct: 50, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 50K: 90/10 split, no upper payout cap, $100 minimum, approved within 24h.' }] },
+      { label: '100K Pro ($150 · Reg $300 · $0 Act.)', size: 100000, evalCost: 150, listPrice: 300, promoCode: 'FPC50', promoPct: 50, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 100K: 90/10 split, no upper payout cap, $100 minimum.' }] },
+      { label: '150K MAX ($175 · Reg $350 · $0 Act.)', size: 150000, evalCost: 175, listPrice: 350, promoCode: 'FPC50', promoPct: 50, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 150K: 90/10 split, no upper payout cap, $100 minimum.' }] }
     ]
   },
 
@@ -1258,37 +1258,37 @@ const FIRMS = {
     badge: '90/10 Split · Prime (Buffer + Caps) · Clear (50% Profit Rule) · $0 Act.',
     accounts: [
       {
-        label: '25K Prime ($149 · $0 Act.)', size: 25000, evalCost: 149, activationFee: 0,
+        label: '25K Prime ($89.40 · Reg $149 · $0 Act.)', size: 25000, evalCost: 89.4, listPrice: 149, promoCode: 'PROP', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'pr1', label: 'Prime Payout #1 ($1,100 Buffer Retained · Max $1,000)', ratio: 1.00, cap: 1000, buffer: 1100, desc: '25K Prime requires retaining a <strong>$1,100 buffer</strong> ($26,100 min balance), enforces a 40% consistency rule, and caps Payout #1 at <strong>$1,000</strong>.' },
           { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $1,500)', ratio: 1.00, cap: 1500, buffer: 0, desc: '25K Prime Payouts #2+ scale to a <strong>$1,500</strong> cap per request (90/10 split).' }
         ]
       },
       {
-        label: '50K Prime ($185 · $0 Act.)', size: 50000, evalCost: 185, activationFee: 0,
+        label: '50K Prime ($111 · Reg $185 · $0 Act.)', size: 50000, evalCost: 111, listPrice: 185, promoCode: 'PROP', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'pr1', label: 'Prime Payout #1 ($2,100 Buffer Retained · Max $2,000)', ratio: 1.00, cap: 2000, buffer: 2100, desc: '50K Prime requires retaining a <strong>$2,100 buffer</strong> ($52,100 min balance), 40% consistency, and caps Payout #1 at <strong>$2,000</strong>.' },
           { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K Prime Payouts #2+ scale to a <strong>$2,500</strong> cap per request.' }
         ]
       },
       {
-        label: '100K Prime ($285 · $0 Act.)', size: 100000, evalCost: 285, activationFee: 0,
+        label: '100K Prime ($171 · Reg $285 · $0 Act.)', size: 100000, evalCost: 171, listPrice: 285, promoCode: 'PROP', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'pr1', label: 'Prime Payout #1 ($3,100 Buffer Retained · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 3100, desc: '100K Prime requires retaining a <strong>$3,100 buffer</strong> ($103,100 min balance). Payout #1 cap: <strong>$2,500</strong>.' },
           { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K Prime Payouts #2+ scale to <strong>$3,000</strong>.' }
         ]
       },
       {
-        label: '150K Prime ($429 · $0 Act.)', size: 150000, evalCost: 429, activationFee: 0,
+        label: '150K Prime ($257.40 · Reg $429 · $0 Act.)', size: 150000, evalCost: 257.4, listPrice: 429, promoCode: 'PROP', promoPct: 40, activationFee: 0,
         stages: [
           { id: 'pr1', label: 'Prime Payout #1 ($4,600 Buffer Retained · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 4600, desc: '150K Prime requires retaining a <strong>$4,600 buffer</strong> ($154,600 min balance). Payout #1 cap: <strong>$3,000</strong>.' },
           { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $3,500)', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K Prime Payouts #2+ scale to <strong>$3,500</strong>.' }
         ]
       },
-      { label: '25K Clear ($149 · $0 Act.)', size: 25000, evalCost: 149, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $1,000/req · No Funded Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Clear drops the funded consistency rule (requires 5 qualifying profitable days) and caps withdrawals at <strong>50% of profit up to $1,000</strong>.' }] },
-      { label: '50K Clear ($185 · $0 Act.)', size: 50000, evalCost: 185, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $2,000/req · No Funded Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Clear caps withdrawals at <strong>50% of profit up to $2,000</strong> (no funded consistency rule, 5 profitable days required).' }] },
-      { label: '100K Clear ($285 · $0 Act.)', size: 100000, evalCost: 285, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $2,500/req · No Funded Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Clear caps withdrawals at <strong>50% of profit up to $2,500</strong>.' }] },
-      { label: '150K Clear ($429 · $0 Act.)', size: 150000, evalCost: 429, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $3,000/req · No Funded Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K Clear caps withdrawals at <strong>50% of profit up to $3,000</strong>.' }] }
+      { label: '25K Clear ($89.40 · Reg $149 · $0 Act.)', size: 25000, evalCost: 89.4, listPrice: 149, promoCode: 'PROP', promoPct: 40, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $1,000/req · No Funded Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Clear drops the funded consistency rule (requires 5 qualifying profitable days) and caps withdrawals at <strong>50% of profit up to $1,000</strong>.' }] },
+      { label: '50K Clear ($111 · Reg $185 · $0 Act.)', size: 50000, evalCost: 111, listPrice: 185, promoCode: 'PROP', promoPct: 40, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $2,000/req · No Funded Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Clear caps withdrawals at <strong>50% of profit up to $2,000</strong> (no funded consistency rule, 5 profitable days required).' }] },
+      { label: '100K Clear ($171 · Reg $285 · $0 Act.)', size: 100000, evalCost: 171, listPrice: 285, promoCode: 'PROP', promoPct: 40, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $2,500/req · No Funded Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Clear caps withdrawals at <strong>50% of profit up to $2,500</strong>.' }] },
+      { label: '150K Clear ($257.40 · Reg $429 · $0 Act.)', size: 150000, evalCost: 257.4, listPrice: 429, promoCode: 'PROP', promoPct: 40, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $3,000/req · No Funded Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K Clear caps withdrawals at <strong>50% of profit up to $3,000</strong>.' }] }
     ]
   },
 
@@ -1298,11 +1298,11 @@ const FIRMS = {
     first100k: 0,
     badge: '90/10 Split · On-Demand Payouts · $100 Min · EOD Trailing',
     accounts: [
-      { label: '25K Standard ($59/mo · $149 Act.)', size: 25000, evalCost: 59, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry offers on-demand payouts ($100 min) at a 90/10 profit split once EOD trailing drawdown rules are cleared.' }] },
-      { label: '50K Standard ($89/mo · $149 Act.)', size: 50000, evalCost: 89, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 50K: On-demand payouts ($100 min), 90/10 split, no scaling limits.' }] },
-      { label: '100K Standard ($159/mo · $149 Act.)', size: 100000, evalCost: 159, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 100K: On-demand payouts ($100 min), 90/10 split.' }] },
-      { label: '150K Standard ($199/mo · $149 Act.)', size: 150000, evalCost: 199, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 150K: On-demand payouts ($100 min), 90/10 split.' }] },
-      { label: '50K Zero-Activation Tier ($149/mo · $0 Act.)', size: 50000, evalCost: 149, activationFee: 0, stages: [{ id: 'tr0', label: 'Funded Account — On-Demand ($0 Activation · 90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Higher monthly tier waives the $149 activation fee with on-demand payouts at a 90/10 split.' }] }
+      { label: '25K Standard ($35.40/mo · Reg $59 · $149 Act.)', size: 25000, evalCost: 35.4, listPrice: 59, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry offers on-demand payouts ($100 min) at a 90/10 profit split once EOD trailing drawdown rules are cleared.' }] },
+      { label: '50K Standard ($53.40/mo · Reg $89 · $149 Act.)', size: 50000, evalCost: 53.4, listPrice: 89, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 50K: On-demand payouts ($100 min), 90/10 split, no scaling limits.' }] },
+      { label: '100K Standard ($95.40/mo · Reg $159 · $149 Act.)', size: 100000, evalCost: 95.4, listPrice: 159, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 100K: On-demand payouts ($100 min), 90/10 split.' }] },
+      { label: '150K Standard ($119.40/mo · Reg $199 · $149 Act.)', size: 150000, evalCost: 119.4, listPrice: 199, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 150K: On-demand payouts ($100 min), 90/10 split.' }] },
+      { label: '50K Zero-Activation Tier ($89.40/mo · Reg $149 · $0 Act.)', size: 50000, evalCost: 89.4, listPrice: 149, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 0, stages: [{ id: 'tr0', label: 'Funded Account — On-Demand ($0 Activation · 90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Higher monthly tier waives the $149 activation fee with on-demand payouts at a 90/10 split.' }] }
     ]
   },
 
@@ -1312,10 +1312,10 @@ const FIRMS = {
     first100k: 0,
     badge: '⚠️ Firm Permanently Closed — Historical Reference Only',
     accounts: [
-      { label: '25K Daily Max (Historical · $1,250 Cap)', size: 25000, evalCost: 45, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($1,250 Cap)', ratio: 1.00, cap: 1250, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Prior to closure, 25K Daily Max accounts were capped at $1,250/day (90% split, 50% consistency).' }] },
-      { label: '50K Daily Max (Historical · $2,500 Cap)', size: 50000, evalCost: 80, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($2,500 Cap)', ratio: 1.00, cap: 2500, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 50K Daily Max cap was $2,500/day.' }] },
-      { label: '100K Daily Max (Historical · $3,750 Cap)', size: 100000, evalCost: 140, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($3,750 Cap)', ratio: 1.00, cap: 3750, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 100K Daily Max cap was $3,750/day.' }] },
-      { label: '150K Daily Max (Historical · $5,000 Cap)', size: 150000, evalCost: 175, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($5,000 Cap)', ratio: 1.00, cap: 5000, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 150K Daily Max cap was $5,000/day.' }] }
+      { label: '25K Daily Max (Historical · $45 · $1,250 Cap)', size: 25000, evalCost: 45, listPrice: 45, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($1,250 Cap)', ratio: 1.00, cap: 1250, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Prior to closure, 25K Daily Max accounts were capped at $1,250/day (90% split, 50% consistency).' }] },
+      { label: '50K Daily Max (Historical · $80 · $2,500 Cap)', size: 50000, evalCost: 80, listPrice: 80, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($2,500 Cap)', ratio: 1.00, cap: 2500, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 50K Daily Max cap was $2,500/day.' }] },
+      { label: '100K Daily Max (Historical · $140 · $3,750 Cap)', size: 100000, evalCost: 140, listPrice: 140, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($3,750 Cap)', ratio: 1.00, cap: 3750, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 100K Daily Max cap was $3,750/day.' }] },
+      { label: '150K Daily Max (Historical · $175 · $5,000 Cap)', size: 150000, evalCost: 175, listPrice: 175, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($5,000 Cap)', ratio: 1.00, cap: 5000, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 150K Daily Max cap was $5,000/day.' }] }
     ]
   }
 };
@@ -1345,7 +1345,10 @@ const resNet             = document.getElementById('res-net');
 
 // ── Helpers ───────────────────────────────────────────
 function fmt(n) {
-  return '$' + Math.round(n).toLocaleString('en-US');
+  const hasCents = Math.abs(n - Math.round(n)) > 0.004;
+  return '$' + (hasCents
+    ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+    : Math.round(n).toLocaleString('en-US'));
 }
 
 function getStagesFor(firm, acc) {
@@ -1393,9 +1396,12 @@ function updateLabels() {
   const stage = stages[stageIndex] || stages[0] || null;
 
   actLabel.textContent = acc.activationFee > 0
-    ? `${fmt(acc.activationFee)} (${firm.name})`
+    ? `${fmt(acc.activationFee)} (${firm.name}${acc.actNote ? ' · ' + acc.actNote : ''})`
     : 'No activation fee for this plan';
-  evalLabel.textContent = `${fmt(acc.evalCost)} (${acc.label})`;
+  const shortName = acc.label.split(' (')[0];
+  evalLabel.innerHTML = acc.promoPct > 0
+    ? `<strong style="color:var(--green)">${fmt(acc.evalCost)}${acc.mo ? '/mo' : ''}</strong> <s style="opacity:.55">${fmt(acc.listPrice)}${acc.mo ? '/mo' : ''}</s> <span style="font-size:11px;padding:1px 6px;border-radius:4px;background:rgba(16,185,129,.12);color:var(--green);font-weight:700">${acc.promoPct}% OFF · ${acc.promoCode}</span> (${shortName})`
+    : `${fmt(acc.evalCost)}${acc.mo ? '/mo' : ''} (${shortName})`;
 
   if (acc.activationFee === 0) {
     toggleAct.checked = false;
@@ -1478,7 +1484,7 @@ function calculate() {
   }
   if (toggleEval.checked) {
     fees += acc.evalCost;
-    feeDetails.push('Evaluation');
+    feeDetails.push(acc.promoPct > 0 ? `Eval (${acc.promoCode})` : 'Evaluation');
   }
 
   // 4. Net Payout
