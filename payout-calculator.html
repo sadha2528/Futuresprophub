@@ -583,16 +583,17 @@
           <option value="tradeify">Tradeify</option>
           <option value="mffu">MyFundedFutures (MFFU)</option>
           <option value="lucid">Lucid Trading</option>
-          <option value="onyx">Onyx Futures</option>
-          <option value="tpt">Take Profit Trader</option>
-          <option value="fundedseat">Funded Seat</option>
-          <option value="fundednext">FundedNext</option>
           <option value="alphafutures">Alpha Futures</option>
+          <option value="tpt">Take Profit Trader</option>
+          <option value="fundednext">FundedNext Futures</option>
+          <option value="onyx">Onyx Futures</option>
           <option value="fundyouredge">Fund Your Edge</option>
+          <option value="tradentry">Tradentry</option>
+          <option value="fundedseat">Funded Seat (Closed)</option>
         </select>
       </div>
       <div class="calc-field">
-        <label for="account-select">Account Size</label>
+        <label for="account-select">Account Plan &amp; Size</label>
         <select id="account-select">
           <!-- Populated dynamically -->
         </select>
@@ -601,7 +602,7 @@
 
     <div class="calc-row" id="stage-row" style="margin-bottom:16px;">
       <div class="calc-field full">
-        <label for="stage-select">Account Stage / Withdrawal Rule</label>
+        <label for="stage-select">Payout Stage / Withdrawal Rule</label>
         <select id="stage-select">
           <!-- Populated dynamically based on firm -->
         </select>
@@ -770,369 +771,551 @@
 
 <!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
 <script>
-// ── Comprehensive Prop Firm Payout Rules & Percentage Database ──────────
+// ── Current Prop Firm Payout Rules & Plan Matrix (Dec 2026) ─────────────
+function apexStages(ladder, safetyNet) {
+  return ladder.map((cap, idx) => ({
+    id: 'p' + (idx + 1),
+    label: idx === 0
+      ? `Payout #1 — Safety Net $${safetyNet.toLocaleString()} Retained (Cap $${cap.toLocaleString()})`
+      : idx === 5
+        ? `Payout #6 (Final PA Payout) — Cap $${cap.toLocaleString()}`
+        : `Payout #${idx + 1} — Cap $${cap.toLocaleString()}/request`,
+    ratio: 1.00,
+    cap: cap,
+    buffer: idx === 0 ? safetyNet : 0,
+    desc: `Apex 4.0 enforces a 6-payout ladder (account closes after Payout #6) and a 50% single-day consistency rule. Approved payouts are <strong>100% yours</strong> (first $25K cumulative, then 90%). ${idx === 0 ? `Your balance must stay above the <strong>$${safetyNet.toLocaleString()} Safety Net</strong> (drawdown + $100) on Payout #1.` : `Payout #${idx + 1} is capped at <strong>$${cap.toLocaleString()}</strong>.`}`
+  }));
+}
+
+function tptStages(bufferAmt) {
+  return [
+    {
+      id: 'pro_buf',
+      label: `PRO Account (1st Payout) — 80% Split · $${bufferAmt.toLocaleString()} Buffer Retained`,
+      ratio: 1.00,
+      cap: 0,
+      buffer: bufferAmt,
+      split: 80,
+      desc: `Take Profit Trader PRO accounts allow Day 1 withdrawals with <strong>no maximum dollar cap</strong>, at an 80/20 split. However, you must keep the <strong>$${bufferAmt.toLocaleString()} Buffer Zone</strong> (equal to max drawdown) in the account.`
+    },
+    {
+      id: 'pro_cleared',
+      label: 'PRO Account (Buffer Cleared) — 80% Split · 100% Above Buffer',
+      ratio: 1.00,
+      cap: 0,
+      buffer: 0,
+      split: 80,
+      desc: `Once your $${bufferAmt.toLocaleString()} buffer is already cleared, <strong>100% of new profits</strong> above the buffer can be withdrawn daily at an 80/20 split (no cap; $50 fee only if withdrawing under $250).`
+    },
+    {
+      id: 'pro_plus',
+      label: 'PRO+ Live Account — 90% Split · No Buffer Required (Uncapped)',
+      ratio: 1.00,
+      cap: 0,
+      buffer: 0,
+      split: 90,
+      desc: `Upon invitation to a PRO+ Live account, the profit split increases to <strong>90/10</strong> and the buffer restriction is completely removed with uncapped daily payouts.`
+    }
+  ];
+}
+
 const FIRMS = {
   topstep: {
     name: 'Topstep',
     split: 90,
-    first100k: 10000,
-    badge: '100% First $10K then 90% · 50% Max XFA Withdrawal Rule',
-    stages: [
-      { 
-        id: 'xfa', 
-        label: 'Express Funded Account (XFA) — 50% Max Withdrawal Rule', 
-        ratio: 0.50, 
-        cap: 0, 
-        desc: 'Topstep Express Funded Accounts (XFA) restrict each payout to <strong>50% of your account balance / profit</strong> per request (after 5 winning days of +$200). The remaining 50% stays in your account so you maintain your drawdown buffer.' 
-      },
-      { 
-        id: 'lfa', 
-        label: 'Live Funded Account (LFA) / 30+ Winning Days — 100% Uncapped', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Traders who reach 30 winning days (+$200/day) or transition to a Live Funded Account (LFA) can withdraw <strong>100% of their profits</strong> with no 50% restriction.' 
-      }
-    ],
+    first100k: 0,
+    badge: '90/10 Split · 50% Max XFA Balance Rule · Standard vs Consistency Path',
     accounts: [
-      { label: '50K Combine ($49/mo)', size: 50000, evalCost: 49, activationFee: 149 },
-      { label: '100K Combine ($99/mo)', size: 100000, evalCost: 99, activationFee: 149 },
-      { label: '150K Combine ($149/mo)', size: 150000, evalCost: 149, activationFee: 149 }
+      {
+        label: '50K Standard ($49/mo · $149 Act.)', size: 50000, evalCost: 49, activationFee: 149,
+        stages: [
+          { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $2,000/req · 5 Win Days)', ratio: 0.50, cap: 2000, buffer: 0, desc: 'Topstep Express Funded Account (XFA) Standard Path lets you withdraw <strong>up to 50% of your balance/profit</strong> per payout cycle (after 5 winning days of $150+), capped at <strong>$2,000</strong> on a 50K account. Standard 90/10 split applies.' },
+          { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $3,000/req · 3 Days, 40%)', ratio: 0.50, cap: 3000, buffer: 0, desc: 'Consistency Path requires 3 trading days with a 40% consistency target and increases the 50K XFA cap to <strong>$3,000</strong> per request (still subject to the 50% balance withdrawal rule).' },
+          { id: 'lfa', label: 'Live Funded Account (LFA) — 50% Rule (No Dollar Cap)', ratio: 0.50, cap: 0, buffer: 0, desc: 'Once called up to a Live Funded Account (LFA), per-request dollar caps are removed while the 50% balance rule remains until live milestones are met.' }
+        ]
+      },
+      {
+        label: '100K Standard ($99/mo · $149 Act.)', size: 100000, evalCost: 99, activationFee: 149,
+        stages: [
+          { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $3,000/req · 5 Win Days)', ratio: 0.50, cap: 3000, buffer: 0, desc: '100K XFA Standard Path restricts withdrawals to <strong>50% of balance/profit</strong>, capped at <strong>$3,000</strong> per request at a 90/10 split.' },
+          { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $4,000/req · 3 Days, 40%)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Consistency Path raises the per-request cap to <strong>$4,000</strong> (up to 50% of balance/profit) with a 40% consistency rule.' },
+          { id: 'lfa', label: 'Live Funded Account (LFA) — 50% Rule (No Dollar Cap)', ratio: 0.50, cap: 0, buffer: 0, desc: 'LFA removes dollar caps on 100K accounts while applying the 50% balance request rule.' }
+        ]
+      },
+      {
+        label: '150K Standard ($199/mo · $149 Act.)', size: 150000, evalCost: 199, activationFee: 149,
+        stages: [
+          { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $5,000/req · 5 Win Days)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K XFA Standard Path restricts withdrawals to <strong>50% of balance/profit</strong>, capped at <strong>$5,000</strong> per request at a 90/10 split.' },
+          { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $6,000/req · 3 Days, 40%)', ratio: 0.50, cap: 6000, buffer: 0, desc: '150K Consistency Path raises the per-request cap to <strong>$6,000</strong> (up to 50% of balance/profit).' },
+          { id: 'lfa', label: 'Live Funded Account (LFA) — 50% Rule (No Dollar Cap)', ratio: 0.50, cap: 0, buffer: 0, desc: 'LFA removes dollar caps on 150K accounts while applying the 50% balance request rule.' }
+        ]
+      },
+      {
+        label: '50K No Activation ($95/mo · $0 Act.)', size: 50000, evalCost: 95, activationFee: 0,
+        stages: [
+          { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $2,000/req · 5 Win Days)', ratio: 0.50, cap: 2000, buffer: 0, desc: 'No Activation Fee plan waives the $149 XFA fee. Withdrawals follow the 50% rule capped at <strong>$2,000</strong> per request (90/10 split).' },
+          { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $3,000/req · 3 Days, 40%)', ratio: 0.50, cap: 3000, buffer: 0, desc: 'No Activation Fee plan on Consistency Path: 50% rule up to <strong>$3,000</strong> per request.' },
+          { id: 'lfa', label: 'Live Funded Account (LFA) — 50% Rule (No Dollar Cap)', ratio: 0.50, cap: 0, buffer: 0, desc: 'LFA removes dollar caps while applying the 50% balance request rule.' }
+        ]
+      },
+      {
+        label: '100K No Activation ($149/mo · $0 Act.)', size: 100000, evalCost: 149, activationFee: 0,
+        stages: [
+          { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $3,000/req · 5 Win Days)', ratio: 0.50, cap: 3000, buffer: 0, desc: '100K No Activation plan: 50% withdrawal rule capped at <strong>$3,000</strong> per request.' },
+          { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $4,000/req · 3 Days, 40%)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Consistency Path: 50% withdrawal rule capped at <strong>$4,000</strong> per request.' },
+          { id: 'lfa', label: 'Live Funded Account (LFA) — 50% Rule (No Dollar Cap)', ratio: 0.50, cap: 0, buffer: 0, desc: 'LFA removes dollar caps while applying the 50% balance request rule.' }
+        ]
+      },
+      {
+        label: '150K No Activation ($229/mo · $0 Act.)', size: 150000, evalCost: 229, activationFee: 0,
+        stages: [
+          { id: 'std', label: 'XFA Standard Path — 50% Rule (Max $5,000/req · 5 Win Days)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K No Activation plan: 50% withdrawal rule capped at <strong>$5,000</strong> per request.' },
+          { id: 'con', label: 'XFA Consistency Path — 50% Rule (Max $6,000/req · 3 Days, 40%)', ratio: 0.50, cap: 6000, buffer: 0, desc: '150K Consistency Path: 50% withdrawal rule capped at <strong>$6,000</strong> per request.' },
+          { id: 'lfa', label: 'Live Funded Account (LFA) — 50% Rule (No Dollar Cap)', ratio: 0.50, cap: 0, buffer: 0, desc: 'LFA removes dollar caps while applying the 50% balance request rule.' }
+        ]
+      }
     ]
   },
+
   apex: {
     name: 'Apex Trader Funding',
     split: 90,
     first100k: 25000,
-    badge: '100% First $25K then 90% · Months 1–3 Caps · Apex 4.0 OTP',
-    stages: [
-      { 
-        id: 'capped', 
-        label: 'Months 1–3 (Payouts 1–6) — Standard Payout Cap ($1.5k–$3.5k/request)', 
-        ratio: 1.00, 
-        useCap: true, 
-        desc: 'During months 1–3 (payouts 1–6, requested 1st–5th or 15th–20th), Apex caps withdrawals per request ($1.5k for 25K, $2k for 50K, $2.5k for 100K, $2.75k for 150K, $3k for 250K, $3.5k for 300K). Balance must remain above safety buffer (trailing threshold + $100).' 
-      },
-      { 
-        id: 'uncapped', 
-        label: 'Month 4+ (Payout 7+) — 100% Uncapped Withdrawals', 
-        ratio: 1.00, 
-        useCap: false, 
-        desc: 'From your 7th payout request onwards (Month 4+), there are <strong>NO maximum withdrawal limits</strong>. 100% of eligible profits above your safety threshold can be withdrawn.' 
-      }
-    ],
+    badge: 'Apex 4.0 · 100% 1st $25K then 90% · 6-Payout Ladder · 50% Consistency',
     accounts: [
-      { label: '25K Plan (Cap $1,500/req)', size: 25000, evalCost: 147, activationFee: 85, cap: 1500 },
-      { label: '50K Plan (Cap $2,000/req)', size: 50000, evalCost: 167, activationFee: 85, cap: 2000 },
-      { label: '100K Plan (Cap $2,500/req)', size: 100000, evalCost: 207, activationFee: 85, cap: 2500 },
-      { label: '150K Plan (Cap $2,750/req)', size: 150000, evalCost: 297, activationFee: 85, cap: 2750 },
-      { label: '250K Plan (Cap $3,000/req)', size: 250000, evalCost: 517, activationFee: 85, cap: 3000 },
-      { label: '300K Plan (Cap $3,500/req)', size: 300000, evalCost: 657, activationFee: 85, cap: 3500 }
+      { label: '25K Intraday Trail ($118 · $69 Act.)', size: 25000, evalCost: 118, activationFee: 69, stages: apexStages([1000,1000,1000,1000,1000,1000], 1600) },
+      { label: '25K EOD Trail ($177 · $89 Act.)', size: 25000, evalCost: 177, activationFee: 89, stages: apexStages([1000,1000,1000,1000,1000,1000], 1600) },
+      { label: '50K Intraday Trail ($131 · $79 Act.)', size: 50000, evalCost: 131, activationFee: 79, stages: apexStages([1500,2000,2500,2500,3000,3000], 2100) },
+      { label: '50K EOD Trail ($197 · $99 Act.)', size: 50000, evalCost: 197, activationFee: 99, stages: apexStages([1500,1500,2000,2500,2500,3000], 2100) },
+      { label: '100K Intraday Trail ($198 · $99 Act.)', size: 100000, evalCost: 198, activationFee: 99, stages: apexStages([2000,2500,3000,3000,4000,4000], 3100) },
+      { label: '100K EOD Trail ($297 · $119 Act.)', size: 100000, evalCost: 297, activationFee: 119, stages: apexStages([2000,2500,2500,3000,4000,4000], 3100) },
+      { label: '150K Intraday Trail ($265 · $129 Act.)', size: 150000, evalCost: 265, activationFee: 129, stages: apexStages([2500,3000,3000,4000,4000,5000], 4100) },
+      { label: '150K EOD Trail ($397 · $149 Act.)', size: 150000, evalCost: 397, activationFee: 149, stages: apexStages([2500,3000,3000,3000,4000,5000], 4100) }
     ]
   },
-  mffu: {
-    name: 'MyFundedFutures',
-    split: 90,
-    first100k: 10000,
-    badge: '100% First $10K then 90% · 50% Flex Cap · 24h Rapid Payouts',
-    stages: [
-      { 
-        id: 'flex', 
-        label: 'Flex Plan — 50% Max Profit Withdrawal Rule', 
-        ratio: 0.50, 
-        cap: 0, 
-        desc: 'MyFundedFutures Flex accounts allow withdrawing up to <strong>50% of total profits</strong> per request (after 5 winning days of +$150). The remaining 50% stays in your account as trading buffer.' 
-      },
-      { 
-        id: 'rapid', 
-        label: 'Rapid Plan — 100% Above Buffer (24h Processing)', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Rapid accounts allow withdrawing <strong>100% of profits above the safety buffer</strong> (e.g. $2,100 buffer on 50K) with rapid 24-hour payouts and $0 activation fees.' 
-      },
-      { 
-        id: 'builder', 
-        label: 'Builder Plan — Tiered Profit Caps ($1k-$2k) · 80% Split', 
-        ratio: 1.00, 
-        split: 80,
-        useCap: true,
-        desc: 'Builder accounts feature an 80/20 profit split and graduated withdrawal caps ($1,000 on 1st payout, $1,500 on 2nd, $2,000 on 3rd).' 
-      },
-      { 
-        id: 'pro', 
-        label: 'Pro Plan — 14-Day Cycle (Buffer Retained)', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Pro accounts operate on a bi-weekly 14-day payout cycle at 90/10 split once safety buffer is cleared.' 
-      }
-    ],
-    accounts: [
-      { label: '50K Rapid', size: 50000, evalCost: 77, activationFee: 0, cap: 0 },
-      { label: '100K Rapid', size: 100000, evalCost: 127, activationFee: 0, cap: 0 },
-      { label: '150K Rapid', size: 150000, evalCost: 187, activationFee: 0, cap: 0 },
-      { label: '50K Flex', size: 50000, evalCost: 100, activationFee: 0, cap: 0 },
-      { label: '100K Flex', size: 100000, evalCost: 150, activationFee: 0, cap: 0 },
-      { label: '150K Flex', size: 150000, evalCost: 220, activationFee: 0, cap: 0 },
-      { label: '50K Builder (Cap $2,000/req)', size: 50000, evalCost: 63, activationFee: 0, cap: 2000 },
-      { label: '50K Pro', size: 50000, evalCost: 130, activationFee: 0, cap: 0 },
-      { label: '100K Pro', size: 100000, evalCost: 200, activationFee: 0, cap: 0 },
-      { label: '150K Pro', size: 150000, evalCost: 280, activationFee: 0, cap: 0 }
-    ]
-  },
-  alphafutures: {
-    name: 'Alpha Futures',
-    split: 90,
-    first100k: 0,
-    badge: '90/10 Split · 50% Profit Withdrawal Rule · $0 Activation',
-    stages: [
-      { 
-        id: 'zero', 
-        label: 'Zero Plan — 50% Max Withdrawal Rule (Tiered Caps $1k–$3.5k)', 
-        ratio: 0.50, 
-        useCap: true, 
-        desc: 'Alpha Futures Zero accounts allow withdrawing up to <strong>50% of your account profit</strong> per request (subject to plan caps: $1k on 25K, $1.5k on 50K, $2.5k on 100K, $3.5k on 150K). 40% consistency rule applies.' 
-      },
-      { 
-        id: 'advanced', 
-        label: 'Advanced Plan — 50% Max Withdrawal Rule (Up to $15,000 Max Cap)', 
-        ratio: 0.50, 
-        cap: 15000, 
-        desc: 'Advanced accounts allow withdrawing up to <strong>50% of profit</strong> with an industry-leading maximum cap of <strong>$15,000 per request</strong>. No consistency rule on Advanced.' 
-      },
-      { 
-        id: 'direct', 
-        label: 'Direct Qualified — 50% Max Withdrawal (20% Consistency)', 
-        ratio: 0.50, 
-        cap: 10000, 
-        desc: 'Direct accounts permit up to 50% withdrawal with a 20% consistency rule and no 5 winning day requirement.' 
-      }
-    ],
-    accounts: [
-      { label: '25K Zero (Cap $1,000/req)', size: 25000, evalCost: 69, activationFee: 0, cap: 1000 },
-      { label: '50K Zero (Cap $1,500/req)', size: 50000, evalCost: 99, activationFee: 0, cap: 1500 },
-      { label: '100K Zero (Cap $2,500/req)', size: 100000, evalCost: 169, activationFee: 0, cap: 2500 },
-      { label: '150K Zero (Cap $3,500/req)', size: 150000, evalCost: 229, activationFee: 0, cap: 3500 },
-      { label: '25K Advanced (Cap $15,000)', size: 25000, evalCost: 97, activationFee: 0, cap: 15000 },
-      { label: '50K Advanced (Cap $15,000)', size: 50000, evalCost: 147, activationFee: 0, cap: 15000 },
-      { label: '100K Advanced (Cap $15,000)', size: 100000, evalCost: 247, activationFee: 0, cap: 15000 },
-      { label: '150K Advanced (Cap $15,000)', size: 150000, evalCost: 327, activationFee: 0, cap: 15000 }
-    ]
-  },
+
   tradeify: {
     name: 'Tradeify',
     split: 90,
-    first100k: 15000,
-    badge: '100% First $15K then 90% · Select Flex 50% Rule · $0 Activation',
-    stages: [
-      { 
-        id: 'select_flex', 
-        label: 'Select Flex Plan — 50% Max Profit Withdrawal Rule', 
-        ratio: 0.50, 
-        cap: 0, 
-        desc: 'Tradeify Select Flex accounts allow withdrawing up to <strong>50% of total profits</strong> (current balance minus starting balance) per request. The remaining 50% stays in your account as trading buffer.' 
-      },
-      { 
-        id: 'growth', 
-        label: 'Growth Plan — Standard Payout (35% Consistency Rule)', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Growth accounts feature 100% of first $15,000 profit, then 90/10 split. 35% consistency rule applies.' 
-      },
-      { 
-        id: 'lightning', 
-        label: 'Lightning Plan (Instant Funding) — Progressive Caps', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Lightning instant accounts allow payouts as soon as profit goals are met (20% to 30% progressive consistency rules).' 
-      }
-    ],
+    first100k: 0,
+    badge: '90/10 Split · Select Flex 50% Rule · Tiered Plan Caps · $0 Activation',
     accounts: [
-      { label: '25K Growth', size: 25000, evalCost: 59, activationFee: 0 },
-      { label: '50K Growth', size: 50000, evalCost: 79, activationFee: 0 },
-      { label: '100K Growth', size: 100000, evalCost: 139, activationFee: 0 },
-      { label: '150K Growth', size: 150000, evalCost: 179, activationFee: 0 },
-      { label: '25K Select', size: 25000, evalCost: 109, activationFee: 0 },
-      { label: '50K Select', size: 50000, evalCost: 139, activationFee: 0 },
-      { label: '100K Select', size: 100000, evalCost: 229, activationFee: 0 },
-      { label: '150K Select', size: 150000, evalCost: 299, activationFee: 0 },
-      { label: '25K Lightning (Instant)', size: 25000, evalCost: 199, activationFee: 0 },
-      { label: '50K Lightning (Instant)', size: 50000, evalCost: 299, activationFee: 0 },
-      { label: '100K Lightning (Instant)', size: 100000, evalCost: 499, activationFee: 0 }
+      {
+        label: '25K Growth ($99 · $0 Act.)', size: 25000, evalCost: 99, activationFee: 0,
+        stages: [
+          { id: 'g1', label: 'Growth Payouts 1–4+ — Capped at $1,000/req (35% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, desc: '25K Growth accounts require a $26,500 minimum balance, 5 profitable days, and a 35% consistency rule. Max payout is <strong>$1,000 per request</strong> at a 90/10 split.' }
+        ]
+      },
+      {
+        label: '50K Growth ($145 · $0 Act.)', size: 50000, evalCost: 145, activationFee: 0,
+        stages: [
+          { id: 'g1', label: 'Growth Payout #1 — Max $1,500/req (35% Consistency)', ratio: 1.00, cap: 1500, buffer: 0, desc: '50K Growth Payout #1 is capped at <strong>$1,500</strong> (90/10 split, 35% consistency rule). Excess profit remains as equity.' },
+          { id: 'g2', label: 'Growth Payout #2 — Max $2,000/req', ratio: 1.00, cap: 2000, buffer: 0, desc: '50K Growth Payout #2 scales to a <strong>$2,000</strong> cap per request.' },
+          { id: 'g3', label: 'Growth Payout #3 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K Growth Payout #3 scales to a <strong>$2,500</strong> cap per request.' },
+          { id: 'g4', label: 'Growth Payouts #4+ — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '50K Growth Payouts #4 and beyond cap at <strong>$3,000</strong> per request.' }
+        ]
+      },
+      {
+        label: '100K Growth ($255 · $0 Act.)', size: 100000, evalCost: 255, activationFee: 0,
+        stages: [
+          { id: 'g1', label: 'Growth Payout #1 — Max $2,000/req (35% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, desc: '100K Growth Payout #1 is capped at <strong>$2,000</strong> per request at a 90/10 split.' },
+          { id: 'g2', label: 'Growth Payout #2 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '100K Growth Payout #2 is capped at <strong>$2,500</strong> per request.' },
+          { id: 'g3', label: 'Growth Payout #3 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K Growth Payout #3 is capped at <strong>$3,000</strong> per request.' },
+          { id: 'g4', label: 'Growth Payouts #4+ — Max $4,000/req', ratio: 1.00, cap: 4000, buffer: 0, desc: '100K Growth Payouts #4+ cap at <strong>$4,000</strong> per request.' }
+        ]
+      },
+      {
+        label: '150K Growth ($369 · $0 Act.)', size: 150000, evalCost: 369, activationFee: 0,
+        stages: [
+          { id: 'g1', label: 'Growth Payout #1 — Max $2,500/req (35% Consistency)', ratio: 1.00, cap: 2500, buffer: 0, desc: '150K Growth Payout #1 is capped at <strong>$2,500</strong> per request at a 90/10 split.' },
+          { id: 'g2', label: 'Growth Payout #2 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '150K Growth Payout #2 is capped at <strong>$3,000</strong> per request.' },
+          { id: 'g3', label: 'Growth Payout #3 — Max $4,000/req', ratio: 1.00, cap: 4000, buffer: 0, desc: '150K Growth Payout #3 is capped at <strong>$4,000</strong> per request.' },
+          { id: 'g4', label: 'Growth Payouts #4+ — Max $5,000/req', ratio: 1.00, cap: 5000, buffer: 0, desc: '150K Growth Payouts #4+ cap at <strong>$5,000</strong> per request.' }
+        ]
+      },
+      {
+        label: '25K Select ($109 · $0 Act.)', size: 25000, evalCost: 109, activationFee: 0,
+        stages: [
+          { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $1,250)', ratio: 0.50, cap: 1250, buffer: 0, desc: 'Select Flex has <strong>no funded consistency rule</strong> and lets you withdraw up to <strong>50% of total profit</strong> capped at <strong>$1,250</strong> per request (90/10 split).' },
+          { id: 'sdaily', label: 'Select Daily — Max $600/req Daily Cap', ratio: 1.00, cap: 600, buffer: 0, desc: 'Select Daily unlocks daily payouts capped at <strong>$600</strong> per request on a 25K account (90/10 split).' }
+        ]
+      },
+      {
+        label: '50K Select ($165 · $0 Act.)', size: 50000, evalCost: 165, activationFee: 0,
+        stages: [
+          { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $2,000)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Select Flex allows up to <strong>50% of total profit</strong> per payout, capped at <strong>$2,000</strong> per request (no funded consistency rule).' },
+          { id: 'sdaily', label: 'Select Daily — Max $1,000/req Daily Cap', ratio: 1.00, cap: 1000, buffer: 0, desc: '50K Select Daily unlocks daily payouts capped at <strong>$1,000</strong> per request.' }
+        ]
+      },
+      {
+        label: '100K Select ($265 · $0 Act.)', size: 100000, evalCost: 265, activationFee: 0,
+        stages: [
+          { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $3,000)', ratio: 0.50, cap: 3000, buffer: 0, desc: '100K Select Flex allows up to <strong>50% of total profit</strong> per payout, capped at <strong>$3,000</strong> per request.' },
+          { id: 'sdaily', label: 'Select Daily — Max $1,500/req Daily Cap', ratio: 1.00, cap: 1500, buffer: 0, desc: '100K Select Daily unlocks daily payouts capped at <strong>$1,500</strong> per request.' }
+        ]
+      },
+      {
+        label: '150K Select ($369 · $0 Act.)', size: 150000, evalCost: 369, activationFee: 0,
+        stages: [
+          { id: 'sflex', label: 'Select Flex (5-Day Cycle) — 50% Profit Rule (Max $4,500)', ratio: 0.50, cap: 4500, buffer: 0, desc: '150K Select Flex allows up to <strong>50% of total profit</strong> per payout, capped at <strong>$4,500</strong> per request.' },
+          { id: 'sdaily', label: 'Select Daily — Max $2,500/req Daily Cap', ratio: 1.00, cap: 2500, buffer: 0, desc: '150K Select Daily unlocks daily payouts capped at <strong>$2,500</strong> per request.' }
+        ]
+      },
+      {
+        label: '25K Lightning Instant ($345 · $0 Act.)', size: 25000, evalCost: 345, activationFee: 0,
+        stages: [
+          { id: 'l1', label: 'Lightning Instant — Max $1,000/req (20%–30% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, desc: '25K Lightning skips the evaluation and caps payouts at <strong>$1,000</strong> per request (20% consistency 1st payout, 25% 2nd, 30% 3rd+).' }
+        ]
+      },
+      {
+        label: '50K Lightning Instant ($492 · $0 Act.)', size: 50000, evalCost: 492, activationFee: 0,
+        stages: [
+          { id: 'l1', label: 'Lightning Payouts #1–3 — Max $2,000/req (20%–30% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, desc: '50K Lightning Instant caps Payouts #1–3 at <strong>$2,000</strong> per request (90/10 split).' },
+          { id: 'l4', label: 'Lightning Payouts #4+ — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K Lightning Instant Payouts #4+ scale to a <strong>$2,500</strong> cap.' }
+        ]
+      },
+      {
+        label: '100K Lightning Instant ($660 · $0 Act.)', size: 100000, evalCost: 660, activationFee: 0,
+        stages: [
+          { id: 'l1', label: 'Lightning Payouts #1–3 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '100K Lightning Instant caps Payouts #1–3 at <strong>$2,500</strong> per request (90/10 split).' },
+          { id: 'l4', label: 'Lightning Payouts #4+ — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K Lightning Instant Payouts #4+ scale to a <strong>$3,000</strong> cap.' }
+        ]
+      },
+      {
+        label: '150K Lightning Instant ($796 · $0 Act.)', size: 150000, evalCost: 796, activationFee: 0,
+        stages: [
+          { id: 'l1', label: 'Lightning Payouts #1–3 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '150K Lightning Instant caps Payouts #1–3 at <strong>$3,000</strong> per request (90/10 split).' },
+          { id: 'l4', label: 'Lightning Payouts #4+ — Max $3,500/req', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K Lightning Instant Payouts #4+ scale to a <strong>$3,500</strong> cap.' }
+        ]
+      }
     ]
   },
+
+  mffu: {
+    name: 'MyFundedFutures',
+    split: 90,
+    first100k: 0,
+    badge: 'Rapid (90% Above Buffer) · Pro (80% / 60% Pre-Buffer) · Builder Caps · $0 Act.',
+    accounts: [
+      {
+        label: '25K Rapid ($105 · $0 Act.)', size: 25000, evalCost: 105, activationFee: 0,
+        stages: [
+          { id: 'r1', label: '1st Payout ($1,100 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 1100, split: 90, desc: '25K Rapid requires clearing a <strong>$1,100 buffer</strong> (MLL + $100). Everything above $1,100 is 100% withdrawable every 24h at a 90/10 split ($500 min).' },
+          { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'Once your $1,100 safety buffer is established, 100% of new profits above it can be withdrawn daily at a 90/10 split.' }
+        ]
+      },
+      {
+        label: '50K Rapid ($209 · $0 Act.)', size: 50000, evalCost: 209, activationFee: 0,
+        stages: [
+          { id: 'r1', label: '1st Payout ($2,100 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 2100, split: 90, desc: '50K Rapid requires retaining a <strong>$2,100 buffer</strong> above starting balance. Profits above $2,100 are withdrawable daily at 90/10.' },
+          { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'With the $2,100 buffer already cleared, 100% of new profits are withdrawable every 24h at 90/10.' }
+        ]
+      },
+      {
+        label: '100K Rapid ($278 · $0 Act.)', size: 100000, evalCost: 278, activationFee: 0,
+        stages: [
+          { id: 'r1', label: '1st Payout ($3,100 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 3100, split: 90, desc: '100K Rapid requires retaining a <strong>$3,100 buffer</strong>. Everything above $3,100 is withdrawable daily at 90/10.' },
+          { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'With the $3,100 buffer cleared, 100% of new profits are withdrawable daily at 90/10.' }
+        ]
+      },
+      {
+        label: '150K Rapid ($347 · $0 Act.)', size: 150000, evalCost: 347, activationFee: 0,
+        stages: [
+          { id: 'r1', label: '1st Payout ($4,600 Buffer Retained · 100% Above)', ratio: 1.00, cap: 0, buffer: 4600, split: 90, desc: '150K Rapid requires retaining a <strong>$4,600 buffer</strong>. Everything above $4,600 is withdrawable daily at 90/10.' },
+          { id: 'r2', label: 'Subsequent Payout (Buffer Cleared · 100% Eligible)', ratio: 1.00, cap: 0, buffer: 0, split: 90, desc: 'With the $4,600 buffer cleared, 100% of new profits are withdrawable daily at 90/10.' }
+        ]
+      },
+      {
+        label: '50K Pro ($265 · $0 Act.)', size: 50000, evalCost: 265, activationFee: 0,
+        stages: [
+          { id: 'p_above', label: 'Above Buffer ($2,100 Retained · 80% Split · 14-Day Cycle)', ratio: 1.00, cap: 0, buffer: 2100, split: 80, desc: '50K Pro pays every 14 calendar days at an <strong>80/20 split</strong> once the $2,100 buffer is retained ($1,000 min withdrawal).' },
+          { id: 'p_pre', label: 'Pre-Buffer Withdrawal — 60% Max Rule (80% Split)', ratio: 0.60, cap: 0, buffer: 0, split: 80, desc: 'MFFU Pro allows withdrawing <strong>up to 60% of profits</strong> even before fully clearing the $2,100 buffer zone.' }
+        ]
+      },
+      {
+        label: '100K Pro ($344 · $0 Act.)', size: 100000, evalCost: 344, activationFee: 0,
+        stages: [
+          { id: 'p_above', label: 'Above Buffer ($3,100 Retained · 80% Split · 14-Day Cycle)', ratio: 1.00, cap: 0, buffer: 3100, split: 80, desc: '100K Pro pays every 14 days at an <strong>80/20 split</strong> above the $3,100 buffer.' },
+          { id: 'p_pre', label: 'Pre-Buffer Withdrawal — 60% Max Rule (80% Split)', ratio: 0.60, cap: 0, buffer: 0, split: 80, desc: 'Pre-buffer rule allows withdrawing up to <strong>60% of profits</strong> while building your buffer.' }
+        ]
+      },
+      {
+        label: '25K Builder ($92 · $0 Act.)', size: 25000, evalCost: 92, activationFee: 0,
+        stages: [
+          { id: 'b1', label: 'Builder Plan — Max $1,000/req (80% Split · 50% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, split: 80, desc: '25K Builder pays every 48h at an <strong>80/20 split</strong>, capped at <strong>$1,000</strong> per request with a 50% consistency rule (5 payouts to Live).' }
+        ]
+      },
+      {
+        label: '50K Builder ($153 · $0 Act.)', size: 50000, evalCost: 153, activationFee: 0,
+        stages: [
+          { id: 'b1', label: 'Builder Plan — Max $2,000/req (80% Split · 50% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, split: 80, desc: '50K Builder pays every 48h at an <strong>80/20 split</strong>, capped at <strong>$2,000</strong> per request with a 50% consistency rule.' }
+        ]
+      },
+      {
+        label: '25K Flex ($95 · $0 Act.)', size: 25000, evalCost: 95, activationFee: 0,
+        stages: [
+          { id: 'f1', label: 'Flex Plan — 50% Max Profit Rule (Cap $1,000)', ratio: 0.50, cap: 1000, buffer: 0, split: 80, desc: 'MFFU Flex permits withdrawing up to <strong>50% of total profits</strong> per request (5 winning days of $150+), leaving 50% as account stability.' }
+        ]
+      },
+      {
+        label: '50K Flex ($153 · $0 Act.)', size: 50000, evalCost: 153, activationFee: 0,
+        stages: [
+          { id: 'f1', label: 'Flex Plan — 50% Max Profit Rule (Cap $2,000)', ratio: 0.50, cap: 2000, buffer: 0, split: 80, desc: '50K Flex permits withdrawing up to <strong>50% of total profits</strong> per request, capped at <strong>$2,000</strong>.' }
+        ]
+      },
+      {
+        label: '50K Core ($77 · $0 Act.)', size: 50000, evalCost: 77, activationFee: 0,
+        stages: [
+          { id: 'c1', label: 'Core Plan — 80% Split (Every 5 Winning Days)', ratio: 1.00, cap: 0, buffer: 0, split: 80, desc: 'Core accounts feature an <strong>80/20 split</strong> with withdrawals unlocked every 5 winning trading days ($250 min).' }
+        ]
+      }
+    ]
+  },
+
   lucid: {
     name: 'Lucid Trading',
     split: 90,
     first100k: 0,
-    badge: '90/10 Split · 15-Min Plaid ACH Payouts · Free Activation',
-    stages: [
-      { 
-        id: 'flex', 
-        label: 'LucidFlex Plan — Flexible Withdrawals (No Consistency Rule)', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'LucidFlex allows withdrawing 100% of eligible profit above the safety buffer (Max Loss + $100) with no consistency rule.' 
-      },
-      { 
-        id: 'pro', 
-        label: 'LucidPro Plan — 40% Consistency Rule (15-Min Payouts)', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'LucidPro enforces a 40% consistency rule (largest day cannot exceed 40% of cycle profit). Processed in ~15 minutes via Plaid ACH.' 
-      },
-      { 
-        id: 'direct', 
-        label: 'LucidDirect (Instant) — 20% Consistency Rule', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'LucidDirect instant funding accounts feature a 20% consistency rule.' 
-      }
-    ],
+    badge: '90/10 Split · LucidFlex 50% Cap · LucidPro Buffer · 15-Min Plaid ACH',
     accounts: [
-      { label: '50K LucidFlex', size: 50000, evalCost: 175, activationFee: 0 },
-      { label: '100K LucidFlex', size: 100000, evalCost: 275, activationFee: 0 },
-      { label: '150K LucidFlex', size: 150000, evalCost: 420, activationFee: 0 },
-      { label: '25K LucidPro', size: 25000, evalCost: 135, activationFee: 0 },
-      { label: '50K LucidPro', size: 50000, evalCost: 165, activationFee: 0 },
-      { label: '100K LucidPro', size: 100000, evalCost: 265, activationFee: 0 },
-      { label: '150K LucidPro', size: 150000, evalCost: 395, activationFee: 0 },
-      { label: '50K LucidDirect (Instant)', size: 50000, evalCost: 250, activationFee: 0 },
-      { label: '100K LucidDirect (Instant)', size: 100000, evalCost: 400, activationFee: 0 }
+      {
+        label: '25K LucidFlex ($116 · $0 Act.)', size: 25000, evalCost: 116, activationFee: 0,
+        stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $1,000/req (No Buffer · No Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K LucidFlex requires <strong>no buffer balance</strong> and no consistency rule, allowing up to <strong>50% of profits</strong> capped at <strong>$1,000</strong> per request (5 payouts max before Live).' }]
+      },
+      {
+        label: '50K LucidFlex ($140 · $0 Act.)', size: 50000, evalCost: 140, activationFee: 0,
+        stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $2,000/req (No Buffer · No Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K LucidFlex allows withdrawing up to <strong>50% of profits</strong> capped at <strong>$2,000</strong> per request with ~15-min Plaid processing.' }]
+      },
+      {
+        label: '100K LucidFlex ($225 · $0 Act.)', size: 100000, evalCost: 225, activationFee: 0,
+        stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $2,500/req (No Buffer · No Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K LucidFlex allows withdrawing up to <strong>50% of profits</strong> capped at <strong>$2,500</strong> per request.' }]
+      },
+      {
+        label: '150K LucidFlex ($420 · $0 Act.)', size: 150000, evalCost: 420, activationFee: 0,
+        stages: [{ id: 'lf', label: 'LucidFlex — 50% of Profit up to $3,000/req (No Buffer · No Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K LucidFlex allows withdrawing up to <strong>50% of profits</strong> capped at <strong>$3,000</strong> per request.' }]
+      },
+      {
+        label: '25K LucidPro ($135 · $0 Act.)', size: 25000, evalCost: 135, activationFee: 0,
+        stages: [
+          { id: 'lp1', label: 'Payout #1 ($1,100 Buffer Retained · Max $1,000)', ratio: 1.00, cap: 1000, buffer: 1100, desc: '25K LucidPro requires retaining a <strong>$1,100 buffer</strong> (MLL + $100) and enforces a 40% consistency rule. Payout #1 cap: <strong>$1,000</strong>.' },
+          { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $1,500)', ratio: 1.00, cap: 1500, buffer: 0, desc: '25K LucidPro Payouts #2+ scale to <strong>$1,500</strong> max per request above your safety buffer.' }
+        ]
+      },
+      {
+        label: '50K LucidPro ($185 · $0 Act.)', size: 50000, evalCost: 185, activationFee: 0,
+        stages: [
+          { id: 'lp1', label: 'Payout #1 ($2,100 Buffer Retained · Max $2,000)', ratio: 1.00, cap: 2000, buffer: 2100, desc: '50K LucidPro requires retaining a <strong>$2,100 buffer</strong> (MLL + $100) and a 40% consistency rule. Payout #1 cap: <strong>$2,000</strong>.' },
+          { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K LucidPro Payouts #2+ scale to <strong>$2,500</strong> max per request.' }
+        ]
+      },
+      {
+        label: '100K LucidPro ($285 · $0 Act.)', size: 100000, evalCost: 285, activationFee: 0,
+        stages: [
+          { id: 'lp1', label: 'Payout #1 ($3,100 Buffer Retained · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 3100, desc: '100K LucidPro requires retaining a <strong>$3,100 buffer</strong>. Payout #1 cap: <strong>$2,500</strong>.' },
+          { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K LucidPro Payouts #2+ scale to <strong>$3,000</strong> max per request.' }
+        ]
+      },
+      {
+        label: '150K LucidPro ($370 · $0 Act.)', size: 150000, evalCost: 370, activationFee: 0,
+        stages: [
+          { id: 'lp1', label: 'Payout #1 ($4,600 Buffer Retained · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 4600, desc: '150K LucidPro requires retaining a <strong>$4,600 buffer</strong>. Payout #1 cap: <strong>$3,000</strong>.' },
+          { id: 'lp2', label: 'Payouts #2+ (Buffer Cleared · Max $3,500)', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K LucidPro Payouts #2+ scale to <strong>$3,500</strong> max per request.' }
+        ]
+      },
+      {
+        label: '25K LucidDirect Instant ($340 · $0 Act.)', size: 25000, evalCost: 340, activationFee: 0,
+        stages: [
+          { id: 'ld1', label: 'Payouts #1–3 — Max $1,000/req (20% Consistency)', ratio: 1.00, cap: 1000, buffer: 0, desc: '25K LucidDirect instant account enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$1,000</strong>.' },
+          { id: 'ld2', label: 'Payouts #4–5 — Max $1,500/req', ratio: 1.00, cap: 1500, buffer: 0, desc: '25K LucidDirect Payouts #4–5 scale to <strong>$1,500</strong>.' }
+        ]
+      },
+      {
+        label: '50K LucidDirect Instant ($520 · $0 Act.)', size: 50000, evalCost: 520, activationFee: 0,
+        stages: [
+          { id: 'ld1', label: 'Payouts #1–3 — Max $2,000/req (20% Consistency)', ratio: 1.00, cap: 2000, buffer: 0, desc: '50K LucidDirect enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$2,000</strong>.' },
+          { id: 'ld2', label: 'Payouts #4–5 — Max $2,500/req', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K LucidDirect Payouts #4–5 scale to <strong>$2,500</strong>.' }
+        ]
+      },
+      {
+        label: '100K LucidDirect Instant ($700 · $0 Act.)', size: 100000, evalCost: 700, activationFee: 0,
+        stages: [
+          { id: 'ld1', label: 'Payouts #1–3 — Max $2,500/req (20% Consistency)', ratio: 1.00, cap: 2500, buffer: 0, desc: '100K LucidDirect enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$2,500</strong>.' },
+          { id: 'ld2', label: 'Payouts #4–5 — Max $3,000/req', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K LucidDirect Payouts #4–5 scale to <strong>$3,000</strong>.' }
+        ]
+      },
+      {
+        label: '150K LucidDirect Instant ($840 · $0 Act.)', size: 150000, evalCost: 840, activationFee: 0,
+        stages: [
+          { id: 'ld1', label: 'Payouts #1–3 — Max $3,000/req (20% Consistency)', ratio: 1.00, cap: 3000, buffer: 0, desc: '150K LucidDirect enforces a 20% consistency rule and caps Payouts #1–3 at <strong>$3,000</strong>.' },
+          { id: 'ld2', label: 'Payouts #4–5 — Max $3,500/req', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K LucidDirect Payouts #4–5 scale to <strong>$3,500</strong>.' }
+        ]
+      }
     ]
   },
-  onyx: {
-    name: 'Onyx Futures',
-    split: 85,
+
+  alphafutures: {
+    name: 'Alpha Futures',
+    split: 90,
     first100k: 0,
-    badge: '85/15 Split · Daily Direct Withdrawals · Live Broker Account',
-    stages: [
-      { 
-        id: 'standard', 
-        label: 'Live Broker Account — 100% Uncapped Daily Withdrawals', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'One evaluation transitions directly to a Live broker account. No evaluation percentage caps — withdraw 100% of your daily eligible profits directly at an 85% split with $0 activation fees.' 
-      }
-    ],
+    badge: '90/10 Split · 50% Profit Withdrawal Rule · Up to $15K Cap · $0 Act.',
     accounts: [
-      { label: '25K Starter', size: 25000, evalCost: 150, activationFee: 0 },
-      { label: '50K Core', size: 50000, evalCost: 170, activationFee: 0 },
-      { label: '100K Pro', size: 100000, evalCost: 300, activationFee: 0 },
-      { label: '150K MAX', size: 150000, evalCost: 350, activationFee: 0 }
+      { label: '25K Zero ($89 · $0 Act.)', size: 25000, evalCost: 89, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $1,000/req · 40% Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$1,000</strong> per request (5 winning days of $200+, 40% consistency, up to 4x/mo).' }] },
+      { label: '50K Zero ($169 · $0 Act.)', size: 50000, evalCost: 169, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $1,500/req · 40% Consistency)', ratio: 0.50, cap: 1500, buffer: 0, desc: '50K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$1,500</strong> per request (90/10 split).' }] },
+      { label: '100K Zero ($279 · $0 Act.)', size: 100000, evalCost: 279, activationFee: 0, stages: [{ id: 'z', label: 'Zero Plan — 50% Profit Rule (Max $2,500/req · 40% Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Alpha Zero allows up to <strong>50% of profit</strong> capped at <strong>$2,500</strong> per request (90/10 split).' }] },
+      { label: '50K Standard ($129 · $0 Act.)', size: 50000, evalCost: 129, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $3,000/req · 40% Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '50K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$3,000</strong> per request ($500 min, 40% consistency).' }] },
+      { label: '100K Standard ($239 · $0 Act.)', size: 100000, evalCost: 239, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $4,000/req · 40% Consistency)', ratio: 0.50, cap: 4000, buffer: 0, desc: '100K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$4,000</strong> per request.' }] },
+      { label: '150K Standard ($349 · $0 Act.)', size: 150000, evalCost: 349, activationFee: 0, stages: [{ id: 's', label: 'Standard Plan — 50% Profit Rule (Max $5,000/req · 40% Consistency)', ratio: 0.50, cap: 5000, buffer: 0, desc: '150K Alpha Standard allows up to <strong>50% of profit</strong> capped at <strong>$5,000</strong> per request.' }] },
+      { label: '50K Advanced ($209 · $0 Act.)', size: 50000, evalCost: 209, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: 'Alpha Advanced allows up to <strong>50% of profit</strong> with an industry-leading <strong>$15,000 max cap</strong> per request and <strong>no funded consistency rule</strong>.' }] },
+      { label: '100K Advanced ($349 · $0 Act.)', size: 100000, evalCost: 349, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: '100K Alpha Advanced: <strong>50% of profit</strong> up to <strong>$15,000</strong> per request, no consistency rule.' }] },
+      { label: '150K Advanced ($489 · $0 Act.)', size: 150000, evalCost: 489, activationFee: 0, stages: [{ id: 'a', label: 'Advanced Plan — 50% Profit Rule (Max $15,000/req · No Consistency)', ratio: 0.50, cap: 15000, buffer: 0, desc: '150K Alpha Advanced: <strong>50% of profit</strong> up to <strong>$15,000</strong> per request, no consistency rule.' }] },
+      { label: '25K Direct ($349 · $0 Act.)', size: 25000, evalCost: 349, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $1,000/req · 20% Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Alpha Direct skips evaluation, uses a 20% consistency rule, and caps payouts at <strong>50% of profit up to $1,000</strong>.' }] },
+      { label: '50K Direct ($519 · $0 Act.)', size: 50000, evalCost: 519, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $2,000/req · 20% Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Alpha Direct caps payouts at <strong>50% of profit up to $2,000</strong> (20% consistency).' }] },
+      { label: '100K Direct ($689 · $0 Act.)', size: 100000, evalCost: 689, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $2,500/req · 20% Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Alpha Direct caps payouts at <strong>50% of profit up to $2,500</strong> (20% consistency).' }] },
+      { label: '150K Direct ($859 · $0 Act.)', size: 150000, evalCost: 859, activationFee: 0, stages: [{ id: 'd', label: 'Direct Qualified — 50% Profit Rule (Max $3,000/req · 20% Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K Alpha Direct caps payouts at <strong>50% of profit up to $3,000</strong> (20% consistency).' }] }
     ]
   },
+
   tpt: {
     name: 'Take Profit Trader',
     split: 80,
     first100k: 0,
-    badge: 'Daily Payouts From Day 1 · PRO+ Auto 90% Split',
-    stages: [
-      { 
-        id: 'pro', 
-        label: 'PRO Account (Simulated) — Day 1 Payouts (80% Split · No Buffer)', 
-        ratio: 1.00, 
-        split: 80, 
-        cap: 0, 
-        desc: 'Withdraw profits on Day 1 with no buffer requirement on PRO accounts at an 80% split.' 
-      },
-      { 
-        id: 'pro_plus', 
-        label: 'PRO+ Live Account — 90% Split (Uncapped)', 
-        ratio: 1.00, 
-        split: 90, 
-        cap: 0, 
-        desc: 'Upon transitioning to PRO+ Live broker account, split increases to 90% lifetime with uncapped withdrawals.' 
-      }
-    ],
+    badge: 'Day 1 Daily Payouts · PRO Buffer Zone (80%) · PRO+ No Buffer (90%)',
     accounts: [
-      { label: '25K Account', size: 25000, evalCost: 150, activationFee: 130 },
-      { label: '50K Account', size: 50000, evalCost: 170, activationFee: 130 },
-      { label: '75K Account', size: 75000, evalCost: 245, activationFee: 130 },
-      { label: '100K Account', size: 100000, evalCost: 330, activationFee: 130 },
-      { label: '150K Account', size: 150000, evalCost: 360, activationFee: 130 }
+      { label: '25K Plan ($150/mo · $130 Act.)', size: 25000, evalCost: 150, activationFee: 130, stages: tptStages(1500) },
+      { label: '50K Plan ($170/mo · $130 Act.)', size: 50000, evalCost: 170, activationFee: 130, stages: tptStages(2000) },
+      { label: '75K Plan ($245/mo · $130 Act.)', size: 75000, evalCost: 245, activationFee: 130, stages: tptStages(2500) },
+      { label: '100K Plan ($330/mo · $130 Act.)', size: 100000, evalCost: 330, activationFee: 130, stages: tptStages(3000) },
+      { label: '150K Plan ($360/mo · $130 Act.)', size: 150000, evalCost: 360, activationFee: 130, stages: tptStages(4500) }
     ]
   },
-  fundedseat: {
-    name: 'Funded Seat',
-    split: 90,
-    first100k: 0,
-    badge: '90/10 Split · Daily Payouts · Tiered Daily Caps · $0 Activation',
-    stages: [
-      { 
-        id: 'standard', 
-        label: 'Funded Account — Daily Payouts (Tiered Daily Caps $1k–$4k)', 
-        ratio: 1.00, 
-        useCap: true, 
-        desc: 'Funded Seat allows daily payout requests up to $1k (25k), $2k (50k), $3k (100k), and $4k (150k) with a 90% profit split and $0 activation fee. Balance must retain initial drawdown buffer + $100.' 
-      }
-    ],
-    accounts: [
-      { label: '25K Account (Cap $1,000/day)', size: 25000, evalCost: 50, activationFee: 0, cap: 1000 },
-      { label: '50K Account (Cap $2,000/day)', size: 50000, evalCost: 85, activationFee: 0, cap: 2000 },
-      { label: '100K Account (Cap $3,000/day)', size: 100000, evalCost: 125, activationFee: 0, cap: 3000 },
-      { label: '150K Account (Cap $4,000/day)', size: 150000, evalCost: 175, activationFee: 0, cap: 4000 }
-    ]
-  },
+
   fundednext: {
-    name: 'FundedNext',
-    split: 90,
+    name: 'FundedNext Futures',
+    split: 95,
     first100k: 0,
-    badge: 'Rapid Pro & Flex · 90% Lifetime Split · 24h/Bi-Weekly Payouts',
-    stages: [
-      { 
-        id: 'rapid_pro', 
-        label: 'Rapid Pro Plan (No DLL) — 90% Lifetime Split', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'FundedNext Rapid Pro accounts feature no daily loss limits and a 90% lifetime split with 24h crypto & bank payouts.' 
-      },
-      { 
-        id: 'flex', 
-        label: 'Flex Plan — 90% Split (Bi-Weekly Payouts)', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Flex accounts offer bi-weekly payout cycles with 90% profit split and $0 activation fees.' 
-      }
-    ],
+    badge: 'Flex 95% (50% Rule + Cap) · Rapid 90% Tiered Caps · 5 Payout Cycles Max',
     accounts: [
-      { label: '25K Flex', size: 25000, evalCost: 89, activationFee: 0 },
-      { label: '50K Flex', size: 50000, evalCost: 134, activationFee: 0 },
-      { label: '100K Flex', size: 100000, evalCost: 250, activationFee: 0 },
-      { label: '150K Flex', size: 150000, evalCost: 484, activationFee: 0 },
-      { label: '25K Rapid Pro', size: 25000, evalCost: 99, activationFee: 0 },
-      { label: '50K Rapid Pro', size: 50000, evalCost: 150, activationFee: 0 },
-      { label: '100K Rapid Pro', size: 100000, evalCost: 275, activationFee: 0 }
+      {
+        label: '50K Flex ($142 · $0 Act.)', size: 50000, evalCost: 142, activationFee: 0,
+        stages: [{ id: 'fx', label: 'Flex Model — 95% Split · 50% Cycle Profit (Max $1,500/req)', ratio: 0.50, cap: 1500, buffer: 0, split: 95, desc: '50K FundedNext Flex features a <strong>95% reward share</strong> and no funded consistency rule. You can withdraw up to <strong>50% of cycle profit</strong> capped at <strong>$1,500</strong> per request (5 Benchmark Days, 5 payouts max).' }]
+      },
+      {
+        label: '100K Flex ($274 · $0 Act.)', size: 100000, evalCost: 274, activationFee: 0,
+        stages: [{ id: 'fx', label: 'Flex Model — 95% Split · 50% Cycle Profit (Max $2,500/req)', ratio: 0.50, cap: 2500, buffer: 0, split: 95, desc: '100K FundedNext Flex features a <strong>95% reward share</strong>, withdrawing up to <strong>50% of cycle profit</strong> capped at <strong>$2,500</strong>.' }]
+      },
+      {
+        label: '150K Flex ($491 · $0 Act.)', size: 150000, evalCost: 491, activationFee: 0,
+        stages: [{ id: 'fx', label: 'Flex Model — 95% Split · 50% Cycle Profit (Max $4,000/req)', ratio: 0.50, cap: 4000, buffer: 0, split: 95, desc: '150K FundedNext Flex features a <strong>95% reward share</strong>, withdrawing up to <strong>50% of cycle profit</strong> capped at <strong>$4,000</strong>.' }]
+      },
+      {
+        label: '25K Rapid Pro / Daily ($126 · $0 Act.)', size: 25000, evalCost: 126, activationFee: 0,
+        stages: [
+          { id: 'rp1', label: 'Rapid Payouts #1–3 — 90% Split (Max $600/req)', ratio: 1.00, cap: 600, buffer: 0, split: 90, desc: '25K Rapid caps Payouts #1–3 at <strong>$600</strong> per cycle (90% split; Rapid Daily requires EOD buffer MLL + $100).' },
+          { id: 'rp4', label: 'Rapid Payouts #4–5 — 90% Split (Max $850/req)', ratio: 1.00, cap: 850, buffer: 0, split: 90, desc: '25K Rapid Payouts #4–5 scale to <strong>$850</strong> max per cycle.' }
+        ]
+      },
+      {
+        label: '50K Rapid Pro / Daily ($300 · $0 Act.)', size: 50000, evalCost: 300, activationFee: 0,
+        stages: [
+          { id: 'rp1', label: 'Rapid Payouts #1–3 — 90% Split (Max $1,000/req)', ratio: 1.00, cap: 1000, buffer: 0, split: 90, desc: '50K Rapid caps Payouts #1–3 at <strong>$1,000</strong> per cycle (90% split).' },
+          { id: 'rp4', label: 'Rapid Payouts #4–5 — 90% Split (Max $1,250/req)', ratio: 1.00, cap: 1250, buffer: 0, split: 90, desc: '50K Rapid Payouts #4–5 scale to <strong>$1,250</strong> max per cycle.' }
+        ]
+      },
+      {
+        label: '100K Rapid Pro / Daily ($484 · $0 Act.)', size: 100000, evalCost: 484, activationFee: 0,
+        stages: [
+          { id: 'rp1', label: 'Rapid Payouts #1–3 — 90% Split (Max $2,000/req)', ratio: 1.00, cap: 2000, buffer: 0, split: 90, desc: '100K Rapid caps Payouts #1–3 at <strong>$2,000</strong> per cycle (90% split).' },
+          { id: 'rp4', label: 'Rapid Payouts #4–5 — 90% Split (Max $2,500/req)', ratio: 1.00, cap: 2500, buffer: 0, split: 90, desc: '100K Rapid Payouts #4–5 scale to <strong>$2,500</strong> max per cycle.' }
+        ]
+      },
+      {
+        label: '50K Legacy (Retired · Existing Accounts)', size: 50000, evalCost: 149, activationFee: 0,
+        stages: [
+          { id: 'leg1', label: 'Legacy (<30 Benchmark Days) — 80% Split · 50% Profit Cap', ratio: 0.50, cap: 0, buffer: 0, split: 80, desc: 'Retired Legacy accounts cap payouts at <strong>50% of profit</strong> at an 80% split until 30 benchmark days.' },
+          { id: 'leg2', label: 'Legacy (30+ Benchmark Days) — 80% Split · 100% Uncapped', ratio: 1.00, cap: 0, buffer: 0, split: 80, desc: 'After 30 benchmark days, the 50% cap is removed on Legacy accounts.' }
+        ]
+      }
     ]
   },
+
+  onyx: {
+    name: 'Onyx Futures',
+    split: 90,
+    first100k: 0,
+    badge: '90/10 Split · Uncapped Daily Requests · $100 Min · $0 Activation',
+    accounts: [
+      { label: '25K Starter ($150 · $0 Act.)', size: 25000, evalCost: 150, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures provides a <strong>90/10 profit split</strong> with <strong>no maximum payout cap</strong> and no percentage limit ($100 minimum, daily requests via ACH/Wire).' }] },
+      { label: '50K Core ($170 · $0 Act.)', size: 50000, evalCost: 170, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 50K: 90/10 split, no upper payout cap, $100 minimum, approved within 24h.' }] },
+      { label: '100K Pro ($300 · $0 Act.)', size: 100000, evalCost: 300, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 100K: 90/10 split, no upper payout cap, $100 minimum.' }] },
+      { label: '150K MAX ($350 · $0 Act.)', size: 150000, evalCost: 350, activationFee: 0, stages: [{ id: 'ox', label: 'Funded Live-Aligned Account — 100% Uncapped Daily Withdrawals', ratio: 1.00, cap: 0, buffer: 0, desc: 'Onyx Futures 150K: 90/10 split, no upper payout cap, $100 minimum.' }] }
+    ]
+  },
+
   fundyouredge: {
     name: 'Fund Your Edge',
     split: 90,
     first100k: 0,
-    badge: '90/10 Split · Prime & Clear Plans · $0 Activation',
-    stages: [
-      { 
-        id: 'prime', 
-        label: 'Prime Plan (EOD Trailing Lock) — 90% Split', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Fund Your Edge Prime accounts utilize an EOD trailing drawdown that locks at initial balance + $100. Payouts processed within 1–2 business days at a 90% split with $0 activation fees.' 
-      },
-      { 
-        id: 'clear', 
-        label: 'Clear Plan (Static Drawdown) — 90% Split', 
-        ratio: 1.00, 
-        cap: 0, 
-        desc: 'Fund Your Edge Clear accounts feature a static drawdown and 90% profit split.' 
-      }
-    ],
+    badge: '90/10 Split · Prime (Buffer + Caps) · Clear (50% Profit Rule) · $0 Act.',
     accounts: [
-      { label: '25K Prime', size: 25000, evalCost: 99, activationFee: 0 },
-      { label: '50K Prime', size: 50000, evalCost: 149, activationFee: 0 },
-      { label: '100K Prime', size: 100000, evalCost: 249, activationFee: 0 },
-      { label: '150K Prime', size: 150000, evalCost: 349, activationFee: 0 },
-      { label: '25K Clear', size: 25000, evalCost: 89, activationFee: 0 },
-      { label: '50K Clear', size: 50000, evalCost: 129, activationFee: 0 },
-      { label: '100K Clear', size: 100000, evalCost: 219, activationFee: 0 },
-      { label: '150K Clear', size: 150000, evalCost: 299, activationFee: 0 }
+      {
+        label: '25K Prime ($149 · $0 Act.)', size: 25000, evalCost: 149, activationFee: 0,
+        stages: [
+          { id: 'pr1', label: 'Prime Payout #1 ($1,100 Buffer Retained · Max $1,000)', ratio: 1.00, cap: 1000, buffer: 1100, desc: '25K Prime requires retaining a <strong>$1,100 buffer</strong> ($26,100 min balance), enforces a 40% consistency rule, and caps Payout #1 at <strong>$1,000</strong>.' },
+          { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $1,500)', ratio: 1.00, cap: 1500, buffer: 0, desc: '25K Prime Payouts #2+ scale to a <strong>$1,500</strong> cap per request (90/10 split).' }
+        ]
+      },
+      {
+        label: '50K Prime ($185 · $0 Act.)', size: 50000, evalCost: 185, activationFee: 0,
+        stages: [
+          { id: 'pr1', label: 'Prime Payout #1 ($2,100 Buffer Retained · Max $2,000)', ratio: 1.00, cap: 2000, buffer: 2100, desc: '50K Prime requires retaining a <strong>$2,100 buffer</strong> ($52,100 min balance), 40% consistency, and caps Payout #1 at <strong>$2,000</strong>.' },
+          { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 0, desc: '50K Prime Payouts #2+ scale to a <strong>$2,500</strong> cap per request.' }
+        ]
+      },
+      {
+        label: '100K Prime ($285 · $0 Act.)', size: 100000, evalCost: 285, activationFee: 0,
+        stages: [
+          { id: 'pr1', label: 'Prime Payout #1 ($3,100 Buffer Retained · Max $2,500)', ratio: 1.00, cap: 2500, buffer: 3100, desc: '100K Prime requires retaining a <strong>$3,100 buffer</strong> ($103,100 min balance). Payout #1 cap: <strong>$2,500</strong>.' },
+          { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 0, desc: '100K Prime Payouts #2+ scale to <strong>$3,000</strong>.' }
+        ]
+      },
+      {
+        label: '150K Prime ($429 · $0 Act.)', size: 150000, evalCost: 429, activationFee: 0,
+        stages: [
+          { id: 'pr1', label: 'Prime Payout #1 ($4,600 Buffer Retained · Max $3,000)', ratio: 1.00, cap: 3000, buffer: 4600, desc: '150K Prime requires retaining a <strong>$4,600 buffer</strong> ($154,600 min balance). Payout #1 cap: <strong>$3,000</strong>.' },
+          { id: 'pr2', label: 'Prime Payouts #2+ (Buffer Cleared · Max $3,500)', ratio: 1.00, cap: 3500, buffer: 0, desc: '150K Prime Payouts #2+ scale to <strong>$3,500</strong>.' }
+        ]
+      },
+      { label: '25K Clear ($149 · $0 Act.)', size: 25000, evalCost: 149, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $1,000/req · No Funded Consistency)', ratio: 0.50, cap: 1000, buffer: 0, desc: '25K Clear drops the funded consistency rule (requires 5 qualifying profitable days) and caps withdrawals at <strong>50% of profit up to $1,000</strong>.' }] },
+      { label: '50K Clear ($185 · $0 Act.)', size: 50000, evalCost: 185, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $2,000/req · No Funded Consistency)', ratio: 0.50, cap: 2000, buffer: 0, desc: '50K Clear caps withdrawals at <strong>50% of profit up to $2,000</strong> (no funded consistency rule, 5 profitable days required).' }] },
+      { label: '100K Clear ($285 · $0 Act.)', size: 100000, evalCost: 285, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $2,500/req · No Funded Consistency)', ratio: 0.50, cap: 2500, buffer: 0, desc: '100K Clear caps withdrawals at <strong>50% of profit up to $2,500</strong>.' }] },
+      { label: '150K Clear ($429 · $0 Act.)', size: 150000, evalCost: 429, activationFee: 0, stages: [{ id: 'cl', label: 'Clear Plan — 50% Profit Rule (Max $3,000/req · No Funded Consistency)', ratio: 0.50, cap: 3000, buffer: 0, desc: '150K Clear caps withdrawals at <strong>50% of profit up to $3,000</strong>.' }] }
+    ]
+  },
+
+  tradentry: {
+    name: 'Tradentry',
+    split: 90,
+    first100k: 0,
+    badge: '90/10 Split · On-Demand Payouts · $100 Min · EOD Trailing',
+    accounts: [
+      { label: '25K Standard ($59/mo · $149 Act.)', size: 25000, evalCost: 59, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry offers on-demand payouts ($100 min) at a 90/10 profit split once EOD trailing drawdown rules are cleared.' }] },
+      { label: '50K Standard ($89/mo · $149 Act.)', size: 50000, evalCost: 89, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 50K: On-demand payouts ($100 min), 90/10 split, no scaling limits.' }] },
+      { label: '100K Standard ($159/mo · $149 Act.)', size: 100000, evalCost: 159, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 100K: On-demand payouts ($100 min), 90/10 split.' }] },
+      { label: '150K Standard ($199/mo · $149 Act.)', size: 150000, evalCost: 199, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 150K: On-demand payouts ($100 min), 90/10 split.' }] },
+      { label: '50K Zero-Activation Tier ($149/mo · $0 Act.)', size: 50000, evalCost: 149, activationFee: 0, stages: [{ id: 'tr0', label: 'Funded Account — On-Demand ($0 Activation · 90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Higher monthly tier waives the $149 activation fee with on-demand payouts at a 90/10 split.' }] }
+    ]
+  },
+
+  fundedseat: {
+    name: 'Funded Seat (Closed)',
+    split: 90,
+    first100k: 0,
+    badge: '⚠️ Firm Permanently Closed — Historical Reference Only',
+    accounts: [
+      { label: '25K Daily Max (Historical · $1,250 Cap)', size: 25000, evalCost: 45, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($1,250 Cap)', ratio: 1.00, cap: 1250, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Prior to closure, 25K Daily Max accounts were capped at $1,250/day (90% split, 50% consistency).' }] },
+      { label: '50K Daily Max (Historical · $2,500 Cap)', size: 50000, evalCost: 80, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($2,500 Cap)', ratio: 1.00, cap: 2500, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 50K Daily Max cap was $2,500/day.' }] },
+      { label: '100K Daily Max (Historical · $3,750 Cap)', size: 100000, evalCost: 140, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($3,750 Cap)', ratio: 1.00, cap: 3750, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 100K Daily Max cap was $3,750/day.' }] },
+      { label: '150K Daily Max (Historical · $5,000 Cap)', size: 150000, evalCost: 175, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($5,000 Cap)', ratio: 1.00, cap: 5000, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 150K Daily Max cap was $5,000/day.' }] }
     ]
   }
 };
@@ -1165,22 +1348,19 @@ function fmt(n) {
   return '$' + Math.round(n).toLocaleString('en-US');
 }
 
-function populateAccountsAndStages(firmId) {
-  const firm = FIRMS[firmId];
-  
-  // 1. Accounts
-  accountSelect.innerHTML = '';
-  firm.accounts.forEach((acc, i) => {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = acc.label;
-    accountSelect.appendChild(opt);
-  });
+function getStagesFor(firm, acc) {
+  return (acc && acc.stages && acc.stages.length > 0) ? acc.stages : (firm.stages || []);
+}
 
-  // 2. Stages
+function populateStages(firmId) {
+  const firm = FIRMS[firmId];
+  const accIndex = parseInt(accountSelect.value) || 0;
+  const acc = firm.accounts[accIndex] || firm.accounts[0];
+  const stages = getStagesFor(firm, acc);
+
   stageSelect.innerHTML = '';
-  if (firm.stages && firm.stages.length > 0) {
-    firm.stages.forEach((stg, i) => {
+  if (stages.length > 0) {
+    stages.forEach((stg, i) => {
       const opt = document.createElement('option');
       opt.value = i;
       opt.textContent = stg.label;
@@ -1192,16 +1372,29 @@ function populateAccountsAndStages(firmId) {
   }
 }
 
+function populateAccountsAndStages(firmId) {
+  const firm = FIRMS[firmId];
+  accountSelect.innerHTML = '';
+  firm.accounts.forEach((acc, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = acc.label;
+    accountSelect.appendChild(opt);
+  });
+  populateStages(firmId);
+}
+
 function updateLabels() {
   const firm = FIRMS[firmSelect.value];
   const accIndex = parseInt(accountSelect.value) || 0;
   const acc = firm.accounts[accIndex] || firm.accounts[0];
+  const stages = getStagesFor(firm, acc);
   const stageIndex = parseInt(stageSelect.value) || 0;
-  const stage = (firm.stages && firm.stages[stageIndex]) ? firm.stages[stageIndex] : null;
+  const stage = stages[stageIndex] || stages[0] || null;
 
   actLabel.textContent = acc.activationFee > 0
     ? `${fmt(acc.activationFee)} (${firm.name})`
-    : 'No activation fee for this firm';
+    : 'No activation fee for this plan';
   evalLabel.textContent = `${fmt(acc.evalCost)} (${acc.label})`;
 
   if (acc.activationFee === 0) {
@@ -1214,7 +1407,7 @@ function updateLabels() {
   if (stage && stage.desc) {
     policyText.innerHTML = stage.desc;
   } else {
-    policyText.innerHTML = firm.name + ' offers straightforward payouts without hidden percentage caps.';
+    policyText.innerHTML = firm.name + ' offers straightforward payouts without percentage caps.';
   }
 }
 
@@ -1222,36 +1415,48 @@ function calculate() {
   const firm = FIRMS[firmSelect.value];
   const accIndex = parseInt(accountSelect.value) || 0;
   const acc = firm.accounts[accIndex] || firm.accounts[0];
+  const stages = getStagesFor(firm, acc);
   const stageIndex = parseInt(stageSelect.value) || 0;
-  const stage = (firm.stages && firm.stages[stageIndex]) ? firm.stages[stageIndex] : null;
+  const stage = stages[stageIndex] || stages[0] || null;
   const gross = parseFloat(grossInput.value) || 0;
 
   // 1. Calculate Withdrawable Amount & Retained Buffer
-  let withdrawable = gross;
-  let ruleSubText = '100% of profit withdrawable';
+  // Order: deduct mandatory buffer -> apply percentage rule (ratio) -> apply dollar cap
+  const buffer = stage && stage.buffer ? stage.buffer : 0;
+  const ratio = stage && stage.ratio ? stage.ratio : 1.0;
+  const cap = stage && stage.cap ? stage.cap : 0;
 
-  if (stage) {
-    if (stage.ratio && stage.ratio < 1.0) {
-      // E.g. Topstep 50% rule
-      withdrawable = gross * stage.ratio;
-      ruleSubText = `${Math.round(stage.ratio * 100)}% Max Cap (${firm.name} Rule)`;
-    } else if (stage.useCap && acc.cap > 0) {
-      // E.g. Apex Months 1-3 cap per payout or Funded Seat daily cap
-      if (gross > acc.cap) {
-        withdrawable = acc.cap;
-        ruleSubText = `Capped at max ${fmt(acc.cap)} this payout`;
-      } else {
-        withdrawable = gross;
-        ruleSubText = `Within ${fmt(acc.cap)} limit`;
-      }
+  let afterBuffer = Math.max(0, gross - buffer);
+  let withdrawable = afterBuffer * ratio;
+  if (cap > 0) {
+    withdrawable = Math.min(withdrawable, cap);
+  }
+
+  let parts = [];
+  if (buffer > 0) {
+    if (gross <= buffer) {
+      parts.push(`Needs ${fmt(buffer)} buffer (${fmt(buffer - gross)} more)`);
+    } else {
+      parts.push(`${fmt(buffer)} buffer retained`);
     }
   }
+  if (ratio < 1.0) {
+    parts.push(`${Math.round(ratio * 100)}% max rule`);
+  }
+  if (cap > 0) {
+    if (afterBuffer * ratio > cap) {
+      parts.push(`capped at ${fmt(cap)}`);
+    } else if (withdrawable > 0) {
+      parts.push(`within ${fmt(cap)} cap`);
+    }
+  }
+  const ruleSubText = parts.length > 0 ? parts.join(' · ') : '100% of profit withdrawable';
 
   const retained = Math.max(0, gross - withdrawable);
 
   // 2. Calculate Firm's Share on the Withdrawable Profit
-  let activeSplit = stage && stage.split ? stage.split : firm.split; // e.g. 90, 85, or 80
-  let splitPct = (100 - activeSplit) / 100;
+  const activeSplit = stage && stage.split ? stage.split : firm.split;
+  const splitPct = (100 - activeSplit) / 100;
   let firmShare = 0;
 
   if (firm.first100k > 0) {
@@ -1288,8 +1493,8 @@ function calculate() {
   resFirmShare.textContent       = fmt(firmShare);
 
   resSplitPct.textContent = firm.first100k > 0
-    ? `100% first ${fmt(firm.first100k)}, then ${100 - activeSplit}%`
-    : `${100 - activeSplit}% firm split`;
+    ? `100% 1st ${fmt(firm.first100k)}, then ${activeSplit}/${100 - activeSplit}`
+    : `${activeSplit}/${100 - activeSplit} split (${100 - activeSplit}% firm)`;
 
   resFees.textContent            = fmt(fees);
   resFeesDetail.textContent      = feeDetails.length > 0 ? feeDetails.join(' + ') : 'None';
@@ -1314,6 +1519,7 @@ firmSelect.addEventListener('change', () => {
 });
 
 accountSelect.addEventListener('change', () => {
+  populateStages(firmSelect.value);
   updateLabels();
   calculate();
 });
