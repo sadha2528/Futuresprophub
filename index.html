@@ -114,12 +114,11 @@
         { "@type": "ListItem", "position": 2, "name": "Apex Trader Funding", "url": "https://apextraderfunding.com" },
         { "@type": "ListItem", "position": 3, "name": "Tradeify", "url": "https://tradeify.co" },
         { "@type": "ListItem", "position": 4, "name": "Take Profit Trader", "url": "https://takeprofittrader.com" },
-        { "@type": "ListItem", "position": 5, "name": "Funded Seat", "url": "https://fundedseat.com" },
-        { "@type": "ListItem", "position": 6, "name": "Lucid Trading", "url": "https://lucidtrading.com" },
-        { "@type": "ListItem", "position": 7, "name": "MyFundedFutures", "url": "https://myfundedfutures.com" },
-        { "@type": "ListItem", "position": 8, "name": "Alpha Futures", "url": "https://alphafutures.com" },
-        { "@type": "ListItem", "position": 9, "name": "FundedNext", "url": "https://fundednext.com" },
-        { "@type": "ListItem", "position": 10, "name": "Tradentry", "url": "https://www.tradentry.org" }
+        { "@type": "ListItem", "position": 5, "name": "Lucid Trading", "url": "https://lucidtrading.com" },
+        { "@type": "ListItem", "position": 6, "name": "MyFundedFutures", "url": "https://myfundedfutures.com" },
+        { "@type": "ListItem", "position": 7, "name": "Alpha Futures", "url": "https://alphafutures.com" },
+        { "@type": "ListItem", "position": 8, "name": "FundedNext", "url": "https://fundednext.com" },
+        { "@type": "ListItem", "position": 9, "name": "Tradentry", "url": "https://www.tradentry.org" }
       ]
     },
     {
@@ -130,7 +129,7 @@
           "name": "What is a futures prop firm?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A futures prop (proprietary) trading firm provides traders with a funded account to trade futures markets — such as ES, NQ, CL, or GC — after passing a simulated evaluation challenge. Traders keep a percentage of their profits, typically 80–90%, without putting their own capital at risk. Popular futures prop firms include Topstep, Apex Trader Funding, Tradeify, Take Profit Trader, and Funded Seat."
+            "text": "A futures prop (proprietary) trading firm provides traders with a funded account to trade futures markets — such as ES, NQ, CL, or GC — after passing a simulated evaluation challenge. Traders keep a percentage of their profits, typically 80–90%, without putting their own capital at risk. Popular futures prop firms include Topstep, Apex Trader Funding, Tradeify, and Take Profit Trader."
           }
         },
         {
@@ -162,7 +161,7 @@
           "name": "Which futures prop firm has no daily loss limit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Take Profit Trader removed their daily loss limit in 2026. Topstep also has no daily loss limit on their standard accounts. Funded Seat has no daily loss limit. Use the No Daily Limit filter on Futures Prop Compare to see all qualifying firms instantly."
+            "text": "Take Profit Trader removed their daily loss limit in 2026. Topstep also has no daily loss limit on their standard accounts. Use the No Daily Limit filter on Futures Prop Compare to see all qualifying firms instantly."
           }
         },
         {
@@ -736,8 +735,9 @@ nav {
 .firms-section{display:block;} .firms-section.hidden{display:none;}
 .firms-grid {
   display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(clamp(280px, 30vw, 360px), 1fr));
-  gap: var(--card-gap); margin-top: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(clamp(320px, 31vw, 390px), 1fr));
+  gap: 20px; margin-top: 14px;
+  align-items: start;
 }
 
 /* ══════════════════════════════════════
@@ -893,156 +893,84 @@ nav {
 .featured-rules:hover { background: rgba(124,58,237,0.2); border-color: rgba(192,132,252,0.5); }
 
 /* ══════════════════════════════════════
-   FIRM CARD  — clean glass + hover glow
+   FIRM CARD  — 4-Zone Fintech Glass UI
 ══════════════════════════════════════ */
 .firm-card {
   position: relative;
-  background: var(--bg-card);
-  border: 1px solid rgba(120,80,200,0.13);
-  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22,14,42,0.88) 0%, rgba(12,7,25,0.94) 100%);
+  border: 1px solid rgba(148,118,220,0.16);
+  border-radius: 18px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
   transition:
-    transform    0.3s cubic-bezier(0.34,1.4,0.64,1),
-    border-color 0.4s ease,
-    box-shadow   0.4s ease;
-  animation: cardIn 0.45s ease both;
-  will-change: transform;
+    transform 0.24s cubic-bezier(0.22,1,0.36,1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+  animation: cardIn 0.4s ease both;
   isolation: isolate;
-  backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
 }
+.firm-card.rating-open { overflow: visible; z-index: 40; }
 
-/* Hover state — outer glow + lifted border + pulsing aura */
 .firm-card:hover {
-  transform: translateY(-5px) scale(1.012);
-  border-color: rgba(192,132,252,0.55);
+  transform: translateY(-3px);
+  border-color: rgba(167,139,250,0.44);
   box-shadow:
-    0 0 0 1px rgba(192,132,252,0.18),
-    0 0 18px 2px rgba(192,132,252,0.25),
-    0 0 45px 8px rgba(124,58,237,0.18),
-    0 0 80px 16px rgba(124,58,237,0.08),
-    0 24px 60px rgba(0,0,0,0.65);
-  animation: cardIn 0.45s ease both, glowPulse 2s ease-in-out infinite;
+    0 0 0 1px rgba(167,139,250,0.14),
+    0 18px 40px rgba(4,2,12,0.62);
 }
 
-/* Inner top-edge shimmer that appears on hover */
 .firm-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 10%; right: 10%;
+  top: 0; left: 12%; right: 12%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(220,150,255,0.8) 40%,
-    rgba(255,200,255,1)   50%,
-    rgba(220,150,255,0.8) 60%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent, rgba(192,132,252,0.65), transparent);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.25s ease;
   z-index: 4;
   pointer-events: none;
-  filter: blur(0.5px);
 }
 .firm-card:hover::before { opacity: 1; }
+.firm-card::after { display: none; }
 
-/* Bottom edge subtle glow */
-.firm-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 20%; right: 20%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(167,139,250,0.5) 50%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: 4;
-  pointer-events: none;
-}
-.firm-card:hover::after { opacity: 1; }
-
-@keyframes glowPulse {
-  0%, 100% {
-    box-shadow:
-      0 0 0 1px rgba(192,132,252,0.18),
-      0 0 18px 2px rgba(192,132,252,0.25),
-      0 0 45px 8px rgba(124,58,237,0.18),
-      0 0 80px 16px rgba(124,58,237,0.08),
-      0 24px 60px rgba(0,0,0,0.65);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(220,160,255,0.28),
-      0 0 22px 4px rgba(220,140,255,0.38),
-      0 0 55px 12px rgba(150,60,237,0.26),
-      0 0 100px 20px rgba(120,40,220,0.12),
-      0 24px 60px rgba(0,0,0,0.65);
-  }
-}
-
-/* All card content above glass */
-.card-header,
-.card-plans,
-.card-details,
-.card-footer,
-.featured-badge { position: relative; z-index: 3; }
-
-/* Dead CSS removed: .card-spotlight, .card-border-canvas, .glow-border, .glow-path, .glow-path-soft, .corner-glow, .card-ring */
+.card-z1, .card-z2, .card-z3, .card-z4 { position: relative; z-index: 3; }
 
 .firm-card.featured {
-  border-color: rgba(160,100,240,0.22);
-  box-shadow: 0 0 30px rgba(124,58,237,0.07);
+  border-color: rgba(167,139,250,0.28);
+  box-shadow: 0 8px 28px rgba(124,58,237,0.08);
 }
 
 @keyframes cardIn {
-  from { opacity:0; transform:translateY(18px); }
+  from { opacity:0; transform:translateY(14px); }
   to   { opacity:1; transform:translateY(0); }
 }
 
-.featured-badge {
-  position:absolute; top:13px; right:13px;
-  background: linear-gradient(135deg, var(--purple-core), var(--pink-glow));
-  color:#fff; font-size:9px; font-weight:800;
-  padding:3px 9px; border-radius:40px; letter-spacing:1px; text-transform:uppercase;
-  box-shadow: 0 0 12px rgba(200,80,255,0.4);
-}
-
-/* Card Header */
-.card-header {
-  padding:1.1rem 1.25rem .9rem;
-  border-bottom:1px solid var(--border-dim);
-  display:flex; align-items:center; gap:11px;
+/* ── Zone 1: Header ── */
+.card-z1 {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid rgba(148,118,220,0.12);
+  display: flex; align-items: flex-start; gap: 12px;
 }
 .firm-logo {
-  width:44px; height:44px; border-radius:12px;
+  width:42px; height:42px; border-radius:11px;
   display:flex; align-items:center; justify-content:center;
   font-family:'Inter',sans-serif; font-weight:800; font-size:13px; flex-shrink:0;
   position:relative; overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
 }
 .firm-logo img {
-  width: 72%;
-  height: 72%;
-  object-fit: contain;
-  border-radius: 4px;
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
+  width: 72%; height: 72%; object-fit: contain; border-radius: 4px;
+  image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges;
 }
-/* Full-bleed logo (embedded images like Lucid's sphere, Tradeify icon) */
 .firm-logo.logo-fullbleed img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0;
-  image-rendering: auto;
+  width: 100%; height: 100%; object-fit: cover; border-radius: 0; image-rendering: auto;
 }
 .firm-logo.logo-fullbleed::after { display: none; }
 .firm-logo .logo-fallback {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
 }
 .firm-logo::after {
@@ -1050,11 +978,279 @@ nav {
   background:linear-gradient(135deg,rgba(255,255,255,0.1) 0%,transparent 60%);
   pointer-events:none;
 }
-.firm-name { font-weight:700; font-size:.95rem; color:var(--white); letter-spacing:-0.2px; }
-.firm-tagline { color:var(--muted); font-size:11px; margin-top:2px; line-height:1.35; }
-.firm-rating { margin-left:auto; text-align:right; flex-shrink:0; }
-.stars { font-size:11px; color:#a78bfa; }
-.rating-num { font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; }
+.z1-title-col { flex: 1; min-width: 0; }
+.firm-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.firm-name { font-weight:700; font-size:0.98rem; color:var(--white); letter-spacing:-0.25px; line-height: 1.2; }
+.editor-pill {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(168,85,247,0.16); border: 1px solid rgba(192,132,252,0.34); color: #e9d5ff;
+  white-space: nowrap;
+}
+.firm-tagline {
+  color:var(--sub); font-size:11.5px; margin-top:4px; line-height:1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.z1-right {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
+  position: relative; flex-shrink: 0;
+}
+.rating-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.28);
+  color: #e9d5ff; font-size: 11px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+.rating-pill:hover, .rating-pill.open {
+  background: rgba(167,139,250,0.22); border-color: rgba(192,132,252,0.55);
+}
+.rating-pill .rp-star { color: #fbbf24; font-size: 11px; }
+.rating-pill .rp-caret { font-size: 9px; opacity: 0.75; }
+
+/* Rating breakdown popover */
+.rating-popover {
+  position: absolute; top: calc(100% + 6px); right: 0;
+  width: 236px; z-index: 60;
+  background: rgba(11,6,24,0.98);
+  border: 1px solid rgba(167,139,250,0.38);
+  border-radius: 12px; padding: 12px 13px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.75), 0 0 0 1px rgba(124,58,237,0.15);
+  backdrop-filter: blur(18px);
+  text-align: left;
+}
+.rp-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-weight: 700; color: var(--white);
+  margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px solid var(--border-dim);
+}
+.rp-row { margin-bottom: 7px; }
+.rp-row:last-child { margin-bottom: 0; }
+.rp-lbl-row {
+  display: flex; justify-content: space-between; font-size: 10.5px; color: var(--sub); margin-bottom: 3px;
+}
+.rp-score { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--white); }
+.rp-bar { height: 5px; border-radius: 999px; background: rgba(148,118,220,0.15); overflow: hidden; }
+.rp-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #34d399); }
+
+.cmp-check-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px 3px 5px; border-radius: 8px;
+  background: rgba(124,58,237,0.07); border: 1px solid rgba(148,118,220,0.16);
+  cursor: pointer; user-select: none; transition: background 0.18s, border-color 0.18s;
+}
+.cmp-check-pill:hover { background: rgba(124,58,237,0.14); border-color: rgba(167,139,250,0.34); }
+.cmp-check-pill.active { background: rgba(124,58,237,0.2); border-color: rgba(192,132,252,0.52); }
+
+/* ── Zone 2: Plan & Size Controls ── */
+.card-z2 { padding: 12px 18px 10px; border-bottom: 1px solid rgba(148,118,220,0.09); }
+.seg-tabs {
+  display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px;
+  background: rgba(10,5,22,0.75); border: 1px solid rgba(148,118,220,0.16);
+  border-radius: 10px; margin-bottom: 9px; max-width: 100%;
+}
+.seg-tab {
+  background: transparent; border: none; color: var(--muted);
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  padding: 5px 10px; border-radius: 7px; cursor: pointer; transition: all 0.18s;
+}
+.seg-tab:hover { color: var(--text); }
+.seg-tab.active {
+  background: rgba(124,58,237,0.28); color: var(--white);
+  box-shadow: inset 0 0 0 1px rgba(167,139,250,0.35);
+}
+.size-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.size-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(28,17,52,0.62); border: 1px solid rgba(148,118,220,0.16);
+  border-radius: 8px; padding: 5px 9px; cursor: pointer;
+  font-size: 11.5px; font-weight: 600; color: var(--text);
+  transition: all 0.18s; white-space: nowrap;
+}
+.size-pill:hover { border-color: rgba(167,139,250,0.42); color: var(--white); }
+.size-pill.active {
+  background: rgba(124,58,237,0.22); border-color: rgba(192,132,252,0.58);
+  color: var(--white); box-shadow: 0 0 12px rgba(124,58,237,0.18);
+}
+.sp-price { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #34d399; font-weight: 700; }
+
+/* ── Zone 3: Pricing & Key Metrics ── */
+.card-z3 { padding: 13px 18px 12px; }
+.z3-pricing {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(15,9,32,0.75); border: 1px solid rgba(148,118,220,0.16);
+  margin-bottom: 10px;
+}
+.z3-eval { display: flex; flex-direction: column; gap: 2px; }
+.z3-eval-lbl { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.z3-eval-nums { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.z3-sale { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 800; color: var(--white); line-height: 1.1; }
+.z3-mo { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.z3-retail { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+.z3-allin { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; }
+.z3-allin-lbl { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.z3-allin-val { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 800; color: #f8fafc; line-height: 1.1; }
+.act-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+}
+.act-pill.free { background: rgba(16,185,129,0.13); border: 1px solid rgba(52,211,153,0.34); color: #34d399; }
+.act-pill.paid { background: rgba(245,158,11,0.13); border: 1px solid rgba(251,191,36,0.34); color: #fbbf24; }
+
+.z3-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.z3-metric {
+  background: rgba(26,16,48,0.52); border: 1px solid rgba(148,118,220,0.14);
+  border-radius: 10px; padding: 9px 11px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.z3-metric:hover { border-color: rgba(167,139,250,0.3); }
+.z3-metric.value-hi {
+  background: rgba(16,185,129,0.08); border-color: rgba(52,211,153,0.32);
+}
+.z3-m-key { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.45px; margin-bottom: 4px; display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.z3-m-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--white); line-height: 1.25; }
+.z3-m-val.good { color: #34d399; }
+.z3-m-val.bad { color: #fca5a5; }
+.z3-m-sub { font-size: 10px; font-weight: 600; color: var(--sub); margin-top: 2px; font-family: 'Inter', sans-serif; }
+.val-badge {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 1px 5px; border-radius: 4px; background: rgba(52,211,153,0.18); color: #34d399;
+}
+.dd-type-tag {
+  display: inline-block; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-left: 4px;
+  background: rgba(148,118,220,0.16); color: var(--lavender); vertical-align: middle;
+}
+.dd-type-tag.static { background: rgba(52,211,153,0.15); color: #34d399; }
+.dd-type-tag.intraday { background: rgba(248,113,113,0.15); color: #fca5a5; }
+
+/* Single inline rule flag row */
+.z3-flags {
+  display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+  overflow-x: auto; scrollbar-width: none;
+  margin-top: 10px; padding-bottom: 1px;
+}
+.z3-flags::-webkit-scrollbar { display: none; }
+.flag-badge {
+  flex-shrink: 0; font-size: 10.5px; font-weight: 600;
+  padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  background: rgba(28,17,52,0.58); border: 1px solid rgba(148,118,220,0.15); color: var(--sub);
+}
+.flag-badge.ok { background: rgba(16,185,129,0.09); border-color: rgba(52,211,153,0.24); color: #6ee7b7; }
+.flag-badge.no { background: rgba(239,68,68,0.07); border-color: rgba(248,113,113,0.2); color: #fca5a5; }
+
+/* ── Zone 4: Higher-Converting Action Footer + Collapsible Details ── */
+.card-z4 {
+  padding: 12px 18px 15px;
+  border-top: 1px solid rgba(148,118,220,0.12);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.z4-actions { display: flex; align-items: center; gap: 8px; }
+.coupon-chip {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 8px 10px; border-radius: 10px;
+  background: rgba(251,191,36,0.09); border: 1px solid rgba(251,191,36,0.3);
+  color: #fde68a; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  cursor: pointer; transition: background 0.18s, border-color 0.18s;
+}
+.coupon-chip:hover { background: rgba(251,191,36,0.18); border-color: rgba(251,191,36,0.52); }
+.verified-dot {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: rgba(16,185,129,0.2); color: #34d399;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900;
+}
+.cc-pct { font-size: 10px; color: #34d399; font-weight: 700; }
+.coupon-chip.none {
+  cursor: default; background: rgba(255,255,255,0.03); border-color: var(--border-dim); color: var(--muted);
+}
+
+.z4-secondary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.accordion-btn {
+  background: rgba(148,118,220,0.06); border: 1px solid rgba(148,118,220,0.16);
+  color: var(--sub); border-radius: 8px; padding: 6px 10px;
+  font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: all 0.18s; flex: 1; justify-content: space-between;
+}
+.accordion-btn:hover { color: var(--white); border-color: rgba(167,139,250,0.36); background: rgba(124,58,237,0.12); }
+.accordion-btn .acc-chev { transition: transform 0.2s; font-size: 10px; }
+.accordion-btn[aria-expanded="true"] .acc-chev { transform: rotate(180deg); }
+
+.z4-specs-panel {
+  background: rgba(10,5,22,0.68); border: 1px solid rgba(148,118,220,0.14);
+  border-radius: 10px; padding: 9px 11px;
+  font-size: 11px; color: var(--muted); line-height: 1.65;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+}
+.z4-specs-panel[hidden] { display: none; }
+.z4-specs-panel div strong { color: var(--sub); font-weight: 600; display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* ── Grid Utility Bar (View Toggle + Global Size Sync) ── */
+.grid-utility-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-top: 10px; margin-bottom: 10px;
+  padding: 10px 14px; border-radius: 14px;
+  background: rgba(16,10,32,0.72); border: 1px solid rgba(148,118,220,0.16);
+  backdrop-filter: blur(12px);
+  font-variant-numeric: tabular-nums;
+}
+.sync-size-group, .view-toggle-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.util-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.65px; white-space: nowrap; }
+.util-count { font-size: 11.5px; font-weight: 600; color: var(--sub); margin-right: 4px; }
+.sync-btn, .view-btn {
+  background: rgba(34,20,64,0.58); border: 1px solid rgba(148,118,220,0.18);
+  color: var(--sub); font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600;
+  padding: 5px 11px; border-radius: 8px; cursor: pointer; transition: all 0.18s;
+}
+.sync-btn:hover, .view-btn:hover { color: var(--white); border-color: rgba(167,139,250,0.45); }
+.sync-btn.active {
+  background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.48); color: #fde68a;
+}
+.view-seg {
+  display: inline-flex; gap: 3px; padding: 3px;
+  background: rgba(8,4,18,0.75); border: 1px solid rgba(148,118,220,0.18); border-radius: 10px;
+}
+.view-seg .view-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 7px; }
+.view-seg .view-btn.active { background: rgba(124,58,237,0.32); color: var(--white); box-shadow: inset 0 0 0 1px rgba(167,139,250,0.4); }
+
+/* ── Compact Table View ── */
+.firms-table-wrap {
+  margin-top: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border-radius: 16px; border: 1px solid rgba(148,118,220,0.18);
+  background: rgba(13,8,28,0.86); backdrop-filter: blur(16px);
+  font-variant-numeric: tabular-nums;
+}
+.firms-table { width: 100%; border-collapse: collapse; min-width: 980px; text-align: left; }
+.firms-table th {
+  padding: 11px 12px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.65px;
+  color: var(--muted); background: rgba(22,13,44,0.85); border-bottom: 1px solid rgba(148,118,220,0.2);
+  white-space: nowrap;
+}
+.firms-table th.sortable { cursor: pointer; user-select: none; transition: color 0.16s; }
+.firms-table th.sortable:hover, .firms-table th.sortable.active-sort { color: var(--white); }
+.firms-table td {
+  padding: 11px 12px; border-bottom: 1px solid rgba(148,118,220,0.1);
+  font-size: 12px; color: var(--text); vertical-align: middle;
+}
+.firms-table tbody tr { transition: background 0.16s; }
+.firms-table tbody tr:hover { background: rgba(124,58,237,0.08); }
+.tbl-firm-cell { display: flex; align-items: center; gap: 9px; min-width: 170px; }
+.tbl-logo { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.08); }
+.tbl-logo img { width: 78%; height: 78%; object-fit: contain; }
+.tbl-sel {
+  background: rgba(28,17,52,0.75); border: 1px solid rgba(148,118,220,0.22);
+  color: var(--white); border-radius: 7px; padding: 4px 7px; font-size: 11px; font-weight: 600;
+  font-family: 'Inter', sans-serif; cursor: pointer;
+}
+.tbl-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 11px; border-radius: 8px; font-size: 11px; font-weight: 700;
+  background: linear-gradient(135deg, var(--purple-core), var(--purple-mid));
+  color: #fff; text-decoration: none; white-space: nowrap; transition: transform 0.15s, box-shadow 0.15s;
+}
+.tbl-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(124,58,237,0.45); }
 
 /* Lucid type tabs */
 .type-row { display:flex; gap:4px; margin-bottom:8px; }
@@ -1752,9 +1948,17 @@ nav {
 .disclaimer { max-width:1300px; margin:0 auto; padding:1.5rem 2rem 3rem; color:var(--muted); font-size:11.5px; border-top:1px solid var(--border-dim); line-height:1.65; }
 
 /* Responsive */
-@media(max-width:700px){
+@media(max-width:740px){
   .hero h1{font-size:2.4rem;}
   .firms-grid{grid-template-columns:1fr;}
+  .grid-utility-bar{flex-direction:column;align-items:stretch;gap:10px;}
+  .view-toggle-group{justify-content:space-between;}
+  .z3-pricing{flex-direction:column;align-items:flex-start;}
+  .z3-allin{align-items:flex-start;text-align:left;}
+  .z4-actions{flex-direction:column;align-items:stretch;}
+  .coupon-chip{justify-content:center;}
+  .z4-specs-panel{grid-template-columns:1fr;}
+  .rating-popover{right:-6px;width:220px;}
   .h2h-pickers{grid-template-columns:1fr;}
   .verdict-grid{grid-template-columns:1fr;}
   nav{padding:0 1rem;}
@@ -1878,13 +2082,13 @@ nav {
   <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
     <div class="eyebrow-pill">
       <span class="eyebrow-dot"></span>
-      ✦ Updated December 2026 — 12 Firms, 96 Plans
+      ✦ Updated December 2026 — 11 Firms, 93 Plans
     </div>
     <h1>Compare <span class="grad">Futures Prop Firms</span><br>Side by Side</h1>
     <p class="hero-sub">Compare rules, drawdowns, promo codes and payout conditions across every top futures prop firm.</p>
     <div class="hero-stats">
-      <div><div class="stat-num">12</div><div class="stat-label">Firms Tracked</div></div>
-      <div><div class="stat-num">96</div><div class="stat-label">Plans Covered</div></div>
+      <div><div class="stat-num">11</div><div class="stat-label">Firms Tracked</div></div>
+      <div><div class="stat-num">93</div><div class="stat-label">Plans Covered</div></div>
       <div><div class="stat-num">25+</div><div class="stat-label">Data Points</div></div>
       <div><div class="stat-num">Dec '26</div><div class="stat-label">Last Updated</div></div>
     </div>
@@ -1909,7 +2113,9 @@ nav {
     </span>
     <select class="sort-select" id="sort-select" onchange="sortFirms(this.value)">
       <option value="default">Sort: Default</option>
-      <option value="price-low">💰 Cheapest First</option>
+      <option value="allin-low">💵 Lowest All-In Cost</option>
+      <option value="cost-dd-low">📐 Best Cost / $1K DD</option>
+      <option value="price-low">💰 Cheapest Eval First</option>
       <option value="price-high">Price: High → Low</option>
       <option value="split-high">📈 Highest Profit Split</option>
       <option value="payout-fast">⚡ Fastest Payout</option>
@@ -1955,7 +2161,24 @@ nav {
     <button onclick="switchSubTab('firms', 'compare', this)">Compare All <span id="compare-count-badge">0</span></button>
   </div>
   <div class="tab-content active" id="firms-grid-tab">
+    <div class="grid-utility-bar" id="grid-utility-bar">
+      <div class="sync-size-group" aria-label="Global Account Size Sync">
+        <span class="util-lbl">Sync Card Sizes:</span>
+        <button type="button" class="sync-btn" data-sync="25K" onclick="syncAllSizes('25K',this)">25K</button>
+        <button type="button" class="sync-btn" data-sync="50K" onclick="syncAllSizes('50K',this)">50K</button>
+        <button type="button" class="sync-btn" data-sync="100K" onclick="syncAllSizes('100K',this)">100K</button>
+        <button type="button" class="sync-btn" data-sync="150K" onclick="syncAllSizes('150K',this)">150K</button>
+      </div>
+      <div class="view-toggle-group">
+        <span class="util-count" id="active-firms-count"></span>
+        <div class="view-seg" role="group" aria-label="View mode">
+          <button type="button" class="view-btn active" id="view-btn-cards" onclick="setViewMode('cards')">⊞ Card View</button>
+          <button type="button" class="view-btn" id="view-btn-table" onclick="setViewMode('table')">▤ Compact Table</button>
+        </div>
+      </div>
+    </div>
     <div class="firms-grid" id="firms-grid"></div>
+    <div class="firms-table-wrap" id="firms-table-wrap" style="display:none;"></div>
   </div>
 
 
@@ -2100,8 +2323,8 @@ nav {
 
     <!-- Stats row -->
     <div class="about-stats-row">
-      <div class="about-stat-box"><div class="about-stat-num">12</div><div class="about-stat-label">Firms Tracked</div></div>
-      <div class="about-stat-box"><div class="about-stat-num">96</div><div class="about-stat-label">Plans Covered</div></div>
+      <div class="about-stat-box"><div class="about-stat-num">11</div><div class="about-stat-label">Firms Tracked</div></div>
+      <div class="about-stat-box"><div class="about-stat-num">93</div><div class="about-stat-label">Plans Covered</div></div>
       <div class="about-stat-box"><div class="about-stat-num">25+</div><div class="about-stat-label">Data Points Per Plan</div></div>
       <div class="about-stat-box"><div class="about-stat-num">Dec '26</div><div class="about-stat-label">Last Verified</div></div>
     </div>
@@ -2318,26 +2541,63 @@ const FIRMS=[
     platforms:['NinjaTrader','Tradovate','Rithmic'],
     paymentMethods:['Credit Card','Crypto'],
     lucidTypes:['Prime','Clear'],
-    plans:[{label:'25K',planType:'Prime',listPrice:149,price:89.4,accountSize:'$25,000',profitTarget:'$1,500',dailyLoss:'None',maxLoss:'$1,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$1,100 buffer ($26,100 min balance)',scaling:'5 payouts → Live',maxContracts:'2 mini / 20 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'Pass in 1 day, no eval consistency, no DLL on 25K Prime, $0 activation'},{t:'fail',x:'$1,100 safety buffer; payout caps $1,000 (P1) → $1,500 (P2+)'},{t:'fail',x:'40% funded consistency; flat ±2 min around CPI/PPI/FOMC/NFP'}]},{label:'50K',planType:'Prime',listPrice:185,price:111,accountSize:'$50,000',profitTarget:'$3,000',dailyLoss:'$1,200 (soft DLL)',maxLoss:'$2,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$2,100 buffer ($52,100 min balance)',scaling:'5 payouts → Live',maxContracts:'4 mini / 40 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'Pass in 1 day, 90% split, $0 activation, EOD trailing'},{t:'fail',x:'$2,100 safety buffer; payout caps $2,000 (P1) → $2,500 (P2+)'},{t:'fail',x:'$1,200 soft DLL + 40% funded consistency'}]},{label:'100K',planType:'Prime',listPrice:285,price:171,accountSize:'$100,000',profitTarget:'$6,000',dailyLoss:'$1,800 (soft DLL)',maxLoss:'$3,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$3,100 buffer ($103,100 min balance)',scaling:'5 payouts → Live',maxContracts:'6 mini / 60 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'Pass in 1 day, 90% split, $0 activation'},{t:'fail',x:'$3,100 safety buffer; payout caps $2,500 (P1) → $3,000 (P2+)'}]},{label:'150K',planType:'Prime',listPrice:429,price:257.4,accountSize:'$150,000',profitTarget:'$9,000',dailyLoss:'$2,700 (soft DLL)',maxLoss:'$4,500',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$4,600 buffer ($154,600 min balance)',scaling:'5 payouts → Live',maxContracts:'10 mini / 100 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'$150K Prime, pass in 1 day, 90% split, $0 activation'},{t:'fail',x:'$4,600 safety buffer; payout caps $3,000 (P1) → $3,500 (P2+)'}]},{label:'25K',planType:'Clear',listPrice:149,price:89.4,accountSize:'$25,000',profitTarget:'$1,500',dailyLoss:'None',maxLoss:'$1,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $1,000/req',scaling:'Contract scaling plan',maxContracts:'2 mini / 20 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'No DLL & NO consistency rule in funded phase, $0 activation'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $1,000)'},{t:'fail',x:'50% eval consistency, min 2 days to pass'}]},{label:'50K',planType:'Clear',listPrice:185,price:111,accountSize:'$50,000',profitTarget:'$3,000',dailyLoss:'None',maxLoss:'$2,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $2,000/req',scaling:'Contract scaling plan',maxContracts:'4 mini / 40 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'No DLL & no funded consistency, 90% split, $0 activation'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $2,000)'}]},{label:'100K',planType:'Clear',listPrice:285,price:171,accountSize:'$100,000',profitTarget:'$6,000',dailyLoss:'None',maxLoss:'$3,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $2,500/req',scaling:'Contract scaling plan',maxContracts:'6 mini / 60 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'No DLL & no funded consistency, 90% split'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $2,500)'}]},{label:'150K',planType:'Clear',listPrice:429,price:257.4,accountSize:'$150,000',profitTarget:'$9,000',dailyLoss:'None',maxLoss:'$4,500',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $3,000/req',scaling:'Contract scaling plan',maxContracts:'10 mini / 100 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'$150K Clear, no DLL & no funded consistency, 90% split'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $3,000)'}]}]},
-  {id:'fundedseat',name:'Funded Seat (Closed)',tagline:'⚠️ Ceased Operations — Listed for historical reference only',
-    logo:'FS',logoUrl:'https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://fundedseat.com&size=128',
-    logoColor:'#fbbf24',logoBg:'rgba(251,191,36,0.15)',rating:3.0,featured:false,
-    tags:['evaluation'],
-    affiliateUrl:'https://fundedseat.com/?ref=FUTURESHUB',promoCode:'—',promoPct:0,promoDiscount:'Platform Closed',
-    promoDesc:'Funded Seat has permanently ceased operations.',
-    platforms:['Rithmic','Quantower','ATAS','DeepCharts'],
-    paymentMethods:['ACH','Deel','PayPal'],
-    lucidTypes:null,
-    plans:[{label:'25K',listPrice:45,price:45,accountSize:'$25,000',profitTarget:'$1,500',dailyLoss:'None',maxLoss:'$1,500',maxLossType:'Trailing EOD (Historical)',profitSplit:'90%',payoutFreq:'Daily ($1,250 cap)',minPayoutDays:1,minPayoutAmount:250,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% consistency (Historical)',minTradingDays:5,news:true,trailing:true,overnight:true,weekend:false,bufferReq:false,bufferAmt:'—',scaling:'Closed',maxContracts:'2 MES',activationFee:'None',resetFee:'Closed',coachingIncluded:false,rules:[{t:'fail',x:'⚠️ NOTICE: Funded Seat permanently ceased operations — listed for historical reference only'},{t:'info',x:'Historical 1-Step Daily Max cap was $1,250/day at 90% split'}]},{label:'50K',listPrice:80,price:80,accountSize:'$50,000',profitTarget:'$3,000',dailyLoss:'None',maxLoss:'$2,500',maxLossType:'Trailing EOD (Historical)',profitSplit:'90%',payoutFreq:'Daily ($2,500 cap)',minPayoutDays:1,minPayoutAmount:250,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% consistency (Historical)',minTradingDays:5,news:true,trailing:true,overnight:true,weekend:false,bufferReq:false,bufferAmt:'—',scaling:'Closed',maxContracts:'4 MES / 1 ES',activationFee:'None',resetFee:'Closed',coachingIncluded:false,rules:[{t:'fail',x:'⚠️ NOTICE: Funded Seat permanently ceased operations — listed for historical reference only'},{t:'info',x:'Historical 1-Step Daily Max cap was $2,500/day at 90% split'}]},{label:'100K',listPrice:140,price:140,accountSize:'$100,000',profitTarget:'$6,000',dailyLoss:'None',maxLoss:'$4,000',maxLossType:'Trailing EOD (Historical)',profitSplit:'90%',payoutFreq:'Daily ($3,750 cap)',minPayoutDays:1,minPayoutAmount:250,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% consistency (Historical)',minTradingDays:5,news:true,trailing:true,overnight:true,weekend:false,bufferReq:false,bufferAmt:'—',scaling:'Closed',maxContracts:'8 MES / 2 ES',activationFee:'None',resetFee:'Closed',coachingIncluded:false,rules:[{t:'fail',x:'⚠️ NOTICE: Funded Seat permanently ceased operations — listed for historical reference only'},{t:'info',x:'Historical 1-Step Daily Max cap was $3,750/day at 90% split'}]}]}
+    plans:[{label:'25K',planType:'Prime',listPrice:149,price:89.4,accountSize:'$25,000',profitTarget:'$1,500',dailyLoss:'None',maxLoss:'$1,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$1,100 buffer ($26,100 min balance)',scaling:'5 payouts → Live',maxContracts:'2 mini / 20 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'Pass in 1 day, no eval consistency, no DLL on 25K Prime, $0 activation'},{t:'fail',x:'$1,100 safety buffer; payout caps $1,000 (P1) → $1,500 (P2+)'},{t:'fail',x:'40% funded consistency; flat ±2 min around CPI/PPI/FOMC/NFP'}]},{label:'50K',planType:'Prime',listPrice:185,price:111,accountSize:'$50,000',profitTarget:'$3,000',dailyLoss:'$1,200 (soft DLL)',maxLoss:'$2,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$2,100 buffer ($52,100 min balance)',scaling:'5 payouts → Live',maxContracts:'4 mini / 40 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'Pass in 1 day, 90% split, $0 activation, EOD trailing'},{t:'fail',x:'$2,100 safety buffer; payout caps $2,000 (P1) → $2,500 (P2+)'},{t:'fail',x:'$1,200 soft DLL + 40% funded consistency'}]},{label:'100K',planType:'Prime',listPrice:285,price:171,accountSize:'$100,000',profitTarget:'$6,000',dailyLoss:'$1,800 (soft DLL)',maxLoss:'$3,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$3,100 buffer ($103,100 min balance)',scaling:'5 payouts → Live',maxContracts:'6 mini / 60 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'Pass in 1 day, 90% split, $0 activation'},{t:'fail',x:'$3,100 safety buffer; payout caps $2,500 (P1) → $3,000 (P2+)'}]},{label:'150K',planType:'Prime',listPrice:429,price:257.4,accountSize:'$150,000',profitTarget:'$9,000',dailyLoss:'$2,700 (soft DLL)',maxLoss:'$4,500',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'Any eligible day ($500 min)',minPayoutDays:0,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'None eval / 40% funded',minTradingDays:1,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'$4,600 buffer ($154,600 min balance)',scaling:'5 payouts → Live',maxContracts:'10 mini / 100 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'$150K Prime, pass in 1 day, 90% split, $0 activation'},{t:'fail',x:'$4,600 safety buffer; payout caps $3,000 (P1) → $3,500 (P2+)'}]},{label:'25K',planType:'Clear',listPrice:149,price:89.4,accountSize:'$25,000',profitTarget:'$1,500',dailyLoss:'None',maxLoss:'$1,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $1,000/req',scaling:'Contract scaling plan',maxContracts:'2 mini / 20 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'No DLL & NO consistency rule in funded phase, $0 activation'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $1,000)'},{t:'fail',x:'50% eval consistency, min 2 days to pass'}]},{label:'50K',planType:'Clear',listPrice:185,price:111,accountSize:'$50,000',profitTarget:'$3,000',dailyLoss:'None',maxLoss:'$2,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $2,000/req',scaling:'Contract scaling plan',maxContracts:'4 mini / 40 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'No DLL & no funded consistency, 90% split, $0 activation'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $2,000)'}]},{label:'100K',planType:'Clear',listPrice:285,price:171,accountSize:'$100,000',profitTarget:'$6,000',dailyLoss:'None',maxLoss:'$3,000',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $2,500/req',scaling:'Contract scaling plan',maxContracts:'6 mini / 60 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'No DLL & no funded consistency, 90% split'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $2,500)'}]},{label:'150K',planType:'Clear',listPrice:429,price:257.4,accountSize:'$150,000',profitTarget:'$9,000',dailyLoss:'None',maxLoss:'$4,500',maxLossType:'EOD Trailing (Locks at +$100)',profitSplit:'90%',payoutFreq:'5 profitable days ($500 min)',minPayoutDays:5,minPayoutAmount:500,evalSteps:1,noEval:false,instantFunding:false,consistency:'50% eval / None funded',minTradingDays:2,news:true,trailing:true,overnight:false,weekend:false,bufferReq:true,bufferAmt:'50% max profit up to $3,000/req',scaling:'Contract scaling plan',maxContracts:'10 mini / 100 micro',activationFee:'$0',resetFee:'Standard',coachingIncluded:false,rules:[{t:'pass',x:'$150K Clear, no DLL & no funded consistency, 90% split'},{t:'fail',x:'50% max profit withdrawal limit per request (up to $3,000)'}]}]}
 ];
 /* ════════════ STATE ════════════ */
 let compareSet=new Set(),activePlanIdx={},lucidActiveType={},
     currentFilter='all',currentSizeFilter='all',currentSort='default',
-    currentAdvFilters=new Set(),   /* ← new: set of active advanced filter keys */
-    activePromo=null;
+    currentAdvFilters=new Set(),   /* ← combinable advanced filter keys */
+    activePromo=null,
+    viewMode='cards',
+    globalSyncSize=null,
+    openDetails={},
+    openRatingFirm=null,
+    tableSortCol='default',
+    tableSortAsc=true;
 
 function fmtPrice(n){const v=Number(n);if(!isFinite(v))return'$0';return Number.isInteger(v)?'$'+v.toLocaleString():'$'+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
 function planPromo(f,p){const code=(p&&p.promoCode)||f.promoCode||'—';const pct=(p&&typeof p.promoPct==='number')?p.promoPct:(typeof f.promoPct==='number'?f.promoPct:0);const list=Number((p&&p.listPrice)||p.price||0);const final=Number(p.price||0);return{code,pct,list,final};}
+function parseActFee(p){
+  const s=String(p&&p.activationFee||'').trim();
+  if(!s||/^none$/i.test(s)||/free/i.test(s)||/^\$0\b/i.test(s)) return 0;
+  const m=s.match(/^\+?\$?([\d,]+(?:\.\d+)?)/);
+  return m?parseFloat(m[1].replace(/,/g,'')):0;
+}
+function parseMaxDD(p){
+  const m=String(p&&p.maxLoss||'').match(/\$?([\d,]+(?:\.\d+)?)/);
+  return m?parseFloat(m[1].replace(/,/g,'')):0;
+}
+function getAllInCost(p){return Number(p.price||0)+parseActFee(p);}
+function getCostPer1KDD(p){const dd=parseMaxDD(p);return dd>0?(getAllInCost(p)/(dd/1000)):Infinity;}
+function formatDDType(p){
+  const raw=String(p.maxLossType||'');
+  const low=raw.toLowerCase();
+  if(low.includes('static')&&low.includes('eod')) return{short:'EOD / Static',cls:'static'};
+  if(low.includes('static')||low.includes('fixed')) return{short:'Static',cls:'static'};
+  if(low.includes('eod')&&low.includes('intraday')) return{short:'EOD → Intraday',cls:'intraday'};
+  if(low.includes('intraday')) return{short:'Intraday',cls:'intraday'};
+  if(low.includes('eod')||low.includes('end of day')) return{short:'EOD',cls:''};
+  return{short:raw||'Trailing',cls:''};
+}
+function normalizeSizeToken(lbl){return String(lbl||'').replace(/[^0-9KM]/gi,'').toUpperCase();}
+function getRatingBreakdown(f){
+  const p=activePlan(f);
+  const cdd=getCostPer1KDD(p);
+  const val=Math.min(5,Math.max(3.2,Number((cdd<=25?4.9:cdd<=40?4.7:cdd<=55?4.4:cdd<=80?4.1:3.7).toFixed(1))));
+  const ddLow=String(p.maxLossType||'').toLowerCase();
+  const noDll=String(p.dailyLoss||'').toLowerCase().includes('none');
+  const rulesScore=Math.min(5,Math.max(3.0,Number((3.6+(ddLow.includes('eod')||ddLow.includes('static')?0.6:0.1)+(noDll?0.4:0.1)+(p.news?0.2:0)).toFixed(1))));
+  const sp=parseInt(p.profitSplit)||80;
+  const payoutScore=Math.min(5,Math.max(3.3,Number((3.5+(sp>=90?0.7:0.3)+(p.minPayoutDays<=5?0.6:0.2)).toFixed(1))));
+  const overall=Number(f.rating||4.5);
+  const platformScore=Math.min(5,Math.max(3.0,Number((overall*4-val-rulesScore-payoutScore).toFixed(1))));
+  return[
+    {label:'Pricing & Value',score:val},
+    {label:'Rules & Drawdown',score:rulesScore},
+    {label:'Payouts & Split',score:payoutScore},
+    {label:'Track Record & Tech',score:platformScore}
+  ];
+}
 function initState(){FIRMS.forEach(f=>{activePlanIdx[f.id]=0;if(f.lucidTypes)lucidActiveType[f.id]=f.lucidTypes[0];});}
 function visiblePlans(f){if(!f.lucidTypes)return f.plans;const t=lucidActiveType[f.id]||f.lucidTypes[0];return f.plans.filter(p=>p.planType===t);}
 function activePlan(f){const vp=visiblePlans(f);return vp[Math.min(activePlanIdx[f.id]||0,vp.length-1)];}
@@ -2350,8 +2610,8 @@ function updateFilterBadge(){
   if(bar){ bar.classList.toggle('show', total>0); if(cnt) cnt.textContent=total; }
 }
 
-/* ════════════ RENDER CARDS ════════════ */
-function renderFirms(){
+/* ════════════ FILTER / SORT LIST HELPER ════════════ */
+function getFilteredActiveFirms(){
   let list=[...FIRMS];
 
   /* ── Type filter ── */
@@ -2388,10 +2648,7 @@ function renderFirms(){
     list=list.filter(f=>parseInt(activePlan(f).profitSplit)>=90);
 
   if(currentAdvFilters.has('no-act-fee'))
-    list=list.filter(f=>{
-      const fee=activePlan(f).activationFee;
-      return !fee||fee==='None'||fee==='none'||fee==='0'||fee==='$0'||fee==='';
-    });
+    list=list.filter(f=>parseActFee(activePlan(f))===0);
 
   if(currentAdvFilters.has('fast-payout'))
     list=list.filter(f=>activePlan(f).minPayoutDays<=7);
@@ -2406,10 +2663,7 @@ function renderFirms(){
   if(currentSizeFilter!=='all'){
     list=list.filter(f=>{
       const vp=visiblePlans(f);
-      const matchIdx=vp.findIndex(p=>{
-        const lbl=p.label.replace(/[^0-9KM]/g,'');
-        return lbl===currentSizeFilter;
-      });
+      const matchIdx=vp.findIndex(p=>normalizeSizeToken(p.label)===currentSizeFilter);
       if(matchIdx===-1) return false;
       activePlanIdx[f.id]=matchIdx;
       return true;
@@ -2417,108 +2671,338 @@ function renderFirms(){
   }
 
   /* ── Sort ── */
+  if(currentSort==='allin-low')  list.sort((a,b)=>getAllInCost(activePlan(a))-getAllInCost(activePlan(b)));
+  if(currentSort==='cost-dd-low')list.sort((a,b)=>getCostPer1KDD(activePlan(a))-getCostPer1KDD(activePlan(b)));
   if(currentSort==='price-low')  list.sort((a,b)=>activePlan(a).price-activePlan(b).price);
   if(currentSort==='price-high') list.sort((a,b)=>activePlan(b).price-activePlan(a).price);
   if(currentSort==='split-high') list.sort((a,b)=>parseInt(activePlan(b).profitSplit)-parseInt(activePlan(a).profitSplit));
   if(currentSort==='payout-fast')list.sort((a,b)=>activePlan(a).minPayoutDays-activePlan(b).minPayoutDays);
   if(currentSort==='rating')     list.sort((a,b)=>b.rating-a.rating);
+  return list;
+}
 
+/* ════════════ RENDER CARDS / TABLE ════════════ */
+function renderFirms(){
+  const list=getFilteredActiveFirms();
   updateFilterBadge();
 
+  const cntEl=document.getElementById('active-firms-count');
+  if(cntEl) cntEl.textContent=`${list.length} active ${list.length===1?'firm':'firms'}`;
+
+  const gridEl=document.getElementById('firms-grid');
+  const tblEl=document.getElementById('firms-table-wrap');
+
   if(list.length===0){
-    document.getElementById('firms-grid').innerHTML=`
+    const emptyHtml=`
       <div class="empty-state">
         <div class="empty-state-icon">🔍</div>
         <h3>No firms match your filters</h3>
         <p>Try adjusting or clearing your current filters.</p>
         <button class="empty-state-reset" onclick="resetAllFilters()">Clear All Filters</button>
       </div>`;
-    requestAnimationFrame(sizeGlowSVGs);
-    return;
+    if(gridEl){ gridEl.style.display=viewMode==='cards'?'':'none'; gridEl.innerHTML=emptyHtml; }
+    if(tblEl){ tblEl.style.display=viewMode==='table'?'block':'none'; tblEl.innerHTML=emptyHtml; }
+  } else {
+    if(gridEl){
+      gridEl.style.display=viewMode==='cards'?'':'none';
+      gridEl.innerHTML=list.map((f,i)=>renderCard(f,i)).join('');
+    }
+    if(tblEl){
+      tblEl.style.display=viewMode==='table'?'block':'none';
+      if(viewMode==='table') renderCompactTable(list);
+    }
   }
-  document.getElementById('firms-grid').innerHTML=list.map((f,i)=>renderCard(f,i)).join('');
   requestAnimationFrame(sizeGlowSVGs);
 }
+
 function renderCard(f,ci){
   const vp=visiblePlans(f),idx=Math.min(activePlanIdx[f.id]||0,vp.length-1),p=vp[idx],inC=compareSet.has(f.id);
-  const delay=`animation-delay:${ci*0.055}s`;
-  const typeButtons=f.lucidTypes?`<div class="type-row">${f.lucidTypes.map(t=>`<button class="type-btn ${lucidActiveType[f.id]===t?'active':''}" onclick="setLucidType('${f.id}','${t}')">${t}</button>`).join('')}</div>`:'';
-  const pills=vp.map((pl,j)=>{const hasDisc=pl.listPrice&&pl.listPrice>pl.price;return`<div class="plan-pill ${j===idx?'active':''}" onclick="selectPlan('${f.id}',${j})"><span>${pl.label}</span><span class="plan-price">${hasDisc?`<span class="plan-orig">${fmtPrice(pl.listPrice)}</span>`:''}<span class="plan-disc">${fmtPrice(pl.price)}</span></span></div>`;}).join('');
+  const delay=`animation-delay:${ci*0.045}s`;
   const pp=planPromo(f,p);
-  const couponBarHtml=`<div class="price-coupon-bar">
-    <div class="pcb-left">
-      <span style="color:var(--muted);font-size:10.5px;font-weight:600;">${pp.pct>0?'After discount:':'Price:'}</span>
-      <span class="pcb-final">${fmtPrice(pp.final)}</span>
-      ${pp.pct>0?`<span class="pcb-orig">${fmtPrice(pp.list)}</span>`:''}
-    </div>
-    ${pp.code&&pp.code!=='—'?`<button class="pcb-code" onclick="showPromo('${f.id}')">🏷 ${pp.code}${pp.pct>0?' · '+pp.pct+'% OFF':''}</button>`:'<span style="color:var(--muted);font-size:10.5px;">No coupon</span>'}
-  </div>`;
-  const ddOk=p.maxLossType.includes('Static');
-  const noDll=p.dailyLoss==='None'||p.dailyLoss.includes('None');
-  const noCons=p.consistency==='None'||p.consistency.includes('None funded');
-  const stars='★'.repeat(Math.floor(f.rating))+(f.rating%1>=0.5?'✦':'');
-  const cardId = `gc-${f.id}`;
-  return `<div class="firm-card ${f.featured?'featured':''}" id="card-${f.id}" style="${delay}">
-    ${f.featured?'<div class="featured-badge">★ EDITOR PICK</div>':''}
-    <div class="card-header">
-     <div class="firm-logo ${(f.logoUrl||'').startsWith('data:') ? 'logo-fullbleed' : ''}" style="background:${f.logoBg};">
+  const actFee=parseActFee(p);
+  const allIn=getAllInCost(p);
+  const ddDollars=parseMaxDD(p);
+  const costPer1k=getCostPer1KDD(p);
+  const strongValue=isFinite(costPer1k)&&costPer1k<50;
+  const ddInfo=formatDDType(p);
+  const isMo=String(p.resetFee||'').includes('/mo')||f.id==='topstep'||f.id==='tpt'||f.id==='tradentry';
+  const noDll=p.dailyLoss==='None'||String(p.dailyLoss||'').includes('None');
+  const noCons=p.consistency==='None'||String(p.consistency||'').includes('None funded');
+  const ratingOpen=openRatingFirm===f.id;
+  const detailsOpen=!!openDetails[f.id];
+
+  /* Zone 1: Rating breakdown popover */
+  const breakdownHtml=ratingOpen?`<div class="rating-popover" onclick="event.stopPropagation()">
+    <div class="rp-hdr"><span>Rating Breakdown</span><span style="color:#fbbf24;">★ ${f.rating.toFixed(1)} / 5.0</span></div>
+    ${getRatingBreakdown(f).map(r=>`<div class="rp-row">
+      <div class="rp-lbl-row"><span>${r.label}</span><span class="rp-score">${r.score.toFixed(1)}</span></div>
+      <div class="rp-bar"><div class="rp-fill" style="width:${(r.score/5)*100}%"></div></div>
+    </div>`).join('')}
+  </div>`:'';
+
+  /* Zone 2: Segmented plan type tabs + compact size pills */
+  const typeButtons=f.lucidTypes?`<div class="seg-tabs" role="tablist" aria-label="${f.name} plan types">${f.lucidTypes.map(t=>`<button type="button" class="seg-tab ${lucidActiveType[f.id]===t?'active':''}" onclick="setLucidType('${f.id}','${t}')">${t}</button>`).join('')}</div>`:'';
+  const sizePills=vp.map((pl,j)=>{
+    const compactLbl=pl.label==='$3K Challenge'?'$3K':pl.label;
+    return`<button type="button" class="size-pill ${j===idx?'active':''}" onclick="selectPlan('${f.id}',${j})"><span>${compactLbl}</span><span class="sp-price">${fmtPrice(pl.price)}</span></button>`;
+  }).join('');
+
+  /* Zone 3: Consistency concise badge label */
+  const consText=noCons?'✓ No Cons.':(String(p.consistency||'').split('/')[0].replace(/consistency/ig,'Cons.').trim()||'⚠ Cons.');
+  const dllText=noDll?'✓ No DLL':`DLL ${String(p.dailyLoss||'').split(' ')[0]}`;
+
+  /* Zone 4: Single verified coupon chip + Copy [CODE] & Visit CTA */
+  const hasCode=pp.code&&pp.code!=='—';
+  const couponChipHtml=hasCode
+    ?`<button type="button" class="coupon-chip" onclick="copyCodeOnly('${f.id}')" title="Copy ${pp.code}"><span class="verified-dot">✓</span><span>${pp.code}</span>${pp.pct>0?`<span class="cc-pct">-${pp.pct}%</span>`:''}</button>`
+    :`<span class="coupon-chip none">No Code Needed</span>`;
+
+  const mainCtaHtml=`<a class="btn-cta" href="${f.affiliateUrl}" target="_blank" rel="noopener noreferrer" onclick="handleCopyAndVisit(event,'${f.id}')">${hasCode?`Copy ${pp.code} &amp; Visit →`:`Visit ${f.name} →`}</a>`;
+
+  const compareCheckHtml=`<div class="cmp-check-pill ${inC?'active':''}" onclick="toggleCompare('${f.id}',${inC?'false':'true'},this.querySelector('.cmp-tick'))">
+      <button type="button" class="cmp-tick ${inC?'active':''}" title="${inC?'Remove from compare':'Add to compare'}"></button>
+      <span class="cmp-label">${inC?'Added to compare':'Add to compare'}</span>
+    </div>`;
+
+  return `<div class="firm-card ${f.featured?'featured':''} ${ratingOpen?'rating-open':''}" id="card-${f.id}" style="${delay}">
+    <!-- ZONE 1: Header -->
+    <div class="card-z1">
+      <div class="firm-logo ${(f.logoUrl||'').startsWith('data:')?'logo-fullbleed':''}" style="background:${f.logoBg};">
         <img src="${f.logoUrl||''}" alt="${f.name} logo"
           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
           onload="this.nextElementSibling.style.display='none';"
         />
         <span class="logo-fallback" style="color:${f.logoColor}">${f.logo}</span>
       </div>
-      <div style="flex:1;min-width:0;">
-        <div class="firm-name">${f.name}</div>
-        <div class="firm-tagline">${f.tagline}</div>
+      <div class="z1-title-col">
+        <div class="firm-name-row">
+          <div class="firm-name">${f.name}</div>
+          ${f.featured?'<span class="editor-pill">★ Editor Pick</span>':''}
+        </div>
+        <div class="firm-tagline" title="${String(f.tagline||'').replace(/"/g,'&quot;')}">${f.tagline}</div>
       </div>
-      <div class="firm-rating">
-        <div class="stars">${stars}</div>
-        <div class="rating-num">${f.rating}/5</div>
+      <div class="z1-right">
+        <button type="button" class="rating-pill ${ratingOpen?'open':''}" onclick="toggleRatingPopover(event,'${f.id}')" title="View 4-factor rating breakdown">
+          <span class="rp-star">★</span><span>${Number(f.rating).toFixed(1)}</span><span class="rp-caret">▾</span>
+        </button>
+        ${breakdownHtml}
+        ${compareCheckHtml}
       </div>
     </div>
-    <div class="card-plans">
+
+    <!-- ZONE 2: Plan & Size Controls -->
+    <div class="card-z2">
       ${typeButtons}
-      <div class="plans-label">Select size</div>
-      <div class="plan-pills">${pills}</div>
-      ${couponBarHtml}
-      <div class="cmp-row ${inC?'active':''}" onclick="toggleCompare('${f.id}',${inC?'false':'true'},this.querySelector('.cmp-tick'))">
-        <button class="cmp-tick ${inC?'active':''}" title="${inC?'Remove from compare':'Add to compare'}"></button>
-        <span class="cmp-label">${inC?'Added to compare':'Add to compare'}</span>
+      <div class="size-pills">${sizePills}</div>
+    </div>
+
+    <!-- ZONE 3: Pricing & Key Metrics -->
+    <div class="card-z3">
+      <div class="z3-pricing">
+        <div class="z3-eval">
+          <span class="z3-eval-lbl">${pp.pct>0?`Eval (${pp.pct}% Off)`:'Eval Price'}</span>
+          <div class="z3-eval-nums">
+            <span class="z3-sale">${fmtPrice(pp.final)}${isMo?'<span class="z3-mo">/mo</span>':''}</span>
+            ${pp.pct>0?`<span class="z3-retail">${fmtPrice(pp.list)}</span>`:''}
+          </div>
+        </div>
+        <div class="z3-allin">
+          <span class="z3-allin-lbl">All-In Cost to Funded</span>
+          <span class="z3-allin-val">${fmtPrice(allIn)}</span>
+          <span class="act-pill ${actFee===0?'free':'paid'}">${actFee===0?'$0 Activation':`+${fmtPrice(actFee)} Activation`}</span>
+        </div>
+      </div>
+
+      <div class="z3-metrics">
+        <div class="z3-metric">
+          <div class="z3-m-key"><span>Max Drawdown</span></div>
+          <div class="z3-m-val bad">${p.maxLoss}<span class="dd-type-tag ${ddInfo.cls}">${ddInfo.short}</span></div>
+        </div>
+        <div class="z3-metric ${strongValue?'value-hi':''}">
+          <div class="z3-m-key"><span>Cost / $1K DD</span>${strongValue?'<span class="val-badge">Strong Value</span>':''}</div>
+          <div class="z3-m-val ${strongValue?'good':''}">${isFinite(costPer1k)?fmtPrice(costPer1k):'—'}</div>
+          <div class="z3-m-sub">${ddDollars>0?`per $1K of ${p.maxLoss} DD`:'—'}</div>
+        </div>
+        <div class="z3-metric">
+          <div class="z3-m-key"><span>Profit Split</span></div>
+          <div class="z3-m-val good">${p.profitSplit}</div>
+        </div>
+        <div class="z3-metric">
+          <div class="z3-m-key"><span>Payout Speed</span></div>
+          <div class="z3-m-val" style="font-size:11.5px;">${p.payoutFreq}</div>
+        </div>
+      </div>
+
+      <div class="z3-flags">
+        <span class="flag-badge ${noDll?'ok':'no'}">${dllText}</span>
+        <span class="flag-badge ${p.news?'ok':'no'}">${p.news?'✓ News OK':'✗ No News'}</span>
+        <span class="flag-badge ${p.overnight?'ok':'no'}">${p.overnight?'✓ Overnight':'✗ No O/N'}</span>
+        <span class="flag-badge ${noCons?'ok':'no'}" title="${String(p.consistency||'').replace(/"/g,'&quot;')}">${consText}</span>
       </div>
     </div>
-    <div class="card-details">
-      <div class="metrics-grid">
-        <div class="metric-box"><div class="metric-val neutral">${p.accountSize}</div><div class="metric-key">Account Size</div></div>
-        <div class="metric-box"><div class="metric-val good">${p.profitSplit}</div><div class="metric-key">Profit Split</div></div>
-        <div class="metric-box"><div class="metric-val ${noDll?'good':'bad'}">${noDll?'None ✓':p.dailyLoss}</div><div class="metric-key">Daily Loss Limit</div></div>
-        <div class="metric-box"><div class="metric-val bad">${p.maxLoss}</div><div class="metric-key">Max Drawdown</div></div>
-        <div class="metric-box"><div class="metric-val neutral" style="font-size:11px">${(p.profitTarget.length>18?p.profitTarget.split('/')[0].replace('Ph1 ','').trim():p.profitTarget)}</div><div class="metric-key">Profit Target</div></div>
-        <div class="metric-box"><div class="metric-val good" style="font-size:10.5px">${p.payoutFreq}</div><div class="metric-key">Payout Freq</div></div>
+
+    <!-- ZONE 4: Higher-Converting Action Footer + Collapsible Details -->
+    <div class="card-z4">
+      <div class="z4-actions">
+        ${couponChipHtml}
+        ${mainCtaHtml}
       </div>
-      <div class="tag-chips">
-        <span class="tag-chip ${ddOk?'ok':'no'}">${ddOk?'✓ Static DD':'⚠ Trailing DD'}</span>
-        <span class="tag-chip ${noDll?'ok':'no'}">${noDll?'✓ No DLL':'⚠ DLL'}</span>
-        <span class="tag-chip ${p.news?'ok':'no'}">${p.news?'✓ News':'✗ News'}</span>
-        <span class="tag-chip ${p.overnight?'ok':'no'}">${p.overnight?'✓ O/N':'✗ O/N'}</span>
-        <span class="tag-chip ${p.weekend?'ok':'no'}">${p.weekend?'✓ W/E':'✗ W/E'}</span>
-        <span class="tag-chip ${noCons?'ok':'no'}">${noCons?'✓ No Consistency':'⚠ Consistency'}</span>
-        <span class="tag-chip">${p.evalSteps===0?'⚡ Instant':p.evalSteps+'-Step Eval'}</span>
+      <div class="z4-secondary">
+        <button type="button" class="accordion-btn" onclick="toggleCardDetails('${f.id}')" aria-expanded="${detailsOpen?'true':'false'}">
+          <span>More Specs &amp; Platforms</span><span class="acc-chev">▾</span>
+        </button>
+        <button type="button" class="btn-rules" onclick="showRules('${f.id}')">View All Rules</button>
       </div>
-      <div class="info-row">
-        <strong>Platforms:</strong> ${f.platforms.join(' · ')}<br>
-        <strong>Min payout:</strong> $${p.minPayoutAmount} · ${p.minPayoutDays}d wait ·
-        <strong>Buffer:</strong> ${p.bufferReq?p.bufferAmt:'None'} ·
-        <strong>Scaling:</strong> ${p.scaling}
+      <div class="z4-specs-panel" id="specs-${f.id}" ${detailsOpen?'':'hidden'}>
+        <div><strong>Platforms</strong>${f.platforms.join(' · ')}</div>
+        <div><strong>Min Payout / Wait</strong>$${p.minPayoutAmount} · ${p.minPayoutDays}d min days</div>
+        <div><strong>Safety Buffer</strong>${p.bufferReq?p.bufferAmt:'None'}</div>
+        <div><strong>Scaling Path</strong>${p.scaling}</div>
+        <div><strong>Activation Detail</strong>${p.activationFee}</div>
+        <div><strong>Consistency</strong>${p.consistency}</div>
       </div>
-    </div>
-    <div class="card-footer">
-      <a class="btn-cta" href="${f.affiliateUrl}" target="_blank" rel="noopener">Get Started →</a>
-      <button class="btn-rules" onclick="showRules('${f.id}')">📋 View All Rules</button>
-      <button class="promo-btn" data-tip="Click to reveal discount code" onclick="showPromo('${f.id}')">🏷 ${pp.code}${pp.pct>0?' · '+pp.pct+'% OFF':''}</button>
     </div>
   </div>`;
 }
+
+function renderCompactTable(list){
+  const wrap=document.getElementById('firms-table-wrap');
+  if(!wrap) return;
+  const rows=[...list];
+  if(tableSortCol!=='default'){
+    rows.sort((a,b)=>{
+      const pa=activePlan(a),pb=activePlan(b);
+      let diff=0;
+      if(tableSortCol==='eval') diff=pa.price-pb.price;
+      else if(tableSortCol==='allin') diff=getAllInCost(pa)-getAllInCost(pb);
+      else if(tableSortCol==='cdd') diff=getCostPer1KDD(pa)-getCostPer1KDD(pb);
+      else if(tableSortCol==='split') diff=parseInt(pb.profitSplit)-parseInt(pa.profitSplit);
+      else if(tableSortCol==='rating') diff=b.rating-a.rating;
+      else if(tableSortCol==='payout') diff=pa.minPayoutDays-pb.minPayoutDays;
+      return tableSortAsc?diff:-diff;
+    });
+  }
+  const thSort=(key,lbl)=>`<th class="sortable ${tableSortCol===key?'active-sort':''}" onclick="sortCompactTable('${key}')">${lbl}${tableSortCol===key?(tableSortAsc?' ↑':' ↓'):''}</th>`;
+  const tbody=rows.map(f=>{
+    const vp=visiblePlans(f),idx=Math.min(activePlanIdx[f.id]||0,vp.length-1),p=vp[idx],pp=planPromo(f,p);
+    const actFee=parseActFee(p),allIn=getAllInCost(p),cdd=getCostPer1KDD(p),strongVal=isFinite(cdd)&&cdd<50;
+    const ddInfo=formatDDType(p),hasCode=pp.code&&pp.code!=='—';
+    const typeSel=f.lucidTypes?`<select class="tbl-sel" aria-label="${f.name} type" onchange="setLucidType('${f.id}',this.value)">${f.lucidTypes.map(t=>`<option value="${t}" ${lucidActiveType[f.id]===t?'selected':''}>${t}</option>`).join('')}</select>`:'';
+    const sizeSel=`<select class="tbl-sel" aria-label="${f.name} size" onchange="selectPlan('${f.id}',parseInt(this.value,10))">${vp.map((pl,j)=>`<option value="${j}" ${j===idx?'selected':''}>${pl.label}</option>`).join('')}</select>`;
+    return`<tr>
+      <td><div class="tbl-firm-cell"><div class="tbl-logo" style="background:${f.logoBg};"><img src="${f.logoUrl||''}" alt="${f.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style="display:none;color:${f.logoColor};font-weight:800;font-size:10px;">${f.logo}</span></div><div><div style="font-weight:700;color:var(--white);">${f.name}</div><div style="font-size:10.5px;color:#fbbf24;">★ ${Number(f.rating).toFixed(1)}</div></div></div></td>
+      <td><div style="display:flex;gap:4px;align-items:center;">${typeSel}${sizeSel}</div></td>
+      <td><span style="font-weight:700;color:var(--white);">${fmtPrice(pp.final)}</span>${pp.pct>0?` <span style="font-size:10.5px;color:var(--muted);text-decoration:line-through;">${fmtPrice(pp.list)}</span>`:''}</td>
+      <td><span class="act-pill ${actFee===0?'free':'paid'}">${actFee===0?'$0':'+'+fmtPrice(actFee)}</span></td>
+      <td style="font-weight:700;color:#f8fafc;">${fmtPrice(allIn)}</td>
+      <td>${p.maxLoss} <span class="dd-type-tag ${ddInfo.cls}">${ddInfo.short}</span></td>
+      <td><span style="font-weight:700;color:${strongVal?'#34d399':'var(--text)'};">${isFinite(cdd)?fmtPrice(cdd):'—'}</span></td>
+      <td style="color:#34d399;font-weight:700;">${p.profitSplit}</td>
+      <td style="font-size:11px;color:var(--sub);max-width:140px;">${p.payoutFreq}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a class="tbl-cta" href="${f.affiliateUrl}" target="_blank" rel="noopener noreferrer" onclick="handleCopyAndVisit(event,'${f.id}')">${hasCode?`Copy ${pp.code} →`:'Visit →'}</a>
+          <button type="button" class="btn-rules" style="padding:5px 8px;font-size:10.5px;" onclick="showRules('${f.id}')">Rules</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  wrap.innerHTML=`<table class="firms-table">
+    <thead><tr>
+      <th>Firm</th>
+      <th>Plan / Size</th>
+      ${thSort('eval','Eval Price')}
+      <th>Activation</th>
+      ${thSort('allin','All-In Cost')}
+      <th>Max DD</th>
+      ${thSort('cdd','Cost / $1K DD')}
+      ${thSort('split','Split')}
+      ${thSort('payout','Payout')}
+      <th>Action</th>
+    </tr></thead>
+    <tbody>${tbody}</tbody>
+  </table>`;
+}
+
+function copyTextSafe(txt){
+  if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).catch(()=>{});
+  }
+}
+function copyCodeOnly(id){
+  const f=FIRMS.find(x=>x.id===id); if(!f) return;
+  const pp=planPromo(f,activePlan(f));
+  if(!pp.code||pp.code==='—') return;
+  copyTextSafe(pp.code);
+  showToast(`✓ Copied ${pp.code}${pp.pct>0?` (${pp.pct}% OFF)`:''}`);
+}
+function handleCopyAndVisit(e,id){
+  const f=FIRMS.find(x=>x.id===id); if(!f) return;
+  const pp=planPromo(f,activePlan(f));
+  if(pp.code&&pp.code!=='—'){
+    copyTextSafe(pp.code);
+    showToast(`✓ Copied ${pp.code} — opening ${f.name}...`);
+  } else {
+    showToast(`Opening ${f.name}...`);
+  }
+}
+function toggleRatingPopover(e,id){
+  if(e) e.stopPropagation();
+  openRatingFirm=(openRatingFirm===id)?null:id;
+  renderFirms();
+}
+function toggleCardDetails(id){
+  openDetails[id]=!openDetails[id];
+  const panel=document.getElementById('specs-'+id);
+  const btn=panel&&panel.previousElementSibling?panel.previousElementSibling.querySelector('.accordion-btn'):null;
+  if(panel&&btn){
+    panel.hidden=!openDetails[id];
+    btn.setAttribute('aria-expanded',openDetails[id]?'true':'false');
+  } else {
+    renderFirms();
+  }
+}
+function setViewMode(mode){
+  viewMode=mode==='table'?'table':'cards';
+  const bc=document.getElementById('view-btn-cards');
+  const bt=document.getElementById('view-btn-table');
+  if(bc) bc.classList.toggle('active',viewMode==='cards');
+  if(bt) bt.classList.toggle('active',viewMode==='table');
+  renderFirms();
+}
+function sortCompactTable(col){
+  if(tableSortCol===col) tableSortAsc=!tableSortAsc;
+  else { tableSortCol=col; tableSortAsc=true; }
+  renderFirms();
+}
+function syncAllSizes(size,btn){
+  globalSyncSize=size;
+  document.querySelectorAll('.sync-btn').forEach(x=>x.classList.toggle('active',x.dataset.sync===size));
+  FIRMS.forEach(f=>{
+    const vp=visiblePlans(f);
+    let idx=vp.findIndex(p=>normalizeSizeToken(p.label)===size);
+    if(idx===-1&&f.lucidTypes){
+      const altIdx=f.plans.findIndex(p=>normalizeSizeToken(p.label)===size);
+      if(altIdx!==-1){
+        lucidActiveType[f.id]=f.plans[altIdx].planType;
+        idx=visiblePlans(f).findIndex(p=>normalizeSizeToken(p.label)===size);
+      }
+    }
+    if(idx!==-1) activePlanIdx[f.id]=idx;
+  });
+  renderFirms();
+  showToast(`✓ Synced all available cards to ${size}`);
+}
+document.addEventListener('click',e=>{
+  if(openRatingFirm&&!e.target.closest('.rating-popover')&&!e.target.closest('.rating-pill')){
+    openRatingFirm=null; renderFirms();
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&openRatingFirm){ openRatingFirm=null; renderFirms(); }
+});
+
 function setLucidType(id,type){lucidActiveType[id]=type;activePlanIdx[id]=0;renderFirms();}
 function selectPlan(id,i){activePlanIdx[id]=i;renderFirms();}
 function filterFirms(t,b){currentFilter=t;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderFirms();}
@@ -2538,6 +3022,7 @@ function filterAdv(key,btn){
 
 function resetAllFilters(){
   currentFilter='all'; currentSizeFilter='all'; currentSort='default';
+  globalSyncSize=null; tableSortCol='default';
   currentAdvFilters.clear();
   document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
   const allBtn=document.querySelector('#filter-all-btn');
@@ -2545,6 +3030,7 @@ function resetAllFilters(){
   document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
   const allSizeBtn=document.querySelector('.size-btn[onclick*="all"]');
   if(allSizeBtn) allSizeBtn.classList.add('active');
+  document.querySelectorAll('.sync-btn').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));
   const sel=document.getElementById('sort-select');
   if(sel) sel.value='default';
@@ -2573,22 +3059,21 @@ function toggleCompare(id, addStr, btn){
   if(btn){
     btn.classList.toggle('active', isNowActive);
     btn.title = isNowActive ? 'Remove from compare' : 'Add to compare';
-    /* Update parent .cmp-row */
-    const row = btn.closest('.cmp-row');
+    const row = btn.closest('.cmp-row, .cmp-check-pill');
     if(row){
       row.classList.toggle('active', isNowActive);
       row.setAttribute('onclick', `toggleCompare('${id}',${isNowActive?'false':'true'},this.querySelector('.cmp-tick'))`);
       const label = row.querySelector('.cmp-label');
       if(label) label.textContent = isNowActive ? 'Added to compare' : 'Add to compare';
     }
-    btn.setAttribute('onclick', ''); /* click handled by row */
+    btn.setAttribute('onclick', '');
   }
   ['compare-count-text', 'compare-count-badge'].forEach(x=>{
     const el=document.getElementById(x); if(el) el.textContent=compareSet.size;
   });
   renderCompareAll();
 }
-function clearCompare(){compareSet.clear();['compare-count','compare-count-text'].forEach(x=>document.getElementById(x).textContent=0);renderFirms();renderCompareAll();}
+function clearCompare(){compareSet.clear();['compare-count-text','compare-count-badge'].forEach(x=>{const el=document.getElementById(x);if(el)el.textContent=0;});renderFirms();renderCompareAll();}
 function renderCompareAll(){
   const firms=FIRMS.filter(f=>compareSet.has(f.id));
   const em=document.getElementById('compare-empty-msg'),tw=document.getElementById('compare-table-wrap');

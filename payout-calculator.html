@@ -589,7 +589,6 @@
           <option value="onyx">Onyx Futures</option>
           <option value="fundyouredge">Fund Your Edge</option>
           <option value="tradentry">Tradentry</option>
-          <option value="fundedseat">Funded Seat (Closed)</option>
         </select>
       </div>
       <div class="calc-field">
@@ -1303,19 +1302,6 @@ const FIRMS = {
       { label: '100K Standard ($95.40/mo · Reg $159 · $149 Act.)', size: 100000, evalCost: 95.4, listPrice: 159, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 100K: On-demand payouts ($100 min), 90/10 split.' }] },
       { label: '150K Standard ($119.40/mo · Reg $199 · $149 Act.)', size: 150000, evalCost: 119.4, listPrice: 199, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 149, stages: [{ id: 'tr', label: 'Funded Account — On-Demand Payouts (90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Tradentry 150K: On-demand payouts ($100 min), 90/10 split.' }] },
       { label: '50K Zero-Activation Tier ($89.40/mo · Reg $149 · $0 Act.)', size: 50000, evalCost: 89.4, listPrice: 149, promoCode: 'FPC40', promoPct: 40, mo: true, activationFee: 0, stages: [{ id: 'tr0', label: 'Funded Account — On-Demand ($0 Activation · 90% Split)', ratio: 1.00, cap: 0, buffer: 0, desc: 'Higher monthly tier waives the $149 activation fee with on-demand payouts at a 90/10 split.' }] }
-    ]
-  },
-
-  fundedseat: {
-    name: 'Funded Seat (Closed)',
-    split: 90,
-    first100k: 0,
-    badge: '⚠️ Firm Permanently Closed — Historical Reference Only',
-    accounts: [
-      { label: '25K Daily Max (Historical · $45 · $1,250 Cap)', size: 25000, evalCost: 45, listPrice: 45, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($1,250 Cap)', ratio: 1.00, cap: 1250, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Prior to closure, 25K Daily Max accounts were capped at $1,250/day (90% split, 50% consistency).' }] },
-      { label: '50K Daily Max (Historical · $80 · $2,500 Cap)', size: 50000, evalCost: 80, listPrice: 80, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($2,500 Cap)', ratio: 1.00, cap: 2500, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 50K Daily Max cap was $2,500/day.' }] },
-      { label: '100K Daily Max (Historical · $140 · $3,750 Cap)', size: 100000, evalCost: 140, listPrice: 140, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($3,750 Cap)', ratio: 1.00, cap: 3750, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 100K Daily Max cap was $3,750/day.' }] },
-      { label: '150K Daily Max (Historical · $175 · $5,000 Cap)', size: 150000, evalCost: 175, listPrice: 175, promoCode: '—', promoPct: 0, activationFee: 0, stages: [{ id: 'fs', label: 'Closed / Historical — 1-Step Daily Max ($5,000 Cap)', ratio: 1.00, cap: 5000, buffer: 0, desc: '<strong>Notice:</strong> Funded Seat permanently ceased operations. Historical 150K Daily Max cap was $5,000/day.' }] }
     ]
   }
 };
