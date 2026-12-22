@@ -1,0 +1,44 @@
+name: Build SEO Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/firms.json'
+      - 'scripts/build-seo-pages.mjs'
+      - 'assets/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run SEO page generator
+        run: node scripts/build-seo-pages.mjs
+
+      - name: Commit generated pages if changed
+        run: |
+          rm -f assets/logos/.keep
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A firms compare sitemap.xml index.html robots.txt assets/logos
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "chore: generate static SEO firm & versus pages"
+            git push origin main
+          fi
