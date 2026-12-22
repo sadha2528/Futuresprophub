@@ -1,1 +1,4665 @@
-{}
+{
+  "siteUrl": "https://futurespropcompare.com",
+  "siteName": "Futures Prop Compare",
+  "lastVerified": "2026-12-22",
+  "lastVerifiedLabel": "December 22, 2026",
+  "curatedMatchups": [
+    [
+      "topstep",
+      "apex-trader-funding"
+    ],
+    [
+      "tradeify",
+      "my-funded-futures"
+    ],
+    [
+      "lucid-trading",
+      "alpha-futures"
+    ],
+    [
+      "topstep",
+      "tradeify"
+    ],
+    [
+      "apex-trader-funding",
+      "take-profit-trader"
+    ],
+    [
+      "my-funded-futures",
+      "funded-next-futures"
+    ],
+    [
+      "topstep",
+      "my-funded-futures"
+    ],
+    [
+      "lucid-trading",
+      "tradeify"
+    ],
+    [
+      "apex-trader-funding",
+      "my-funded-futures"
+    ],
+    [
+      "tradeify",
+      "take-profit-trader"
+    ],
+    [
+      "lucid-trading",
+      "topstep"
+    ],
+    [
+      "alpha-futures",
+      "tradeify"
+    ],
+    [
+      "alpha-futures",
+      "topstep"
+    ],
+    [
+      "funded-next-futures",
+      "topstep"
+    ],
+    [
+      "lucid-trading",
+      "my-funded-futures"
+    ]
+  ],
+  "firms": [
+    {
+      "id": "lucid",
+      "name": "Lucid Trading",
+      "tagline": "LucidFlex · LucidPro · LucidDirect — 90% split, Flex 50% cap (no buffer), ~15min Plaid payouts",
+      "logo": "LC",
+      "logoUrl": "/assets/logos/lucid.png",
+      "logoColor": "#22d3ee",
+      "logoBg": "rgba(34,211,238,0.16)",
+      "rating": 4.6,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "instant-funding",
+        "no-consistency",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://lucidtrading.com/?ref=FUTURESHUB",
+      "promoCode": "PFT",
+      "promoPct": 30,
+      "promoDiscount": "30% off all plans",
+      "promoDesc": "Use code FPC40 at checkout on lucidtrading.com for 40% off.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "TradingView",
+        "TradeSea",
+        "Sierra Chart",
+        "Quantower"
+      ],
+      "paymentMethods": [
+        "ACH (Plaid—15 min)",
+        "Wire",
+        "Crypto"
+      ],
+      "lucidTypes": [
+        "Flex",
+        "Pro",
+        "Direct"
+      ],
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Flex",
+          "listPrice": 76,
+          "price": 53.2,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,250",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Anytime (15-min Plaid)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "Free",
+          "resetFee": "$60 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No daily loss limit — eval AND funded"
+            },
+            {
+              "t": "pass",
+              "x": "No buffer balance & no consistency rule once funded"
+            },
+            {
+              "t": "pass",
+              "x": "~15-min payout processing via Plaid, free activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal per request capped at $1,000 (5 payouts → LucidLive)"
+            },
+            {
+              "t": "fail",
+              "x": "40% consistency rule during evaluation"
+            },
+            {
+              "t": "info",
+              "x": "Min 5 profitable days + $100/day to request payout"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Flex",
+          "listPrice": 126,
+          "price": 88.2,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Anytime (15-min Plaid)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "Free",
+          "resetFee": "$95 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No daily loss limit ever — eval or funded"
+            },
+            {
+              "t": "pass",
+              "x": "No buffer required & no funded consistency, free activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal per request capped at $2,000"
+            },
+            {
+              "t": "fail",
+              "x": "EOD trailing drawdown $2,000"
+            },
+            {
+              "t": "info",
+              "x": "Min 5 profitable days + $150/day to request payout"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Flex",
+          "listPrice": 215,
+          "price": 150.5,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Anytime (15-min Plaid)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "Free",
+          "resetFee": "$140 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL — eval and funded, free activation"
+            },
+            {
+              "t": "pass",
+              "x": "No buffer required & no funded consistency"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal per request capped at $2,500"
+            },
+            {
+              "t": "fail",
+              "x": "EOD trailing drawdown $3,000"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Flex",
+          "listPrice": 323,
+          "price": 226.1,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Anytime (15-min Plaid)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "Free",
+          "resetFee": "$280 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL, no funded consistency, free activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal per request capped at $3,000"
+            },
+            {
+              "t": "fail",
+              "x": "EOD trailing drawdown $4,500"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Pro",
+          "listPrice": 116,
+          "price": 81.2,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,250",
+          "dailyLoss": "$600 (funded) / None (eval)",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$1,100 buffer (MLL + $100)",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "Free",
+          "resetFee": "$90 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day — no minimum trading days in eval"
+            },
+            {
+              "t": "pass",
+              "x": "Payouts every 3 days, free activation, 5 payouts → LucidLive"
+            },
+            {
+              "t": "fail",
+              "x": "40% consistency rule in funded phase"
+            },
+            {
+              "t": "fail",
+              "x": "$1,100 buffer retained; payout caps $1,000 (P1) → $1,500 (P2+)"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Pro",
+          "listPrice": 185,
+          "price": 129.5,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,200 (funded) / None (eval)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$2,100 buffer (MLL + $100)",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "Free",
+          "resetFee": "$120 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, 3-day payouts, free activation"
+            },
+            {
+              "t": "fail",
+              "x": "$1,200 DLL funded + 40% funded consistency"
+            },
+            {
+              "t": "fail",
+              "x": "$2,100 buffer retained; payout caps $2,000 (P1) → $2,500 (P2+)"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Pro",
+          "listPrice": 285,
+          "price": 199.5,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "$1,800 (funded) / None (eval)",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$3,100 buffer (MLL + $100)",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "Free",
+          "resetFee": "$180 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, 3-day payouts, free activation"
+            },
+            {
+              "t": "fail",
+              "x": "$1,800 DLL funded + 40% funded consistency"
+            },
+            {
+              "t": "fail",
+              "x": "$3,100 buffer retained; payout caps $2,500 (P1) → $3,000 (P2+)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Pro",
+          "listPrice": 370,
+          "price": 259,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "$2,700 (funded) / None (eval)",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$4,600 buffer (MLL + $100)",
+          "scaling": "Up to $750K (10 accounts)",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "Free",
+          "resetFee": "$245 (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, 3-day payouts, free activation"
+            },
+            {
+              "t": "fail",
+              "x": "$2,700 DLL funded + 40% funded consistency"
+            },
+            {
+              "t": "fail",
+              "x": "$4,600 buffer retained; payout caps $3,000 (P1) → $3,500 (P2+)"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Direct",
+          "listPrice": 340,
+          "price": 238,
+          "accountSize": "$25,000",
+          "profitTarget": "No eval target ($1,500 payout goal)",
+          "dailyLoss": "$600 (below trail)",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days (after 5 min days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20%",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "Free",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Skip evaluation — straight to funded from day 1"
+            },
+            {
+              "t": "pass",
+              "x": "Free activation, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "20% consistency rule + $1,500 first payout profit goal"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps $1,000 (P1–3) → $1,500 (P4–5)"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Direct",
+          "listPrice": 520,
+          "price": 364,
+          "accountSize": "$50,000",
+          "profitTarget": "No eval target ($3,000 payout goal)",
+          "dailyLoss": "$1,200 (below trail)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days (after 5 min days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20%",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "Free",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Instant funded — no evaluation required"
+            },
+            {
+              "t": "fail",
+              "x": "$1,200 DLL below trail, 20% consistency rule"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps $2,000 (P1–3) → $2,500 (P4–5)"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Direct",
+          "listPrice": 700,
+          "price": 490,
+          "accountSize": "$100,000",
+          "profitTarget": "No eval target ($6,000 payout goal)",
+          "dailyLoss": "$2,100 (below trail)",
+          "maxLoss": "$3,500",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days (after 5 min days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20%",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "Free",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$100K instant funded — no evaluation"
+            },
+            {
+              "t": "fail",
+              "x": "$2,100 DLL below trail, 20% consistency rule"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps $2,500 (P1–3) → $3,000 (P4–5)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Direct",
+          "listPrice": 840,
+          "price": 588,
+          "accountSize": "$150,000",
+          "profitTarget": "No eval target ($9,000 payout goal)",
+          "dailyLoss": "$3,000 (below trail)",
+          "maxLoss": "$5,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days (after 5 min days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20%",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "Free",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K instant funded — no evaluation"
+            },
+            {
+              "t": "fail",
+              "x": "$3,000 DLL below trail, 20% consistency rule"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps $3,000 (P1–3) → $3,500 (P4–5)"
+            }
+          ]
+        }
+      ],
+      "slug": "lucid-trading",
+      "status": "active",
+      "logoFullBleed": true
+    },
+    {
+      "id": "tradeify",
+      "name": "Tradeify",
+      "tagline": "Growth · Select · Lightning — 90% split, EOD trailing, Select Flex 50% rule, $0 activation",
+      "logo": "TF",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://tradeify.co&size=128",
+      "logoColor": "#a78bfa",
+      "logoBg": "rgba(167,139,250,0.18)",
+      "rating": 4.8,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "instant-funding",
+        "no-dll",
+        "no-consistency",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://tradeify.co/?ref=FUTURESHUB",
+      "promoCode": "TRUSTED",
+      "promoPct": 30,
+      "promoDiscount": "30% off all plans (up to 40% during promos)",
+      "promoDesc": "Apply code FPC40 at checkout on Tradeify.co for 40% off.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "Rithmic",
+        "TradeSea"
+      ],
+      "paymentMethods": [
+        "ACH",
+        "Wire",
+        "Deel"
+      ],
+      "lucidTypes": [
+        "Growth",
+        "Select",
+        "Lightning"
+      ],
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Growth",
+          "listPrice": 99,
+          "price": 69.3,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "$600 (soft)",
+          "maxLoss": "$1,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 winning days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 35% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$26,500 min qualifying balance",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "1 mini / 10 micro",
+          "activationFee": "None",
+          "resetFee": "$60",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split across Growth, Select & Lightning"
+            },
+            {
+              "t": "pass",
+              "x": "No consistency rule during evaluation — pass in 1 day"
+            },
+            {
+              "t": "fail",
+              "x": "35% consistency rule in funded phase; $1,000 max payout per request"
+            },
+            {
+              "t": "fail",
+              "x": "$600 soft DLL, $1,000 EOD trailing drawdown"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Growth",
+          "listPrice": 145,
+          "price": 101.5,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,250 (soft)",
+          "maxLoss": "$2,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 winning days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 35% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Min balance buffer required",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "None",
+          "resetFee": "$95",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, pass eval in 1 day, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $1,500 (P1) → $2,000 (P2) → $2,500 (P3) → $3,000 (P4+)"
+            },
+            {
+              "t": "fail",
+              "x": "35% funded consistency, $1,250 soft DLL, $2,000 EOD DD"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Growth",
+          "listPrice": 255,
+          "price": 178.5,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "$2,500 (soft)",
+          "maxLoss": "$3,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 winning days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 35% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Min balance buffer required",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "None",
+          "resetFee": "$169",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, pass eval in 1 day, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $2,000 (P1) → $2,500 (P2) → $3,000 (P3) → $4,000 (P4+)"
+            },
+            {
+              "t": "fail",
+              "x": "35% funded consistency, $2,500 soft DLL, $3,000 EOD DD"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Growth",
+          "listPrice": 369,
+          "price": 258.3,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "$3,750 (soft)",
+          "maxLoss": "$4,500",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 winning days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 35% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Min balance buffer required",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "None",
+          "resetFee": "$229",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, pass eval in 1 day, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $2,500 (P1) → $3,000 (P2) → $4,000 (P3) → $5,000 (P4+)"
+            },
+            {
+              "t": "fail",
+              "x": "35% funded consistency, $3,750 soft DLL, $4,500 EOD DD"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Select",
+          "listPrice": 109,
+          "price": 76.3,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None (Flex) / $500 (Daily)",
+          "maxLoss": "$1,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily OR 5-day Flex",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 3,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "1 mini / 10 micro",
+          "activationFee": "None",
+          "resetFee": "$75",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No consistency rule in funded phase on Flex or Daily"
+            },
+            {
+              "t": "pass",
+              "x": "Flex: 50% of profit up to $1,250/req, no DLL"
+            },
+            {
+              "t": "info",
+              "x": "Daily: up to $600/day, $500 DLL"
+            },
+            {
+              "t": "fail",
+              "x": "40% eval consistency, min 3 trading days to pass"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Select",
+          "listPrice": 165,
+          "price": 115.5,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None (Flex) / $1,000 (Daily)",
+          "maxLoss": "$2,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily OR 5-day Flex",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 3,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "None",
+          "resetFee": "$109",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No funded consistency on Flex or Daily"
+            },
+            {
+              "t": "pass",
+              "x": "Flex: 50% of profit up to $2,000/req, no DLL"
+            },
+            {
+              "t": "info",
+              "x": "Daily: up to $1,000/day, $1,000 DLL"
+            },
+            {
+              "t": "fail",
+              "x": "40% eval consistency, min 3 trading days to pass"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Select",
+          "listPrice": 265,
+          "price": 185.5,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None (Flex) / $1,250 (Daily)",
+          "maxLoss": "$3,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily OR 5-day Flex",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 3,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "None",
+          "resetFee": "$169",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No funded consistency, choose Flex or Daily path"
+            },
+            {
+              "t": "pass",
+              "x": "Flex: 50% of profit up to $3,000/req, no DLL"
+            },
+            {
+              "t": "info",
+              "x": "Daily: up to $1,500/day, $1,250 DLL"
+            },
+            {
+              "t": "fail",
+              "x": "40% eval consistency, min 3 trading days"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Select",
+          "listPrice": 369,
+          "price": 258.3,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None (Flex) / $1,750 (Daily)",
+          "maxLoss": "$4,500",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily OR 5-day Flex",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 3,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "None",
+          "resetFee": "$239",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No funded consistency, choose Flex or Daily path"
+            },
+            {
+              "t": "pass",
+              "x": "Flex: 50% of profit up to $4,500/req, no DLL"
+            },
+            {
+              "t": "info",
+              "x": "Daily: up to $2,500/day, $1,750 DLL"
+            },
+            {
+              "t": "fail",
+              "x": "40% eval consistency, min 3 trading days"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Lightning",
+          "listPrice": 345,
+          "price": 241.5,
+          "accountSize": "$25,000",
+          "profitTarget": "Payout profit goal",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Milestone profit goals",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% → 25% → 30% progressive",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "1 mini / 10 micro",
+          "activationFee": "None",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Skip evaluation — instant funded from day 1, $0 activation"
+            },
+            {
+              "t": "pass",
+              "x": "90% profit split, no minimum trading days"
+            },
+            {
+              "t": "fail",
+              "x": "Progressive consistency: 20% (P1), 25% (P2), 30% (P3+)"
+            },
+            {
+              "t": "fail",
+              "x": "Capped at $1,000 per payout request"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Lightning",
+          "listPrice": 492,
+          "price": 344.4,
+          "accountSize": "$50,000",
+          "profitTarget": "Payout profit goal",
+          "dailyLoss": "$1,250",
+          "maxLoss": "$2,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Milestone profit goals",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% → 25% → 30% progressive",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "None",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Instant funded, 90% split, no min days"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $2,000 (P1–3) → $2,500 (P4+)"
+            },
+            {
+              "t": "fail",
+              "x": "20%→30% progressive consistency, $1,250 DLL"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Lightning",
+          "listPrice": 660,
+          "price": 462,
+          "accountSize": "$100,000",
+          "profitTarget": "Payout profit goal",
+          "dailyLoss": "$2,500",
+          "maxLoss": "$3,000",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Milestone profit goals",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% → 25% → 30% progressive",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "None",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$100K instant funded, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $2,500 (P1–3) → $3,000 (P4+)"
+            },
+            {
+              "t": "fail",
+              "x": "20%→30% progressive consistency, $2,500 DLL"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Lightning",
+          "listPrice": 796,
+          "price": 557.2,
+          "accountSize": "$150,000",
+          "profitTarget": "Payout profit goal",
+          "dailyLoss": "$3,000",
+          "maxLoss": "$4,500",
+          "maxLossType": "Trailing EOD (Locks +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Milestone profit goals",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% → 25% → 30% progressive",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "None",
+          "resetFee": "New purchase (one-time)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K instant funded, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $3,000 (P1–3) → $3,500 (P4+)"
+            },
+            {
+              "t": "fail",
+              "x": "20%→30% progressive consistency, $3,000 DLL"
+            }
+          ]
+        }
+      ],
+      "slug": "tradeify",
+      "status": "active"
+    },
+    {
+      "id": "topstep",
+      "name": "Topstep",
+      "tagline": "Trading Combine→XFA→LFA · $3K Challenge — 90% split, 50% max XFA withdrawal rule",
+      "logo": "TS",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://topstep.com&size=128",
+      "logoColor": "#1a6fff",
+      "logoBg": "rgba(26,111,255,0.2)",
+      "rating": 4.6,
+      "featured": true,
+      "tags": [
+        "evaluation",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://topstep.com/?aff=FUTURESHUB",
+      "promoCode": "Ready4mon30",
+      "promoPct": 30,
+      "promoDiscount": "30% off 1st month Trading Combine",
+      "promoDesc": "Use code FPC40 at checkout on Topstep.com for 40% off any Trading Combine plan.",
+      "platforms": [
+        "TopstepX",
+        "NinjaTrader",
+        "Tradovate"
+      ],
+      "paymentMethods": [
+        "ACH (Aeropay)",
+        "Wire",
+        "Wise"
+      ],
+      "lucidTypes": [
+        "Standard",
+        "No Activation",
+        "$3K Challenge"
+      ],
+      "plans": [
+        {
+          "label": "50K",
+          "planType": "Standard",
+          "listPrice": 49,
+          "price": 34.3,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None (removed Aug 2024)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (locks at $0 on 1st payout)",
+          "profitSplit": "90%",
+          "payoutFreq": "5-day Standard / 3-day Consistency",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 125,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "55% eval target / 40% Consistency XFA",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% balance withdrawal limit",
+          "scaling": "Up to $500K",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "$149 XFA fee",
+          "resetFee": "$49/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split on all new XFAs"
+            },
+            {
+              "t": "pass",
+              "x": "Choose XFA Standard (5 win days, $2K cap) or Consistency Path (3 days, 40%, $3K cap)"
+            },
+            {
+              "t": "fail",
+              "x": "50% max balance withdrawal per request (capped at $2K Standard / $3K Consistency)"
+            },
+            {
+              "t": "fail",
+              "x": "$149 Express Funded (XFA) activation fee required on passing"
+            },
+            {
+              "t": "fail",
+              "x": "55% eval consistency target; flat by 3:10 PM CT"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Standard",
+          "listPrice": 99,
+          "price": 69.3,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None (removed Aug 2024)",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing (locks at $0 on 1st payout)",
+          "profitSplit": "90%",
+          "payoutFreq": "5-day Standard / 3-day Consistency",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 125,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "55% eval target / 40% Consistency XFA",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% balance withdrawal limit",
+          "scaling": "Up to $500K",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$149 XFA fee",
+          "resetFee": "$99/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, scale up to $500K LFA"
+            },
+            {
+              "t": "fail",
+              "x": "50% max balance withdrawal capped at $3,000 (Standard) / $4,000 (Consistency)"
+            },
+            {
+              "t": "fail",
+              "x": "$149 XFA activation fee, $3,000 EOD trailing drawdown"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Standard",
+          "listPrice": 199,
+          "price": 139.3,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None (removed Aug 2024)",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing (locks at $0 on 1st payout)",
+          "profitSplit": "90%",
+          "payoutFreq": "5-day Standard / 3-day Consistency",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 125,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "55% eval target / 40% Consistency XFA",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% balance withdrawal limit",
+          "scaling": "Up to $500K",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "$149 XFA fee",
+          "resetFee": "$199/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, $150K buying power"
+            },
+            {
+              "t": "fail",
+              "x": "Price updated to $199/mo + $149 XFA activation fee"
+            },
+            {
+              "t": "fail",
+              "x": "50% max balance withdrawal capped at $5,000 (Standard) / $6,000 (Consistency)"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "No Activation",
+          "listPrice": 95,
+          "price": 66.5,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (locks at $0 on 1st payout)",
+          "profitSplit": "90%",
+          "payoutFreq": "5-day Standard / 3-day Consistency",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 125,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "55% eval target / 40% Consistency XFA",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% balance withdrawal limit",
+          "scaling": "Up to $500K",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "Free ($0)",
+          "resetFee": "$95/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No XFA activation fee — skip the $149 fee when passing"
+            },
+            {
+              "t": "pass",
+              "x": "90% profit split, choice of Standard or Consistency XFA path"
+            },
+            {
+              "t": "fail",
+              "x": "50% balance withdrawal limit capped at $2K (Standard) / $3K (Consistency)"
+            },
+            {
+              "t": "fail",
+              "x": "Higher monthly fee ($95 vs $49)"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "No Activation",
+          "listPrice": 149,
+          "price": 104.3,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing (locks at $0 on 1st payout)",
+          "profitSplit": "90%",
+          "payoutFreq": "5-day Standard / 3-day Consistency",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 125,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "55% eval target / 40% Consistency XFA",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% balance withdrawal limit",
+          "scaling": "Up to $500K",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "Free ($0)",
+          "resetFee": "$149/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No XFA activation fee ($0), 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "50% balance limit capped at $3K (Standard) / $4K (Consistency)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "No Activation",
+          "listPrice": 229,
+          "price": 160.3,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing (locks at $0 on 1st payout)",
+          "profitSplit": "90%",
+          "payoutFreq": "5-day Standard / 3-day Consistency",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 125,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "55% eval target / 40% Consistency XFA",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% balance withdrawal limit",
+          "scaling": "Up to $500K",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "Free ($0)",
+          "resetFee": "$229/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No XFA activation fee ($0), $150K buying power"
+            },
+            {
+              "t": "fail",
+              "x": "50% balance limit capped at $5K (Standard) / $6K (Consistency)"
+            }
+          ]
+        },
+        {
+          "label": "$3K Challenge",
+          "planType": "$3K Challenge",
+          "listPrice": 199,
+          "price": 199,
+          "promoCode": "—",
+          "promoPct": 0,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "Fixed Challenge Loss Limit",
+          "profitSplit": "90%",
+          "payoutFreq": "Fixed $3,000 Payout Target",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 3000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Challenge Round Rules",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": false,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Fixed payout structure",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "Free ($0)",
+          "resetFee": "No resets (new purchase)",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "One-time $199 purchase — no monthly rebills & $0 activation fee"
+            },
+            {
+              "t": "pass",
+              "x": "Fixed $3,000 payout round target"
+            },
+            {
+              "t": "fail",
+              "x": "No resets available — must purchase new challenge on breach"
+            }
+          ]
+        }
+      ],
+      "slug": "topstep",
+      "status": "active"
+    },
+    {
+      "id": "mffu",
+      "name": "My Funded Futures",
+      "tagline": "Rapid, Builder, Pro & Flex — $0 Activation, 24h–48h Payouts, No DLL on Rapid/Pro",
+      "logo": "MF",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://myfundedfutures.com&size=128",
+      "logoColor": "#38bdf8",
+      "logoBg": "rgba(56,189,248,0.16)",
+      "rating": 4.7,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "no-consistency",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://myfundedfutures.com/?ref=FUTURESHUB",
+      "promoCode": "BRIDGE",
+      "promoPct": 40,
+      "promoDiscount": "40% off all plans (up to 50% promos)",
+      "promoDesc": "Use code FPC40 at checkout on myfundedfutures.com for 40% off.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "Rithmic",
+        "Sierra Chart"
+      ],
+      "paymentMethods": [
+        "Rise (ACH same-day)",
+        "Plaid ACH"
+      ],
+      "lucidTypes": [
+        "Rapid",
+        "Builder",
+        "Pro",
+        "Flex"
+      ],
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Rapid",
+          "listPrice": 105,
+          "price": 63,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "Intraday Trailing (Funded)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (every 24h)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval only / None funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$1,100 buffer (MLL + $100)",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "3 mini / 30 micro",
+          "activationFee": "None",
+          "resetFee": "$105",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, daily 24h payouts, $0 activation"
+            },
+            {
+              "t": "pass",
+              "x": "No daily loss limit & no funded consistency rule"
+            },
+            {
+              "t": "fail",
+              "x": "$1,100 buffer required above starting balance before 1st payout"
+            },
+            {
+              "t": "fail",
+              "x": "Intraday trailing drawdown in sim-funded phase"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Rapid",
+          "listPrice": 209,
+          "price": 125.4,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "Intraday Trailing (Funded)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (every 24h)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval only / None funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$2,100 buffer (MLL + $100)",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "None",
+          "resetFee": "$209",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% split, daily 24h payouts, no DLL, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "$2,100 buffer retained before withdrawals; intraday trailing funded"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Rapid",
+          "listPrice": 278,
+          "price": 166.8,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "Intraday Trailing (Funded)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (every 24h)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval only / None funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$3,100 buffer (MLL + $100)",
+          "scaling": "Up to 3 accounts",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "None",
+          "resetFee": "$278",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% split, daily 24h payouts, no DLL, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "$3,100 buffer required, max 3 accounts"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Rapid",
+          "listPrice": 347,
+          "price": 208.2,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,500",
+          "maxLossType": "Intraday Trailing (Funded)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (every 24h)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval only / None funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$4,600 buffer (MLL + $100)",
+          "scaling": "Up to 3 accounts",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "None",
+          "resetFee": "$347",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K Rapid, 90% split, daily payouts, no DLL"
+            },
+            {
+              "t": "fail",
+              "x": "$4,600 buffer required, max 3 accounts"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Builder",
+          "listPrice": 92,
+          "price": 55.2,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "$500 (soft pause)",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 48h (5 payouts → Live)",
+          "minPayoutDays": 2,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% funded consistency",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "MLL locks at +$100 after 1st payout",
+          "scaling": "Up to Live transition",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "None",
+          "resetFee": "New purchase",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Lowest-cost MFFU entry tier, pass in 1 day, $0 activation"
+            },
+            {
+              "t": "pass",
+              "x": "Payouts every 48h; transitions to Live after 5 payouts"
+            },
+            {
+              "t": "fail",
+              "x": "80% profit split; max payout $1,000 per request"
+            },
+            {
+              "t": "fail",
+              "x": "50% funded consistency rule"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Builder",
+          "listPrice": 153,
+          "price": 91.8,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,000 (soft pause)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 48h (5 payouts → Live)",
+          "minPayoutDays": 2,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% funded consistency",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "MLL locks at +$100 after 1st payout",
+          "scaling": "Up to Live transition",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "None",
+          "resetFee": "New purchase",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, soft $1,000 DLL pause, $0 activation"
+            },
+            {
+              "t": "pass",
+              "x": "Every 48h payouts → Live brokerage after 5 payouts"
+            },
+            {
+              "t": "fail",
+              "x": "80% split; capped at $2,000 per request; 50% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Pro",
+          "listPrice": 265,
+          "price": 159,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 14 calendar days",
+          "minPayoutDays": 14,
+          "minPayoutAmount": 1000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Consistent Trading Policy",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$2,100 buffer (60% pre-buffer allowed)",
+          "scaling": "Up to $100K sim funded",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "None",
+          "resetFee": "$265",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL, EOD trailing, up to $100K total sim funded payouts"
+            },
+            {
+              "t": "pass",
+              "x": "Withdraw up to 60% of profits even before clearing $2,100 buffer"
+            },
+            {
+              "t": "fail",
+              "x": "80% profit split, 14-day payout cycle, $1,000 min withdrawal"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Pro",
+          "listPrice": 344,
+          "price": 206.4,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 14 calendar days",
+          "minPayoutDays": 14,
+          "minPayoutAmount": 1000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Consistent Trading Policy",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$3,100 buffer (60% pre-buffer allowed)",
+          "scaling": "Up to $100K sim funded",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "None",
+          "resetFee": "$344",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL, EOD trailing, 60% pre-buffer withdrawal option"
+            },
+            {
+              "t": "fail",
+              "x": "80% split, 14-day cycle, $3,100 buffer"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Pro",
+          "listPrice": 477,
+          "price": 286.2,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 14 calendar days",
+          "minPayoutDays": 14,
+          "minPayoutAmount": 1000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Consistent Trading Policy",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$4,600 buffer (60% pre-buffer allowed)",
+          "scaling": "Up to $100K sim funded",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "None",
+          "resetFee": "$477",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K EOD trailing, no DLL, 60% pre-buffer option"
+            },
+            {
+              "t": "fail",
+              "x": "80% split, 14-day cycle, $4,600 buffer"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Flex",
+          "listPrice": 95,
+          "price": 57,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 5 winning days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / Legacy Flex rules",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit withdrawal limit",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "3 mini / 30 micro",
+          "activationFee": "None",
+          "resetFee": "Legacy",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "info",
+              "x": "Legacy MFFU Flex plan — 5 winning days (+$150/day)"
+            },
+            {
+              "t": "fail",
+              "x": "Max 50% of total profits withdrawable per request (cap $1,000)"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Flex",
+          "listPrice": 153,
+          "price": 91.8,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "80%",
+          "payoutFreq": "Every 5 winning days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / Legacy Flex rules",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit withdrawal limit",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "None",
+          "resetFee": "Legacy",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "info",
+              "x": "Legacy MFFU Flex plan — 5 winning days (+$150/day)"
+            },
+            {
+              "t": "fail",
+              "x": "Max 50% of total profits withdrawable per request (cap $2,000)"
+            }
+          ]
+        }
+      ],
+      "slug": "my-funded-futures",
+      "status": "active"
+    },
+    {
+      "id": "apex",
+      "name": "Apex Trader Funding",
+      "tagline": "Apex 4.0 OTP — Intraday or EOD, 100% split up to 6-payout ladder caps, 50% PA consistency",
+      "logo": "AP",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://apextraderfunding.com&size=128",
+      "logoColor": "#ff6b35",
+      "logoBg": "rgba(255,107,53,0.18)",
+      "rating": 4.5,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://apextraderfunding.com/?r=FUTURESHUB",
+      "promoCode": "SAVENOW",
+      "promoPct": 80,
+      "promoDiscount": "80% off (up to 90% on 1st-month promos)",
+      "promoDesc": "Apply code FPC90 on apextraderfunding.com for up to 90% off evaluation.",
+      "platforms": [
+        "NinjaTrader (included)",
+        "Tradovate",
+        "Sierra Chart",
+        "Rithmic"
+      ],
+      "paymentMethods": [
+        "Plane (intl)",
+        "ACH (US)"
+      ],
+      "lucidTypes": [
+        "Intraday Trail",
+        "EOD Trail"
+      ],
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Intraday Trail",
+          "listPrice": 118,
+          "price": 23.6,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "Intraday Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $1,600 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "$69 Intraday (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Apex 4.0 One-Time Purchase — no monthly rebill, pass in 1 day"
+            },
+            {
+              "t": "pass",
+              "x": "100% payout split up to cap ($1,000/req across 6 payouts)"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout lifetime ladder ($1,000 x 6 = $6K ceiling; PA closes after P6)"
+            },
+            {
+              "t": "fail",
+              "x": "50% single-day consistency rule + $100/day min on 5 qualifying days"
+            },
+            {
+              "t": "fail",
+              "x": "Intraday trailing drawdown $1,000 + $1,600 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Intraday Trail",
+          "listPrice": 131,
+          "price": 26.2,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "Intraday Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $2,100 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "$79 Intraday (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "100% split up to cap, pass in 1 day, no monthly fee"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout ladder: $1,500 → $2,000 → $2,500 → $2,500 → $3,000 → $3,000"
+            },
+            {
+              "t": "fail",
+              "x": "50% PA consistency, $200/day qualifying min, $2,100 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Intraday Trail",
+          "listPrice": 198,
+          "price": 39.6,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "Intraday Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $3,100 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "$99 Intraday (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "100% split up to cap, pass in 1 day, no monthly fee"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout ladder: $2,000 → $2,500 → $3,000 → $3,000 → $4,000 → $4,000"
+            },
+            {
+              "t": "fail",
+              "x": "50% PA consistency, $250/day qualifying min, $3,100 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Intraday Trail",
+          "listPrice": 265,
+          "price": 53,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,000",
+          "maxLossType": "Intraday Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $4,100 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "$129 Intraday (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K buying power, 100% split up to cap, no monthly fee"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout ladder: $2,500 → $3,000 → $3,000 → $4,000 → $4,000 → $5,000"
+            },
+            {
+              "t": "fail",
+              "x": "50% PA consistency, $300/day qualifying min, $4,100 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "EOD Trail",
+          "listPrice": 177,
+          "price": 35.4,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "Fixed DLL",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $1,600 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "$89 EOD (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "EOD trailing drawdown — checks balance at day close only"
+            },
+            {
+              "t": "pass",
+              "x": "100% split up to $1,000/req across 6 payouts"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout limit ($6K total ceiling), 50% PA consistency, $1,600 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "EOD Trail",
+          "listPrice": 197,
+          "price": 39.4,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "Fixed DLL",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $2,100 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "$99 EOD (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "EOD trailing drawdown, 100% split up to cap"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout ladder: $1,500 → $1,500 → $2,000 → $2,500 → $2,500 → $3,000"
+            },
+            {
+              "t": "fail",
+              "x": "50% PA consistency, $250/day qualifying min, $2,100 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "EOD Trail",
+          "listPrice": 297,
+          "price": 59.4,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "Fixed DLL",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $3,100 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "$119 EOD (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "EOD trailing drawdown, 100% split up to cap"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout ladder: $2,000 → $2,500 → $2,500 → $3,000 → $4,000 → $4,000"
+            },
+            {
+              "t": "fail",
+              "x": "50% PA consistency, $300/day qualifying min, $3,100 Safety Net"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "EOD Trail",
+          "listPrice": 397,
+          "price": 79.4,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "Fixed DLL",
+          "maxLoss": "$4,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "100% 1st $25K / 90% after",
+          "payoutFreq": "5 qualifying days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 50% PA payout",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "Safety Net: $4,100 (DD + $100)",
+          "scaling": "Up to 20 PA accounts",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "$149 EOD (within 7 days)",
+          "resetFee": "30-day OTP expiry",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K EOD trailing drawdown, 100% split up to cap"
+            },
+            {
+              "t": "fail",
+              "x": "6-payout ladder: $2,500 → $3,000 → $3,000 → $3,000 → $4,000 → $5,000"
+            },
+            {
+              "t": "fail",
+              "x": "50% PA consistency, $350/day qualifying min, $4,100 Safety Net"
+            }
+          ]
+        }
+      ],
+      "slug": "apex-trader-funding",
+      "status": "active"
+    },
+    {
+      "id": "tpt",
+      "name": "Take Profit Trader",
+      "tagline": "Day 1 Daily Payouts above Buffer Zone — 80% PRO / 90% PRO+ (no buffer), no DLL",
+      "logo": "TP",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://takeprofittrader.com&size=128",
+      "logoColor": "#34d399",
+      "logoBg": "rgba(52,211,153,0.16)",
+      "rating": 4.5,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "no-dll"
+      ],
+      "affiliateUrl": "https://takeprofittrader.com/?ref=FUTURESHUB",
+      "promoCode": "NOFEE40",
+      "promoPct": 40,
+      "promoDiscount": "40% off + $0 activation fee ($130 waived)",
+      "promoDesc": "Apply code FPC40 on takeprofittrader.com for 40% off.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "Rithmic",
+        "Sierra Chart"
+      ],
+      "paymentMethods": [
+        "ACH",
+        "Wire",
+        "Crypto"
+      ],
+      "lucidTypes": null,
+      "plans": [
+        {
+          "label": "25K",
+          "listPrice": 150,
+          "price": 90,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None (Intraday)",
+          "maxLoss": "$1,500",
+          "maxLossType": "EOD (eval) → INTRADAY (funded PRO)",
+          "profitSplit": "80% PRO / 90% PRO+",
+          "payoutFreq": "Daily (Day 1 above buffer)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None PRO",
+          "minTradingDays": 3,
+          "news": false,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$1,500 Buffer Zone on PRO ($0 PRO+)",
+          "scaling": "Up to 10 accounts",
+          "maxContracts": "3 mini / 30 micro",
+          "activationFee": "$0 with NOFEE40 ($130 waived)",
+          "resetFee": "$150/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Day 1 daily withdrawals above buffer — no max payout cap"
+            },
+            {
+              "t": "pass",
+              "x": "No daily loss limit & no consistency rule in PRO funded phase"
+            },
+            {
+              "t": "fail",
+              "x": "Intraday trailing drawdown & mandatory $1,500 Buffer Zone on PRO"
+            },
+            {
+              "t": "fail",
+              "x": "Flat 60s before/after FOMC, NFP, CPI; $50 fee if request < $250"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "listPrice": 170,
+          "price": 102,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None (Intraday)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD (eval) → INTRADAY (funded PRO)",
+          "profitSplit": "80% PRO / 90% PRO+",
+          "payoutFreq": "Daily (Day 1 above buffer)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None PRO",
+          "minTradingDays": 3,
+          "news": false,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$2,000 Buffer Zone on PRO ($0 PRO+)",
+          "scaling": "Up to 10 accounts",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "$0 with NOFEE40 ($130 waived)",
+          "resetFee": "$170/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Day 1 daily payouts above buffer, no payout cap, 90% on PRO+"
+            },
+            {
+              "t": "fail",
+              "x": "$2,000 Buffer Zone retained on PRO (removed on PRO+ Live)"
+            },
+            {
+              "t": "fail",
+              "x": "Intraday trailing drawdown in PRO; flat 60s around tier-1 news"
+            }
+          ]
+        },
+        {
+          "label": "75K",
+          "listPrice": 245,
+          "price": 147,
+          "accountSize": "$75,000",
+          "profitTarget": "$4,500",
+          "dailyLoss": "None (Intraday)",
+          "maxLoss": "$2,500",
+          "maxLossType": "EOD (eval) → INTRADAY (funded PRO)",
+          "profitSplit": "80% PRO / 90% PRO+",
+          "payoutFreq": "Daily (Day 1 above buffer)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None PRO",
+          "minTradingDays": 3,
+          "news": false,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$2,500 Buffer Zone on PRO ($0 PRO+)",
+          "scaling": "Up to 10 accounts",
+          "maxContracts": "9 mini / 90 micro",
+          "activationFee": "$0 with NOFEE40 ($130 waived)",
+          "resetFee": "$245/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Day 1 daily payouts above buffer, no payout cap"
+            },
+            {
+              "t": "fail",
+              "x": "$2,500 Buffer Zone on PRO, Intraday trailing funded"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "listPrice": 330,
+          "price": 198,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None (Intraday)",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD (eval) → INTRADAY (funded PRO)",
+          "profitSplit": "80% PRO / 90% PRO+",
+          "payoutFreq": "Daily (Day 1 above buffer)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None PRO",
+          "minTradingDays": 3,
+          "news": false,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$3,000 Buffer Zone on PRO ($0 PRO+)",
+          "scaling": "Up to 10 accounts",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "$0 with NOFEE40 ($130 waived)",
+          "resetFee": "$330/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Day 1 daily payouts above buffer, 90% on PRO+"
+            },
+            {
+              "t": "fail",
+              "x": "$3,000 Buffer Zone on PRO, Intraday trailing funded"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "listPrice": 360,
+          "price": 216,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None (Intraday)",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD (eval) → INTRADAY (funded PRO)",
+          "profitSplit": "80% PRO / 90% PRO+",
+          "payoutFreq": "Daily (Day 1 above buffer)",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None PRO",
+          "minTradingDays": 3,
+          "news": false,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$4,500 Buffer Zone on PRO ($0 PRO+)",
+          "scaling": "Up to 10 accounts",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "$0 with NOFEE40 ($130 waived)",
+          "resetFee": "$360/mo",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K buying power, uncapped daily payouts above buffer"
+            },
+            {
+              "t": "fail",
+              "x": "$4,500 Buffer Zone on PRO, Intraday trailing funded, news restricted"
+            }
+          ]
+        }
+      ],
+      "slug": "take-profit-trader",
+      "status": "active"
+    },
+    {
+      "id": "fundednext",
+      "name": "Funded Next Futures",
+      "tagline": "Flex (95% split · 50% cap) & Rapid Pro / Rapid Daily — EOD trailing, $0 activation, 5 payouts max",
+      "logo": "FN",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://fundednext.com&size=128",
+      "logoColor": "#60a5fa",
+      "logoBg": "rgba(96,165,250,0.16)",
+      "rating": 4.5,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "no-consistency",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://fundednext.com/?ref=FUTURESHUB",
+      "promoCode": "FNFLEX",
+      "promoPct": 47,
+      "promoDiscount": "47% off Flex (FNFLEX) · ~48% off Rapid (RAPID)",
+      "promoDesc": "Use code FPC40 at checkout on FundedNext.com for 40% off.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "Rithmic",
+        "cTrader"
+      ],
+      "paymentMethods": [
+        "Wire",
+        "Crypto",
+        "PayPal",
+        "Skrill"
+      ],
+      "lucidTypes": [
+        "Flex",
+        "Rapid Pro",
+        "Rapid Daily"
+      ],
+      "plans": [
+        {
+          "label": "50K",
+          "planType": "Flex",
+          "listPrice": 141.99,
+          "price": 74.99,
+          "promoCode": "FNFLEX",
+          "promoPct": 47,
+          "accountSize": "$50,000",
+          "profitTarget": "$2,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,500",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "95%",
+          "payoutFreq": "5 Benchmark Days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval only / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% profit up to $1,500 cap",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "3 mini / 30 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "95% reward share — highest split on FundedNext Flex"
+            },
+            {
+              "t": "pass",
+              "x": "No DLL, no funded consistency rule, $0 activation fee"
+            },
+            {
+              "t": "fail",
+              "x": "Max 50% of cycle profit capped at $1,500 per request (5 payouts max)"
+            },
+            {
+              "t": "fail",
+              "x": "40% consistency during challenge phase; flat by 3:10 PM CT"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Flex",
+          "listPrice": 273.99,
+          "price": 144.99,
+          "promoCode": "FNFLEX",
+          "promoPct": 47,
+          "accountSize": "$100,000",
+          "profitTarget": "$5,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,500",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "95%",
+          "payoutFreq": "5 Benchmark Days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval only / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% profit up to $2,500 cap",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "95% reward share, no DLL, no funded consistency"
+            },
+            {
+              "t": "fail",
+              "x": "Max 50% of cycle profit capped at $2,500 per request (5 payouts max)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Flex",
+          "listPrice": 490.99,
+          "price": 259.99,
+          "promoCode": "FNFLEX",
+          "promoPct": 47,
+          "accountSize": "$150,000",
+          "profitTarget": "$8,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,000",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "95%",
+          "payoutFreq": "5 Benchmark Days",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval only / None funded",
+          "minTradingDays": 5,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% profit up to $4,000 cap",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "95% reward share, $150K EOD trailing, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "Max 50% of cycle profit capped at $4,000 per request (5 payouts max)"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Rapid Pro",
+          "listPrice": 125.99,
+          "price": 64.99,
+          "promoCode": "RAPID",
+          "promoPct": 48,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, no DLL, 90% split, payouts every 3 days"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $600 (P1–3) → $850 (P4–5); 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Rapid Pro",
+          "listPrice": 299.99,
+          "price": 149.99,
+          "promoCode": "RAPID",
+          "promoPct": 50,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, no DLL, 90% split, 3-day payouts"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $1,000 (P1–3) → $1,250 (P4–5); 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Rapid Pro",
+          "listPrice": 483.99,
+          "price": 249.99,
+          "promoCode": "RAPID",
+          "promoPct": 48,
+          "accountSize": "$100,000",
+          "profitTarget": "$5,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,500",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Every 3 days",
+          "minPayoutDays": 3,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$100K Rapid Pro, 90% split, no DLL, 3-day payouts"
+            },
+            {
+              "t": "fail",
+              "x": "Payout caps: $2,000 (P1–3) → $2,500 (P4–5); 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Rapid Daily",
+          "listPrice": 125.99,
+          "price": 64.99,
+          "promoCode": "RAPID",
+          "promoPct": 48,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "$500",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None — no consistency rule",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "EOD balance ≥ Start + MLL + $100",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Daily payouts, NO consistency rule at any stage, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "$500 DLL, buffer required, payout caps $600 (P1–3) → $850 (P4–5)"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Rapid Daily",
+          "listPrice": 299.99,
+          "price": 149.99,
+          "promoCode": "RAPID",
+          "promoPct": 50,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,000",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None — no consistency rule",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "EOD balance ≥ Start + MLL + $100",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Daily payouts, no consistency rule, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "$1,000 DLL, buffer required, payout caps $1,000 (P1–3) → $1,250 (P4–5)"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Rapid Daily",
+          "listPrice": 483.99,
+          "price": 249.99,
+          "promoCode": "RAPID",
+          "promoPct": 48,
+          "accountSize": "$100,000",
+          "profitTarget": "$5,000",
+          "dailyLoss": "$1,250",
+          "maxLoss": "$2,500",
+          "maxLossType": "EOD Trailing (locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily",
+          "minPayoutDays": 1,
+          "minPayoutAmount": 250,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None — no consistency rule",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "EOD balance ≥ Start + MLL + $100",
+          "scaling": "5 payouts max → Live review",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$100K daily payouts, no consistency rule, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "$1,250 DLL, buffer required, payout caps $2,000 (P1–3) → $2,500 (P4–5)"
+            }
+          ]
+        }
+      ],
+      "slug": "funded-next-futures",
+      "status": "active"
+    },
+    {
+      "id": "alphafutures",
+      "name": "Alpha Futures",
+      "tagline": "Zero, Standard, Advanced & Direct — 90% split, 50% withdrawal rule (up to $15K cap), $0 Activation",
+      "logo": "AF",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://alpha-futures.com&size=128",
+      "logoColor": "#f97316",
+      "logoBg": "rgba(249,115,22,0.16)",
+      "rating": 4.9,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "instant-funding",
+        "no-consistency",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://alpha-futures.com/?ref=FUTURESHUB",
+      "promoCode": "ALPHA50",
+      "promoPct": 50,
+      "promoDiscount": "50% off Standard/Advanced/Direct (ALPHA50) · 40% off Zero (ALPHA40)",
+      "promoDesc": "Use code FPC40 at checkout on alpha-futures.com for 40% off.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "TradingView"
+      ],
+      "paymentMethods": [
+        "Crypto",
+        "Bank Wire",
+        "PayPal"
+      ],
+      "lucidTypes": [
+        "Zero",
+        "Standard",
+        "Advanced",
+        "Direct Qualified"
+      ],
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Zero",
+          "listPrice": 89,
+          "price": 53.4,
+          "promoCode": "ALPHA40",
+          "promoPct": 40,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "$500 (Soft Daily Loss Guard)",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing (locks at start)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 200,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $1,000/req",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No eval consistency (pass in 1 day), 90% split, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal rule capped at $1,000 per request"
+            },
+            {
+              "t": "fail",
+              "x": "$500 soft Daily Loss Guard, 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Zero",
+          "listPrice": 139,
+          "price": 83.4,
+          "promoCode": "ALPHA40",
+          "promoPct": 40,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,000 (Soft Daily Loss Guard)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (locks at start)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 200,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $1,500/req",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No eval consistency, 90% split, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal rule capped at $1,500 per request"
+            },
+            {
+              "t": "fail",
+              "x": "$1,000 soft Daily Loss Guard, 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Zero",
+          "listPrice": 279,
+          "price": 167.4,
+          "promoCode": "ALPHA40",
+          "promoPct": 40,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "$2,000 (Soft Daily Loss Guard)",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing (locks at start)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 200,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $2,500/req",
+          "scaling": "Up to 5 accounts",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No eval consistency, 90% split, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal rule capped at $2,500 per request"
+            },
+            {
+              "t": "fail",
+              "x": "$2,000 soft Daily Loss Guard, 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Standard",
+          "listPrice": 129,
+          "price": 64.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (locks at start)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / 40% funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $3,000/req",
+          "scaling": "Up to 3 funded / $450K cap",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, $0 activation, EOD trailing drawdown"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal rule capped at $3,000 per request"
+            },
+            {
+              "t": "fail",
+              "x": "50% eval / 40% funded consistency rule"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Standard",
+          "listPrice": 239,
+          "price": 119.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,000",
+          "maxLossType": "EOD Trailing (locks at start)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / 40% funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $4,000/req",
+          "scaling": "Up to 3 funded / $450K cap",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, $0 activation, $4,000 EOD DD"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal rule capped at $4,000 per request"
+            },
+            {
+              "t": "fail",
+              "x": "50% eval / 40% funded consistency rule"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Standard",
+          "listPrice": 349,
+          "price": 174.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$6,000",
+          "maxLossType": "EOD Trailing (locks at start)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / 40% funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $5,000/req",
+          "scaling": "Up to 3 funded / $450K cap",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% profit split, $0 activation, $6,000 EOD DD"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal rule capped at $5,000 per request"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Advanced",
+          "listPrice": 209,
+          "price": 104.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$1,750",
+          "maxLossType": "EOD Trailing (3.5%)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 1000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $15,000/req",
+          "scaling": "Up to 3 funded / $450K cap",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "NO consistency rule once Qualified, no Daily Loss Guard"
+            },
+            {
+              "t": "pass",
+              "x": "Industry-leading $15,000 max payout cap per request (up to 50% of profit)"
+            },
+            {
+              "t": "fail",
+              "x": "Tighter 3.5% EOD drawdown ($1,750), $1,000 min withdrawal"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Advanced",
+          "listPrice": 349,
+          "price": 174.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,500",
+          "maxLossType": "EOD Trailing (3.5%)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 1000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $15,000/req",
+          "scaling": "Up to 3 funded / $450K cap",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No funded consistency, $15,000 max payout cap (50% profit rule)"
+            },
+            {
+              "t": "fail",
+              "x": "3.5% EOD drawdown ($3,500), $1,000 min withdrawal"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Advanced",
+          "listPrice": 489,
+          "price": 244.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$5,250",
+          "maxLossType": "EOD Trailing (3.5%)",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (5 win days)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 1000,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "40% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $15,000/req",
+          "scaling": "Up to 3 funded / $450K cap",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "$0 (Eliminated)",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K Advanced, no funded consistency, $15,000 max payout cap"
+            },
+            {
+              "t": "fail",
+              "x": "3.5% EOD drawdown ($5,250), $1,000 min withdrawal"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Direct Qualified",
+          "listPrice": 349,
+          "price": 174.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$25,000",
+          "profitTarget": "Withdrawal Profit Target",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (Profit Target)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% funded consistency",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $1,000/req",
+          "scaling": "Up to 3 accounts",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "$0 (Instant)",
+          "resetFee": "New purchase",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Instant Qualified — no evaluation & no 5-winning-day requirement"
+            },
+            {
+              "t": "fail",
+              "x": "20% consistency rule; 50% withdrawal limit capped at $1,000/req"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Direct Qualified",
+          "listPrice": 519,
+          "price": 259.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$50,000",
+          "profitTarget": "Withdrawal Profit Target",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (Profit Target)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% funded consistency",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $2,000/req",
+          "scaling": "Up to 3 accounts",
+          "maxContracts": "5 mini / 50 micro",
+          "activationFee": "$0 (Instant)",
+          "resetFee": "New purchase",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Instant Qualified — no evaluation, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "20% consistency rule; 50% withdrawal limit capped at $2,000/req"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Direct Qualified",
+          "listPrice": 689,
+          "price": 344.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$100,000",
+          "profitTarget": "Withdrawal Profit Target",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (Profit Target)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% funded consistency",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $2,500/req",
+          "scaling": "Up to 3 accounts",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$0 (Instant)",
+          "resetFee": "New purchase",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Instant Qualified — no evaluation, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "20% consistency rule; 50% withdrawal limit capped at $2,500/req"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Direct Qualified",
+          "listPrice": 859,
+          "price": 429.5,
+          "promoCode": "ALPHA50",
+          "promoPct": 50,
+          "accountSize": "$150,000",
+          "profitTarget": "Withdrawal Profit Target",
+          "dailyLoss": "None",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "Up to 4x/month (Profit Target)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 0,
+          "noEval": true,
+          "instantFunding": true,
+          "consistency": "20% funded consistency",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $3,000/req",
+          "scaling": "Up to 3 accounts",
+          "maxContracts": "15 mini / 150 micro",
+          "activationFee": "$0 (Instant)",
+          "resetFee": "New purchase",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Instant Qualified — $150K direct funded, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "20% consistency rule; 50% withdrawal limit capped at $3,000/req"
+            }
+          ]
+        }
+      ],
+      "slug": "alpha-futures",
+      "status": "active"
+    },
+    {
+      "id": "tradentry",
+      "name": "Tradentry",
+      "tagline": "Monthly sub, EOD trailing, news & overnight OK, 90% split, on-demand payouts",
+      "logo": "TR",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://tradentry.org&size=128",
+      "logoColor": "#818cf8",
+      "logoBg": "rgba(129,140,248,0.16)",
+      "rating": 4.2,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://www.tradentry.org/?ref=FUTURESHUB",
+      "promoCode": "FPC40",
+      "promoPct": 40,
+      "promoDiscount": "40% off your evaluation",
+      "promoDesc": "Use code FPC40 at checkout on tradentry.org for 40% off.",
+      "platforms": [
+        "R|Trader Pro",
+        "Quantower",
+        "ATAS",
+        "Bookmap",
+        "Sierra Chart",
+        "Tradesea"
+      ],
+      "paymentMethods": [
+        "Bank Wire",
+        "Crypto"
+      ],
+      "lucidTypes": null,
+      "plans": [
+        {
+          "label": "25K",
+          "listPrice": 59,
+          "price": 35.4,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "$500",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "On-demand",
+          "minPayoutDays": 2,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "DCR — Daily Consistency Rule",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": true,
+          "weekend": true,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "No scaling limits from day 1",
+          "maxContracts": "5 mini",
+          "activationFee": "$149 Standard / $0 (higher monthly)",
+          "resetFee": "$59",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "News, overnight & weekend holds allowed; 90% split"
+            },
+            {
+              "t": "pass",
+              "x": "On-demand payouts ($100 min), no scaling limits"
+            },
+            {
+              "t": "fail",
+              "x": "EOD trailing drawdown $1,000, $500 DLL, DCR consistency"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "listPrice": 89,
+          "price": 53.4,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,000",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "On-demand",
+          "minPayoutDays": 2,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "DCR — Daily Consistency Rule",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": true,
+          "weekend": true,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "No scaling limits from day 1",
+          "maxContracts": "5 mini",
+          "activationFee": "$149 Standard / $0 (higher monthly)",
+          "resetFee": "$59",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "News, overnight & weekend holds allowed; 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "EOD trailing drawdown $2,000, $1,000 DLL, DCR consistency"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "listPrice": 159,
+          "price": 95.4,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "$2,000",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "On-demand",
+          "minPayoutDays": 2,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "DCR — Daily Consistency Rule",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": true,
+          "weekend": true,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "No scaling limits from day 1",
+          "maxContracts": "10 mini",
+          "activationFee": "$149 Standard / $0 (higher monthly)",
+          "resetFee": "$79",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% split, news OK, overnight OK, no scaling limits"
+            },
+            {
+              "t": "fail",
+              "x": "$3,000 EOD trailing DD, $2,000 DLL, DCR consistency"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "listPrice": 199,
+          "price": 119.4,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "$2,500",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing",
+          "profitSplit": "90%",
+          "payoutFreq": "On-demand",
+          "minPayoutDays": 2,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "DCR — Daily Consistency Rule",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": true,
+          "weekend": true,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "No scaling limits from day 1",
+          "maxContracts": "15 mini",
+          "activationFee": "$149 Standard / $0 (higher monthly)",
+          "resetFee": "$99",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K with 90% split, news OK, overnight OK"
+            },
+            {
+              "t": "fail",
+              "x": "$4,500 EOD trailing DD, $2,500 DLL, DCR consistency"
+            }
+          ]
+        }
+      ],
+      "slug": "tradentry",
+      "status": "active"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx Futures",
+      "tagline": "Express to Live · 90% split, uncapped daily ACH/Wire withdrawals ($100 min), $0 activation",
+      "logo": "OX",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://onyx-futures.com&size=128",
+      "logoColor": "#ffffff",
+      "logoBg": "rgba(255,255,255,0.15)",
+      "rating": 4.5,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://onyx-futures.com/",
+      "promoCode": "FPC50",
+      "promoPct": 50,
+      "promoDiscount": "50% off evaluation plans",
+      "promoDesc": "Use code FPC at checkout",
+      "platforms": [
+        "Rithmic",
+        "TradingView"
+      ],
+      "paymentMethods": [
+        "ACH",
+        "Wire"
+      ],
+      "lucidTypes": null,
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Express to Live",
+          "listPrice": 150,
+          "price": 75,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "$500 (Eval only)",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing or Static",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (Uncapped · $100 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Eval consistency (35–52%) / None funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Direct-to-Live bridge",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Express to Live: pass 1 evaluation → trade live-aligned account"
+            },
+            {
+              "t": "pass",
+              "x": "90% profit split (updated) with uncapped daily ACH/Wire withdrawals ($100 min)"
+            },
+            {
+              "t": "info",
+              "x": "Sapphire/Gold/Flex legacy tracks closed to new purchases"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Express to Live",
+          "listPrice": 170,
+          "price": 85,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,000 (Eval only)",
+          "maxLoss": "$1,500",
+          "maxLossType": "EOD Trailing or Static",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (Uncapped · $100 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Eval consistency (35–52%) / None funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Direct-to-Live bridge",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% split, uncapped daily payouts ($100 min), 24h approval"
+            },
+            {
+              "t": "info",
+              "x": "ACH/Wire payouts only (no crypto)"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Express to Live",
+          "listPrice": 300,
+          "price": 150,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "$2,000 (Eval only)",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing or Static",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (Uncapped · $100 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Eval consistency (35–52%) / None funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Direct-to-Live bridge",
+          "maxContracts": "8 mini / 80 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "90% split, uncapped daily withdrawals ($100 min)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Express to Live",
+          "listPrice": 350,
+          "price": 175,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "$3,000 (Eval only)",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing or Static",
+          "profitSplit": "90%",
+          "payoutFreq": "Daily (Uncapped · $100 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 100,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "Eval consistency (35–52%) / None funded",
+          "minTradingDays": 0,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": false,
+          "bufferAmt": "—",
+          "scaling": "Direct-to-Live bridge",
+          "maxContracts": "12 mini / 120 micro",
+          "activationFee": "None",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K Express to Live, 90% split, uncapped daily payouts"
+            }
+          ]
+        }
+      ],
+      "slug": "onyx-futures",
+      "status": "active"
+    },
+    {
+      "id": "fundyouredge",
+      "name": "Fund Your Edge",
+      "tagline": "Prime (Buffer + Caps) & Clear (50% Rule, No Funded Consistency) — 90% split, $0 activation",
+      "logo": "FE",
+      "logoUrl": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://fundyouredge.com&size=128",
+      "logoColor": "#f59e0b",
+      "logoBg": "rgba(245, 158, 11, 0.16)",
+      "rating": 4,
+      "featured": false,
+      "tags": [
+        "evaluation",
+        "no-consistency",
+        "no-dll",
+        "news-ok"
+      ],
+      "affiliateUrl": "https://fundyouredge.com/",
+      "promoCode": "PROP",
+      "promoPct": 40,
+      "promoDiscount": "40% off evaluations",
+      "promoDesc": "Use code PROP at checkout on fundyouredge.com for up to 50% off evaluations.",
+      "platforms": [
+        "NinjaTrader",
+        "Tradovate",
+        "Rithmic"
+      ],
+      "paymentMethods": [
+        "Credit Card",
+        "Crypto"
+      ],
+      "lucidTypes": [
+        "Prime",
+        "Clear"
+      ],
+      "plans": [
+        {
+          "label": "25K",
+          "planType": "Prime",
+          "listPrice": 149,
+          "price": 89.4,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Any eligible day ($500 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$1,100 buffer ($26,100 min balance)",
+          "scaling": "5 payouts → Live",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, no eval consistency, no DLL on 25K Prime, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "$1,100 safety buffer; payout caps $1,000 (P1) → $1,500 (P2+)"
+            },
+            {
+              "t": "fail",
+              "x": "40% funded consistency; flat ±2 min around CPI/PPI/FOMC/NFP"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Prime",
+          "listPrice": 185,
+          "price": 111,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "$1,200 (soft DLL)",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Any eligible day ($500 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$2,100 buffer ($52,100 min balance)",
+          "scaling": "5 payouts → Live",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, 90% split, $0 activation, EOD trailing"
+            },
+            {
+              "t": "fail",
+              "x": "$2,100 safety buffer; payout caps $2,000 (P1) → $2,500 (P2+)"
+            },
+            {
+              "t": "fail",
+              "x": "$1,200 soft DLL + 40% funded consistency"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Prime",
+          "listPrice": 285,
+          "price": 171,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "$1,800 (soft DLL)",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Any eligible day ($500 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$3,100 buffer ($103,100 min balance)",
+          "scaling": "5 payouts → Live",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "Pass in 1 day, 90% split, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "$3,100 safety buffer; payout caps $2,500 (P1) → $3,000 (P2+)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Prime",
+          "listPrice": 429,
+          "price": 257.4,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "$2,700 (soft DLL)",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "Any eligible day ($500 min)",
+          "minPayoutDays": 0,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "None eval / 40% funded",
+          "minTradingDays": 1,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "$4,600 buffer ($154,600 min balance)",
+          "scaling": "5 payouts → Live",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K Prime, pass in 1 day, 90% split, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "$4,600 safety buffer; payout caps $3,000 (P1) → $3,500 (P2+)"
+            }
+          ]
+        },
+        {
+          "label": "25K",
+          "planType": "Clear",
+          "listPrice": 149,
+          "price": 89.4,
+          "accountSize": "$25,000",
+          "profitTarget": "$1,500",
+          "dailyLoss": "None",
+          "maxLoss": "$1,000",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 profitable days ($500 min)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $1,000/req",
+          "scaling": "Contract scaling plan",
+          "maxContracts": "2 mini / 20 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL & NO consistency rule in funded phase, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal limit per request (up to $1,000)"
+            },
+            {
+              "t": "fail",
+              "x": "50% eval consistency, min 2 days to pass"
+            }
+          ]
+        },
+        {
+          "label": "50K",
+          "planType": "Clear",
+          "listPrice": 185,
+          "price": 111,
+          "accountSize": "$50,000",
+          "profitTarget": "$3,000",
+          "dailyLoss": "None",
+          "maxLoss": "$2,000",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 profitable days ($500 min)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $2,000/req",
+          "scaling": "Contract scaling plan",
+          "maxContracts": "4 mini / 40 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL & no funded consistency, 90% split, $0 activation"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal limit per request (up to $2,000)"
+            }
+          ]
+        },
+        {
+          "label": "100K",
+          "planType": "Clear",
+          "listPrice": 285,
+          "price": 171,
+          "accountSize": "$100,000",
+          "profitTarget": "$6,000",
+          "dailyLoss": "None",
+          "maxLoss": "$3,000",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 profitable days ($500 min)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $2,500/req",
+          "scaling": "Contract scaling plan",
+          "maxContracts": "6 mini / 60 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "No DLL & no funded consistency, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal limit per request (up to $2,500)"
+            }
+          ]
+        },
+        {
+          "label": "150K",
+          "planType": "Clear",
+          "listPrice": 429,
+          "price": 257.4,
+          "accountSize": "$150,000",
+          "profitTarget": "$9,000",
+          "dailyLoss": "None",
+          "maxLoss": "$4,500",
+          "maxLossType": "EOD Trailing (Locks at +$100)",
+          "profitSplit": "90%",
+          "payoutFreq": "5 profitable days ($500 min)",
+          "minPayoutDays": 5,
+          "minPayoutAmount": 500,
+          "evalSteps": 1,
+          "noEval": false,
+          "instantFunding": false,
+          "consistency": "50% eval / None funded",
+          "minTradingDays": 2,
+          "news": true,
+          "trailing": true,
+          "overnight": false,
+          "weekend": false,
+          "bufferReq": true,
+          "bufferAmt": "50% max profit up to $3,000/req",
+          "scaling": "Contract scaling plan",
+          "maxContracts": "10 mini / 100 micro",
+          "activationFee": "$0",
+          "resetFee": "Standard",
+          "coachingIncluded": false,
+          "rules": [
+            {
+              "t": "pass",
+              "x": "$150K Clear, no DLL & no funded consistency, 90% split"
+            },
+            {
+              "t": "fail",
+              "x": "50% max profit withdrawal limit per request (up to $3,000)"
+            }
+          ]
+        }
+      ],
+      "slug": "fund-your-edge",
+      "status": "active"
+    }
+  ]
+}
